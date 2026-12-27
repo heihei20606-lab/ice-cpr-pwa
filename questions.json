@@ -1,0 +1,1303 @@
+{
+  "version": "2.0.0",
+  "updatedAt": "2026-12-26",
+  "categories": [
+    {
+      "id": "technical-drainage",
+      "order": 1,
+      "title": "1. Technical & Drainage/SuDS",
+      "subtitle": "污水水力設計、無坑頂管與 ELS 臨時工程",
+      "code": "TECH"
+    },
+    {
+      "id": "commercial-nec4",
+      "order": 2,
+      "title": "2. Commercial & NEC4",
+      "subtitle": "NEC4 ECC Option C、條款與商業管理",
+      "code": "COMM"
+    },
+    {
+      "id": "health-safety",
+      "order": 3,
+      "title": "3. Health, Safety & Welfare",
+      "subtitle": "香港安全法例、密閉空間、XP 與 TTA",
+      "code": "HSW"
+    },
+    {
+      "id": "sustainability-climate",
+      "order": 4,
+      "title": "4. Sustainability & Climate",
+      "subtitle": "UNSDGs、氣候應對、樹木保護與減碳",
+      "code": "SUST"
+    },
+    {
+      "id": "management-ethics",
+      "order": 5,
+      "title": "5. Management & Ethics",
+      "subtitle": "CS1 品管、移交、團隊管理與 ICE 操守",
+      "code": "ETH"
+    }
+  ],
+  "questions": [
+    {
+      "id": "TECH-001",
+      "categoryId": "technical-drainage",
+      "question": "喺鄉村污水收集系統項目（如 DC/2023/14 上水鄉 8 條村）中，點解政府要斥資興建公共重力污水渠取代現有村屋化糞池（Septic Tanks）？",
+      "options": {
+        "A": "因為化糞池結構壽命一律少於 5 年，強制到期拆卸",
+        "B": "化糞池依賴村民私人定期清淤（Desludging）及維修，極易失修滿溢並污染土壤、河道與地下水；公共污水渠由 DSD 統一收集送往污水處理廠處理，保障公共衛生",
+        "C": "因為公共污水渠可以同時兼作暴雨排洪渠道，取代村內明渠",
+        "D": "因為香港法例禁止於任何鄉村地帶使用滲水井或化糞池"
+      },
+      "answer": "B",
+      "explanation": "化糞池最大問題係依靠私人物業業主自行安排吸糞清淤（Desludging）及保養，一旦失修或暴雨期間滿溢，未經妥善處理嘅污水會直接滲入泥土、地下水及附近河道。興建公共污水渠後，污水由渠務署（DSD）統一收集並送往污水處理廠作標準化處理，徹底改善公共衛生及水質。C 錯因香港行雨污分流（Separate System）；A 與 D 均非實況。",
+      "reference": "DC/2023/14 項目背景 / DSD Sewerage Manual Part 1"
+    },
+    {
+      "id": "TECH-002",
+      "categoryId": "technical-drainage",
+      "question": "根據《DSD Sewerage Manual Part 1》，複核圓形閉合重力污水管滿管流（Full-bore Flow）水力容量時，法定應採用邊條水力公式？點解唔用另一條常見公式？",
+      "options": {
+        "A": "採用 Manning's Equation，因為佢直接計入流體運動黏度（Kinematic Viscosity）同絕對粗糙度 ks",
+        "B": "採用 Hazen-Williams Formula，因為佢專為非滿管重力污水管設計",
+        "C": "採用 Colebrook-White Equation，因為佢明確計入管壁粗糙度 ks 及流體黏度；Manning's Equation 屬經驗公式，主要適用於明渠（Open Channels）",
+        "D": "採用 Bernoulli's Equation 忽略沿程摩阻損失，只計算局部水頭損失"
+      },
+      "answer": "C",
+      "explanation": "按《DSD Sewerage Manual Part 1》，圓形閉合污水管滿管流複核標準採用 Colebrook-White Equation，原因係佢具備嚴謹流體力學基礎，明確考慮管壁有效粗糙度（ks）及液體黏度。Manning's Equation 係經驗公式，主要用於明渠（Open Channels）；Hazen-Williams 主要用於加壓清水管；忽略沿程摩阻（D）完全違背水力計算原則。",
+      "reference": "DSD Sewerage Manual Part 1 — Hydraulic Design of Sewers (Colebrook-White Equation)"
+    },
+    {
+      "id": "TECH-003",
+      "categoryId": "technical-drainage",
+      "question": "根據 DSD 污水渠設計標準，進行 PE 污水喉（聚乙烯管）水力容量複核時，Colebrook-White 公式應採用嘅標準有效粗糙度系數 ks 係幾多？同混凝土管比較如何？",
+      "options": {
+        "A": "ks = 0.06 mm，與全新無接縫銅管相同",
+        "B": "PE 喉光滑無阻力，複核時可設 ks = 0 mm",
+        "C": "ks = 6.0 mm，因為 PE 喉內壁比混凝土管更粗糙",
+        "D": "ks = 1.5 mm（計入長期使用後嘅生物膜及沉積影響），一般較混凝土污水管所採用嘅 ks 低"
+      },
+      "answer": "D",
+      "explanation": "按《DSD Sewerage Manual Part 1》，即使 PE 喉新管本身極光滑，設計仍須計入運作後管壁形成生物膜（Slime）及沉積物嘅影響，故 PE 污水管採用標準粗糙度 ks = 1.5 mm；而混凝土管（受接駁縫及長期侵蝕影響）嘅設計 ks 值一般較高。設 ks = 0 或 0.06 mm 會嚴重高估長期輸水能力。",
+      "reference": "DSD Sewerage Manual Part 1 — Effective Roughness Values (ks)"
+    },
+    {
+      "id": "TECH-004",
+      "categoryId": "technical-drainage",
+      "question": "根據《DSD Sewerage Manual》，重力污水渠嘅設計流速上下限分別為幾多？其背後嘅工程原因及複核方式係咩？",
+      "options": {
+        "A": "下限 0.7 m/s、上限 6.0 m/s；PE 喉完全抗磨蝕所以無須設上限流速",
+        "B": "下限 0.3 m/s、上限 5.0 m/s；只要滿管流速達標即代表日常低流量必然達標",
+        "C": "下限 1.5 m/s、上限 2.0 m/s；僅須於 Peak Flow 滿管狀態複核一次即可",
+        "D": "下限 0.7 m/s（防沙石沉積淤塞及產生 H2S）、上限 3.0 m/s（防高速磨蝕管壁 Abrasion/Erosion）；且滿管容量與日常非滿管低流量自清須分開獨立複核"
+      },
+      "answer": "D",
+      "explanation": "DSD 規定重力污水渠自清流速（Self-cleansing velocity）下限為 0.7 m/s，以防止砂礫沉積造成淤塞及厭氧發酵釋放硫化氫（H2S）；最大流速上限為 3.0 m/s，以防水中砂石高速磨蝕管壁（Abrasion/Erosion）及沖擊接駁位。重要概念：滿管容量（Full-bore capacity）同日常非滿管低流量自清（Daily partly full self-cleansing）係兩個獨立複核，唔可以混為一談。",
+      "reference": "DSD Sewerage Manual Part 1 — Limiting Velocities (0.7 m/s – 3.0 m/s)"
+    },
+    {
+      "id": "TECH-005",
+      "categoryId": "technical-drainage",
+      "question": "喺 DC/2023/14（上水鄉 / Jockey Club Road 小型鄉村集水區）進行污水流量估算時，按 EPD GESF 及 2021 人口普查資料，ADWF、Peak Flow 同 Peaking Factor 嘅正確關係同數值係咩？",
+      "options": {
+        "A": "Peak Flow 僅用於核對低流量會否淤塞，而 ADWF 用於決定最小管徑",
+        "B": "ADWF = Peak Flow × Peaking Factor；小型鄉村集水區採用 Peaking Factor = 2，用以核對最大流速",
+        "C": "Peak Flow = ADWF × Peaking Factor；小型鄉村集水區採用 Peaking Factor = 8（已包含日間波幅、地下水滲入及雨水餘量），用以核對管徑滿管容量防 Surcharge",
+        "D": "Peaking Factor = 8 只涵蓋日間用水波幅，設計時須另行加上 3 倍雨水流量"
+      },
+      "answer": "C",
+      "explanation": "ADWF（Average Dry Weather Flow）係旱季日均污水量，用於核對日常低流量下會否沉積淤塞；Peak Flow = ADWF × Peaking Factor，用於核對管徑及滿管容量，確保無超載壓力流（Surcharge）。按 EPD《Guidelines for Estimating Sewage Flows for Sewage Infrastructure Planning》（GESF），極小型鄉村集水區（如上水鄉）流量波動極大，採用 Peaking Factor = 8，該系數已涵蓋日間峰值、地下水滲入（Infiltration）及雨水餘量。",
+      "reference": "EPD GESF (Guidelines for Estimating Sewage Flows) & 2021 Population Census"
+    },
+    {
+      "id": "TECH-006",
+      "categoryId": "technical-drainage",
+      "question": "設計管徑 ≤ 900 mm 嘅小型非人行重力污水渠（Non-man-entry Sewers）時，沙井（Manhole）最大間距上限一般為幾多？背後主要受咩限制？",
+      "options": {
+        "A": "30–40 米，受限於 PE 喉單支標準長度",
+        "B": "250 米，與行車路街燈間距對齊",
+        "C": "150–200 米，只要坡度足夠就可盡量減少沙井節省成本",
+        "D": "80–90 米，受限於高壓通渠車（Jetting）及閉路電視（CCTV）檢測機械嘅有效作業距離"
+      },
+      "answer": "D",
+      "explanation": "根據《DSD Sewerage Manual》，小型非人行污水渠（≤ 900 mm）沙井最大間距為 80–90 米，核心原因係通渠車高壓水射流（Jetting）及 CCTV 檢測機械人嘅有效操作距離上限。此外，凡遇走線轉彎、改變坡度、改變管徑或支渠接駁位，亦必須設置沙井。",
+      "reference": "DSD Sewerage Manual Part 1 — Manhole Spacing & Locations"
+    },
+    {
+      "id": "TECH-007",
+      "categoryId": "technical-drainage",
+      "question": "喺沙井內處理污水管轉向及上下游高程差時，以下邊項設計做法符合 DSD 規範？",
+      "options": {
+        "A": "為節省村巷空間，盡量採用 90° 急彎導流槽，且不設額外跌水高程",
+        "B": "只要高程差大於 150 mm 就必須興建跌水井，並封死頂部直通口防臭氣",
+        "C": "避免 90° 急彎並採用大曲率平滑導流槽（Channel & Benching）配額外跌水補償局部水頭損失；當上下游渠底高程差超過 600–1000 mm 時設置跌水井（Backdrop Manhole）並保留頂部直通口方便通渠",
+        "D": "跌水井嘅主要用途係加快污水流速以衝擊井底達到自動清潔效果"
+      },
+      "answer": "C",
+      "explanation": "為減少沙井內局部水頭損失（Minor Head Loss），應避免 90° 急彎，改用大曲率平滑導流槽（Channel & Benching）並預留額外跌水高程。當上下游渠底高程差超過 600–1000 mm 時，須設跌水井（Backdrop Manhole），避免污水高處跌落飛濺、沖蝕井底混凝土及釋放惡臭／H2S，同時頂部必須保留直通口（Rodding Eye）方便日後通渠。",
+      "reference": "DSD Sewerage Manual Part 1 — Manhole Benchings, Head Loss & Backdrop Manholes"
+    },
+    {
+      "id": "TECH-008",
+      "categoryId": "technical-drainage",
+      "question": "根據 DSD 設計要求，重力污水管喺行車路（Carriageway）同行人路／村巷（Footpath / Alley）下嘅最小覆土深度（Minimum Cover）分別係幾多？淺覆土段應如何保護喉管？",
+      "options": {
+        "A": "行車路 ≥ 0.9 m、村巷 ≥ 0.6 m；淺覆土段改用細粒砂墊層即可",
+        "B": "行車路 ≥ 2.0 m、村巷 ≥ 1.5 m；全線不論覆土深淺均必須混凝土全包封",
+        "C": "行車路 ≥ 1.2 m、行人路／村巷 ≥ 0.9 m；覆土足夠且地基穩定用碎石顆粒墊層（Granular Bedding, Class S/B），淺覆土或特重交通荷載須改用混凝土全包封（Concrete Surround）並配伸縮縫",
+        "D": "行車路 ≥ 1.2 m、村巷 ≥ 0.9 m；淺覆土段只須用剛性混凝土全包封且嚴禁設伸縮縫以增加整體剛度"
+      },
+      "answer": "C",
+      "explanation": "標準最小覆土深度為：行車路 ≥ 1.2 m、行人路／村巷 ≥ 0.9 m。正常覆土及穩定地基下優先使用碎石顆粒墊層（Granular Bedding, Class S/B）讓喉管受力均勻；若因地底管線阻擋而出現淺覆土（Shallow Cover）或承受特重交通荷載，則須採用混凝土全包封（Concrete Surround）保護，並於適當間距設伸縮縫（Flexible/Movement Joints）防止差異沉降拉裂喉管。",
+      "reference": "DSD Sewerage Manual Part 1 — Minimum Cover, Bedding (Class S/B) & Concrete Surround"
+    },
+    {
+      "id": "TECH-009",
+      "categoryId": "technical-drainage",
+      "question": "喺鄉村窄巷選用聚乙烯（PE）污水喉時，關於 SDR Rating、結構變形控制及 PE 喉防浮力（Anti-flotation）嘅描述，以下邊項完全正確？",
+      "options": {
+        "A": "SDR 數值越細代表管壁越厚；須按覆土、交通荷載及頂管推力選型，控制管環變形（Ring Deflection）≤ 5% 及防屈曲；PE 密度約 0.95 g/cm³（輕過水），明挖須保持降水、綁防浮帶及分層澆灌，套管內須用 Casing Spacers 並分階段控制環隙灌漿壓力",
+        "B": "SDR 數值越大代表管壁越厚、抗壓越強；控制管環變形 ≤ 15%",
+        "C": "PE 密度約 1.8 g/cm³（重過水），故明挖或灌漿時完全唔會浮起",
+        "D": "於 1200 mm 套管內安裝 PE 管時，應一次過以最高泵壓完成環隙灌漿（Annulus Grouting）以節省工期"
+      },
+      "answer": "A",
+      "explanation": "SDR（Standard Dimension Ratio = 外徑 ÷ 壁厚），所以 SDR 數值越細代表管壁越厚、環剛度越高；柔性 PE 管結構設計須控制長期管環變形（Ring Deflection）≤ 5% 並防止屈曲（Buckling）。此外 PE 密度約 0.95 g/cm³（輕過水），在地下水或未凝固液態混凝土／水泥漿中極易上浮，因此明挖要保持降水、綁防浮帶（Anti-flotation straps）及分層澆灌，而在 1200mm 套管內必須用定心墊塊（Casing Spacers）固定並分階段控制環隙灌漿壓力。",
+      "reference": "DC/2023/14 Technical Notes — PE Pipe SDR, Deflection & Anti-flotation Control"
+    },
+    {
+      "id": "TECH-010",
+      "categoryId": "technical-drainage",
+      "question": "設計上水鄉污水泵房濕井（SPSSPS Wet Well）有效容積（Active Volume）時，點解話要「平衡兩極」？對應嘅設計控制指標係咩？",
+      "options": {
+        "A": "夠大以限制水泵每小時啟動次數（通常 ≤ 6–10 次/小時，防燒摩打），又唔可以太大以確保旱季停留時間（Retention Time）≤ 30 分鐘（防厭氧發酵產生 H2S）；井底設 45°–60° 斜坡防積泥並配 Duty + Standby 水泵",
+        "B": "有效容積越大越好，停留時間最好超過 2 小時以達致自然沉澱，井底設全平地台方便維修",
+        "C": "水泵每小時啟動次數應 ≥ 20 次/小時以保持管道暢通，且只須安裝一台大容量水泵減低成本",
+        "D": "有效容積只需容納 2 分鐘 Peak Flow，無須考慮水泵摩打啟停頻率"
+      },
+      "answer": "A",
+      "explanation": "濕井 Active Volume 係典型嘅兩難平衡（Trade-off）：太細會令水泵頻繁啟停（超出每小時 ≤ 6–10 次上限）導致摩打過熱燒毀；太大則令污水於旱季停留過久（超過 30 分鐘），滋生厭氧菌並產生具劇毒及強腐蝕性嘅硫化氫（H2S）。另外井底須設 45°–60° 斜坡將淤泥導向吸口，並配置 Duty + Standby 水泵確保可靠性。",
+      "reference": "DSD Sewerage Manual Part 2 — Sewage Pumping Station Wet Well Design (SPSSPS)"
+    },
+    {
+      "id": "TECH-011",
+      "categoryId": "technical-drainage",
+      "question": "喺泵房前最後一個深沙井（SSH308b）嘅機電及防腐配置中，以下邊個組合最正確？",
+      "options": {
+        "A": "裝設止回閥保護上游重力渠，金屬件一律用普通鍍鋅碳鋼，內壁裸露混凝土",
+        "B": "將 Basket Screen 設於加壓喉（Rising Main）出口端，方便高壓水流自動沖洗垃圾",
+        "C": "設氣閥及排泥閥，金屬件用 304 不銹鋼已足夠抵禦長期污水 H2S 氣相腐蝕",
+        "D": "設 Penstock（水閘配 Actuator）作維修／緊急截流、設 Basket Screen（隔篩配 Derrick 起吊）阻隔垃圾保護水泵；內壁用 HDPE 內襯或 Epoxy 塗層，金屬件用 316 不銹鋼抗 H2S 硫酸腐蝕"
+      },
+      "answer": "D",
+      "explanation": "SSH308b 作為進入 SPSSPS 泵房前最後一個深井，其核心裝置包括：Penstock（水閘，配 Actuator 執行器）於維修或緊急事故時截斷來水；Basket Screen（隔篩，配吊臂 Derrick 起吊清理）攔截大型雜物防卡死水泵葉輪。由於泵房前井內水流湍急易釋放 H2S 並氧化成硫酸，井壁須用 HDPE 內襯或 Epoxy 防腐塗層，金屬件須選用耐氯化物及酸蝕嘅 Grade 316 不銹鋼（304 易點蝕）。",
+      "reference": "DC/2023/14 SPSSPS / SSH308b Design Details & DSD Sewerage Manual Part 2"
+    },
+    {
+      "id": "TECH-012",
+      "categoryId": "technical-drainage",
+      "question": "關於加壓污水管（Rising Main）閥門佈置，以及活渠接駁（Tie-in）同村屋接駁（House Connection）嘅工程控制，以下邊項正確？",
+      "options": {
+        "A": "Rising Main 最高點裝排泥閥、最低點裝普通清水氣閥；村屋接駁用煙霧測試取代色粉測試",
+        "B": "活渠臨時 Over-pumping 只需按 ADWF 配置單泵，因為深夜幾乎無污水流量",
+        "C": "Rising Main 最高點裝污水專用長身氣閥（Sewage Air Valve，防 Air Lock 及 Vacuum Collapse）、最低點裝排泥閥（Washout/Scour Valve）；活渠繞道抽水按 Peak Flow 配 100% Standby 泵＋獨立後備電源＋高水位警報＋24 小時 Watchman（深夜施工）；村屋接駁用色粉測試（Dye Test）防雨水誤接",
+        "D": "氣壓測試（Air Test）主要用於偵測村屋天台雨水有否誤接落污水渠"
+      },
+      "answer": "C",
+      "explanation": "加壓污水管最高點會積聚氣體形成氣阻（Air Lock）或停泵時產生負壓抽扁喉管（Vacuum Collapse），故必須裝污水專用長身氣閥（Sewage Air Valve，防固體污物卡死浮球）；最低點則裝排泥閥（Washout/Scour Valve）供清空維修及沖走沉積物。活渠接駁 Over-pumping 必須按 Peak Flow 配 100% Standby 泵與獨立後備電源、高水位警報及 24 小時看守並選深夜低流量時段。村屋接駁用 Dye Test（色粉測試）查雨污誤接，而熱熔＋氣壓測試係防施工滲漏及地下水滲入。",
+      "reference": "DSD Sewerage Manual Part 1 & 2 — Rising Mains, Over-pumping & Separate System"
+    },
+    {
+      "id": "TECH-013",
+      "categoryId": "technical-drainage",
+      "question": "比較多種無坑挖掘技術（Trenchless Methods）應用於重力污水渠新建工程，點解 DC/2023/14 SPSSPS 段選擇 TBM Pipe Jacking 而非 HDD（水平定向鑽）或 Pipe Bursting？",
+      "options": {
+        "A": "因為 TBM Pipe Jacking 唔需要開挖始發井同接收井，成本遠低於 HDD",
+        "B": "因為 TBM Pipe Jacking 採用剛性套管配合激光導向，可達毫米級坡度精度（重力渠關鍵）；HDD 鑽桿喺軟硬不均土層易偏斜造成積水（Ponding/Backfall），較適合加壓管或電纜；Pipe Bursting 屬撐爆舊管換新管，唔適合新建管網且震動大",
+        "C": "因為 HDD 只能用於直徑大於 1500 mm 嘅大型隧道，無法施工小型喉管",
+        "D": "因為 Pipe Coring 同 Pipe Bursting 喺香港均被路政署全面禁止使用"
+      },
+      "answer": "B",
+      "explanation": "重力污水渠對縱向坡度精度要求極高，一旦出現局部倒坡或下垂（Backfall / Ponding）就會積泥淤塞。TBM Pipe Jacking 以剛性套管配激光導向系統，可實現毫米級精度；HDD 鑽桿柔性高、在軟硬不均地層極易偏移，故多用於不受坡度限制嘅加壓管（Rising Main）或電纜；Pipe Bursting 係原位撐爆現有舊渠換新渠且震動大，不適用於新建管網；Pipe Coring 則適用於較短距離、較淺深度嘅村巷段。",
+      "reference": "DC/2023/14 Trenchless Options Review — TBM Pipe Jacking vs HDD / Pipe Bursting / Pipe Coring"
+    },
+    {
+      "id": "TECH-014",
+      "categoryId": "technical-drainage",
+      "question": "喺 SPSSPS 走線方案比較中，為何最終採納 Option 3（約 86m 單一連續頂進）而非原走線（82m）、Option 1 或 Option 2？當接收井空間極度受限（如鄰近大樹或管線）時可採用咩回收方法？",
+      "options": {
+        "A": "Option 3 單一連續頂進、只加設一個沙井，計算與現有活渠外表面淨距達 600 mm；避免原走線受大樹／接收井限制、Option 1 須兩次頂進兼暴露活渠及佔用未來村屋地、以及 Option 2 有兩隻 90° 彎及更深明挖。接收井空間不足時可採 Pull-back Method 沿已裝套管退回始發井回收 TBM",
+        "B": "Option 3 總長度最短且完全無須興建任何沙井；空間不足時將 TBM 直接埋棄於地底",
+        "C": "Option 2 因為有兩隻 90° 彎可以有效減慢流速，但因造價太低而被否決",
+        "D": "Option 1 雖然只需要單次頂進，但因為與活渠淨距過大（超過 2 米）而不被 DSD 接受"
+      },
+      "answer": "A",
+      "explanation": "方案比選要全面權衡樹木保護、地權、施工風險及水力表現：原走線（82m）受大樹 TPZ 及接收井空間限制；Option 1 需兩次頂進、會暴露活渠兼佔用未來村屋用地；Option 2 涉及兩隻 90° 急彎（增加水頭損失及維修難度）並須更深明挖；Option 3 透過單一連續頂進（約 86m）加設一個沙井，既避開樹木與村屋地，亦計算確保與活渠外表面有 600 mm 淨距。若接收井受限無法吊出機頭，可採用 Pull-back Method 將 TBM 沿已安裝套管退回始發井回收。",
+      "reference": "DC/2023/14 SPSSPS Option 3 Alignment & Pull-back Recovery Method"
+    },
+    {
+      "id": "TECH-015",
+      "categoryId": "technical-drainage",
+      "question": "進行泥水平衡 TBM 頂管施工時，關於泥水倉壓力（Slurry Face Pressure）、膨潤土潤滑漿（Bentonite Lubrication）及中繼間（IJS）嘅控制，以下邊項正確？",
+      "options": {
+        "A": "泥水倉壓力必須長期高於被動土壓力，以確保絕對唔會塌方；貫通後保留膨潤土於環隙作永久緩衝",
+        "B": "泥水倉壓力須介乎「主動土壓力＋靜水壓力」（防塌方沉降）與「被動土壓力／上覆土重」（防隆起 Heave 及冒漿 Frac-out）之間並實時監察進出漿平衡；膨潤土減低外壁摩阻，貫通後須用水泥漿置換防長期沉降；頂距過長（通常 > 80–100m）或近推力極限時設 IJS",
+        "C": "膨潤土只用於冷卻 TBM 刀盤，與外壁摩阻（Skin Friction）無關；IJS 只用於頂距少於 20m 嘅短段",
+        "D": "出洞切開鋼板樁時應直接以火焰切割加快進度，待湧水出現後再補打橡膠止水環"
+      },
+      "answer": "B",
+      "explanation": "泥水平衡頂管成敗關鍵在於平衡面壓：過低（低於主動土壓力＋靜水壓力）會引致開挖面失穩同地面沉降（Settlement）；過高（超過被動土壓力／上覆土重）會造成路面隆起（Heave）甚至泥漿噴出地面（Frac-out）。膨潤土注入過挖環隙減低摩阻，但因其不會硬化，貫通後必須以水泥漿置換（Contact/Annulus Grouting）防止長期地面沉降。出洞／進洞前須於井外做土體加固灌漿（Jet / TAM Grouting）、井內裝橡膠止水環（Entry/Exit Rubber Seal），切開鋼板樁前必須先鑽探水孔（Probing Holes）確認乾燥穩定。",
+      "reference": "DC/2023/14 TBM Pipe Jacking Control — Slurry Pressure, Bentonite, IJS & Portal Sealing"
+    },
+    {
+      "id": "TECH-016",
+      "categoryId": "technical-drainage",
+      "question": "喺 SPSSPS Option 3 頂管推進前，工程團隊點樣實地驗證與現有活渠之間確實存在 600 mm 外表面淨距？如果開挖後發現實際淨距遠少於 600 mm，正確工程應變係咩？",
+      "options": {
+        "A": "單憑十年前嘅政府紀錄圖（Utility Record Plan）直接開機頂進，撞穿後再搶修",
+        "B": "執行驗證三步：① GPR／電磁管線掃描；② 揭開上下游沙井蓋實測高程；③ 人工探坑（Hand-dug Trial Pits）目視確認外頂。若實測淨距不足，立即發 Early Warning，評估調深坡度（須覆核水力）或實施臨時 Over-pumping，最壞情況設 Rescue Pit",
+        "C": "直接喺活渠正上方使用重型風炮機開挖至渠頂確認位置；若淨距不足，自行強行將活渠壓低 200 mm",
+        "D": "只須加密 AAA 監測讀數，無須通知 PM 或檢討走線"
+      },
+      "answer": "B",
+      "explanation": "紀錄圖往往存在誤差，穿越重要活渠必須以「三步驗證」確認實際三維位置：① GPR／電磁掃描作無損定位；② 揭開上下游沙井蓋直接量度渠底高程（Invert Levels）及管徑推算外頂；③ 人工探坑（Hand-dug Trial Pits）目視核實管頂位置。推進穿越時加密測量及 AAA 監測；若發現實測淨距不足，必須按合約發 Early Warning，評估能否微調深坡度（同時覆核水力自清及下游接駁高程）或以臨時 Over-pumping 處理活渠，最壞情況需建 Rescue Pit 應急。",
+      "reference": "DC/2023/14 Live Sewer Crossing Verification & Contingency Protocol"
+    },
+    {
+      "id": "TECH-017",
+      "categoryId": "technical-drainage",
+      "question": "針對 6–7 米深頂管井嘅臨時支撐（ELS）、防滲底板抗浮設計及 GI 報告判讀，以下邊項敘述最符合香港法定及岩土工程要求？",
+      "options": {
+        "A": "ELS 由顧問公司 RE 親自設計即可施工，無須獨立核證；底板抗浮安全系數只需 ≥ 0.85",
+        "B": "ELS（如 2–3 層支撐及防滲底板厚度）須由承建商 Temporary Works Designer 設計並由 ICE（Independent Checking Engineer）獨立核證；須核查傾覆、滑移、水力破壞（Piping）、鋼構件強度及沉降，底板抗浮安全系數 ≥ 1.1–1.2；GI 報告須重點查 SPT N-value、RQD／孤石（Boulders）及 Piezometer 地下水位",
+        "C": "GI 報告只需要睇土壤顏色描述，地下水位可以按經驗假設為地面以下 10 米",
+        "D": "打鋼板樁遇到堅硬地下障礙物時，應開大震動錘油門強行打穿以防延誤進度"
+      },
+      "answer": "B",
+      "explanation": "按香港要求，深開挖 ELS 屬承建商臨時工程，由承建商委聘 Temporary Works Designer（TWD）設計，並須經獨立核證工程師（ICE）審核簽證後方可施工。核查涵蓋 Overturning、Sliding、Hydraulic Failure（Piping）、Steel Member Capacity 及 Excessive Settlement；底板抗浮（浮重＋樁摩阻力 vs 向上靜水浮力）安全系數須 ≥ 1.1–1.2。GI 報告三大核心數據係 SPT N-value（土層密實度）、RQD 及孤石（決定 TBM 刀盤選型）、以及 Piezometer 水位（降水、抗浮與泥水倉壓力）。撞障礙物絕不可強打，否則會造成鋼板樁鎖扣撕裂（De-clutching）喪失止水功能。",
+      "reference": "DC/2023/14 ELS Design, ICE Checking & GI Interpretation"
+    },
+    {
+      "id": "TECH-018",
+      "categoryId": "technical-drainage",
+      "question": "深井打鋼板樁遇阻、頂管反力塊（Thrust Block）合約性質，以及工地 AAA 監測系統到達 Action Level（100% 極限）時，以下邊項處理完全正確？",
+      "options": {
+        "A": "撞障礙物即刻停打防鎖扣撕裂（De-clutching），淺層（< 2–3m）預挖清理、深層預鑽孔（Pre-boring）或局部灌漿止水並發 Early Warning 查 Site Information 是否屬 Clause 60.1(12)；反力塊正常屬承建商臨時工程（僅因 PMI 或 60.1(12) 始構成 CE），拆除宜用低震動 Hydraulic Bursting；AAA 到達 Action Level 時須立即停工、通知 RE/TWD/ICE/持份者並採取緊急穩定措施",
+        "B": "AAA 到達 Alert（50%）已須立即全盤停工並回填；到 Action Level（100%）才開始加密監測",
+        "C": "反力塊不論原因一律自動計作 Compensation Event；拆除時應喺村屋旁使用大型爆破最快捷",
+        "D": "打鋼板樁遇阻時只要轉用較薄鋼板樁便可繞過，毋須發 Early Warning"
+      },
+      "answer": "A",
+      "explanation": "本題綜合三大工地關鍵判斷：① 鋼板樁遇阻立即停打防 De-clutching，淺層（< 2–3m）預挖清理、深層採預鑽孔或局部灌漿止水，同時發 Early Warning 並對照 Site Information 評估是否符合 NEC4 Clause 60.1(12)；② 反力塊（Thrust Block）正常係承建商為完成頂管而設嘅臨時工程，只有因 PMI 改 Scope 或 60.1(12) 不可預見地質先構成 CE，拆除宜用低震動液壓破碎鉗（Hydraulic Bursting）；③ AAA 機制中：Alert（~50%）加密監測、Alarm（~75–80%）檢討工法及備妥加固、Action（100%）必須立即停工、通知 RE/TWD/ICE 及持份者並實施加支撐／灌漿／回填反壓等緊急穩定措施。",
+      "reference": "DC/2023/14 Sheet Piling Obstruction, Thrust Block & AAA Monitoring Protocol"
+    },
+    {
+      "id": "COMM-001",
+      "categoryId": "commercial-nec4",
+      "question": "Contract DC/2023/14（HK$119.75M）採用 NEC4 ECC Option C（Target Contract with Activity Schedule）。關於 Option C 嘅月結付款同最終結算機制，以下邊項正確？",
+      "options": {
+        "A": "每月按 Activity Schedule 完成項目固定總價付款，完工時不作任何成本調整",
+        "B": "每月按實際確認嘅 Defined Cost + Fee 實報實銷，Activity Schedule 決定目標價（Target Price）；完工時按 Clause 53 合約比例計算 Pain/Gain Share（省錢共享、超支共擔）",
+        "C": "每月按 BoQ 實際重度數量付款，超出預算時由承建商單獨承擔 100% 超支",
+        "D": "每月按承建商申報嘅所有發票全額付款，包括返工及無單據費用，無須開簿審計"
+      },
+      "answer": "B",
+      "explanation": "NEC4 ECC Option C 係目標價連作業清單合約（Target Contract with Activity Schedule）：工程期間每月按 Defined Cost + Fee（PWDD）實報實銷（必須剔除 Disallowed Cost），Activity Schedule 嘅總和構成目標價（Total of the Prices）。完工時按 Clause 53 比較最終 PWDD 與目標價，以合約訂明嘅 Share Ranges 計算 Pain/Gain Share，鼓勵雙方合作控成本。",
+      "reference": "NEC4 ECC Option C — Clause 11.2(29) PWDD & Clause 53 Contractor's Share"
+    },
+    {
+      "id": "COMM-002",
+      "categoryId": "commercial-nec4",
+      "question": "比較 NEC4 下採用 Activity Schedule（如 Option C）與 Bill of Quantities（BoQ，按 CESMM4 編製，如 Option B/D）時，數量風險（Quantity Risk）嘅分配及 BoQ 結構點樣區分？",
+      "options": {
+        "A": "CESMM4 編製嘅 BoQ 只包含 Measured Works，絕不包含 Preliminaries 或 Daywork Schedules",
+        "B": "Activity Schedule 由業主承擔數量風險；BoQ 由承建商承擔全部數量偏差風險",
+        "C": "Activity Schedule 屬分項總價，由承建商承擔數量風險；BoQ（CESMM4 包含 Preambles、Preliminaries、Measured Works、Provisional Sums、Daywork Schedules）按實際重度結算，由業主承擔數量風險",
+        "D": "在 Option C 下，一旦實際開挖土方量比承建商投標時估算多 5%，目標價（Target Price）會自動按單價重度調高"
+      },
+      "answer": "C",
+      "explanation": "Activity Schedule 係分項總價（Lump-sum activities），承建商於投標時自行量度並承擔數量風險（除非構成 CE 更改 Scope，否則 Target Price 不因工程量估算偏差而調整）。相反，BoQ（按土木工程標準量度方法 CESMM4 編製，涵蓋 Preambles、Preliminaries、Measured Works、Provisional Sums 及 Daywork Schedules）屬重度合約，由業主承擔數量風險。",
+      "reference": "NEC4 ECC Option C vs Option B/D & CESMM4 Structure"
+    },
+    {
+      "id": "COMM-003",
+      "categoryId": "commercial-nec4",
+      "question": "喺 NEC4 ECC 合約架構入面，邊個角色負責簽發最終嘅「Defects Certificate（缺失證明書）」？佢同 Project Manager（PM）嘅核心分工係點？",
+      "options": {
+        "A": "由 Project Manager 同時負責審批 Programme、簽發付款及簽發 Defects Certificate",
+        "B": "由 Contractor 嘅 Site Agent 簽發 Defects Certificate，再由 PM 副署",
+        "C": "由 Supervisor 負責品質監控（Quality）、見證測試、發出 Notification of Defects（Clause 43）及簽發最終 Defects Certificate；PM 則管 Time、Cost、Scope（審批 Programme、發 PMI、主持 Early Warning、評估 CE、Clause 50 付款）",
+        "D": "由 Supervisor 負責評估 Compensation Events 及簽發付款證書，PM 只負責地盤日常品質巡查"
+      },
+      "answer": "C",
+      "explanation": "NEC4 刻意將商業／進度權力同品質獨立監察分開：PM 掌管 Time、Cost、Scope（審批進度表、發 PMI、Early Warning、評估 CE、Clause 50 付款）；Supervisor 專責 Quality、見證測試、發出 Notification of Defects（Clause 43）及簽發最終 Defects Certificate（Clause 44.3）。將 Defects Certificate 誤當成由 PM 簽發係面試極常見陷阱！另外 PM 可委任 PM's Delegate（如 RE）行使日常授權職責（如批 TTA 及發指示）。",
+      "reference": "NEC4 ECC — Core Clauses 14, 41–44 & 50 (Roles of PM, Supervisor & Delegate)"
+    },
+    {
+      "id": "COMM-004",
+      "categoryId": "commercial-nec4",
+      "question": "喺 DC/2023/14 項目中，Project Manager 根據邊條條款發出 PMI（例如 PMI 019 指示將某段改為無坑挖掘）以更改 Scope 或 Key Date？呢個動作隨後點樣關聯去 Compensation Event？",
+      "options": {
+        "A": "按 Clause 31.3 發出 PMI；且承建商須承擔所有因更改 Scope 帶來嘅額外成本",
+        "B": "按 Clause 15.1 發出 PMI；但更改 Scope 唔會觸發 Compensation Event",
+        "C": "按 Clause 43 發出 PMI；並歸類為 Clause 60.1(12) 不可預見地質條件",
+        "D": "按 Clause 14.3 發出 PMI 更改 Scope 或 Key Date；此項變更觸發 Clause 60.1(1) 成為 Compensation Event（如 NCE 023）"
+      },
+      "answer": "D",
+      "explanation": "NEC4 ECC Clause 14.3 授權 Project Manager 發出指示（PMI）更改 Scope 或 Key Date（如本項目 PMI 019 改無坑挖掘）。當 PM 發出更改 Scope 嘅指示時，根據 Clause 60.1(1) 即構成 Compensation Event（如 NCE 023），且按 Clause 61.1 應由 PM 自行通知並指示報價（Clause 61.2）。",
+      "reference": "NEC4 ECC — Clause 14.3 (PMI) & Clause 60.1(1) (Change to Scope)"
+    },
+    {
+      "id": "COMM-005",
+      "categoryId": "commercial-nec4",
+      "question": "根據 NEC4 ECC Clause 15.1（Early Warning），邊一方有責任發出早期預警？如果承建商明知風險卻漏發經驗承建商理應發出嘅 Early Warning，日後評估相關 Compensation Event 時會有咩後果？",
+      "options": {
+        "A": "PM 同 Contractor 皆有雙向責任盡快通知可能加價、延誤 Completion/Key Date 或影響性能之事項；若承建商漏發，按 Clause 63.7 評估 CE 時將假設其已及早通知而扣減本可避免嘅額外成本與延誤",
+        "B": "只有承建商須發 Early Warning；漏發會直接導致整單 CE 賠償歸零",
+        "C": "只有 PM 須發 Early Warning；漏發只作口頭警告，完全不影響 CE 評估金額",
+        "D": "Early Warning 須待問題發生並造成實際延誤後 8 星期內補發即可"
+      },
+      "answer": "A",
+      "explanation": "NEC4 Clause 15.1 確立雙向（Mutual）早期預警機制——PM 同 Contractor 任何一方一旦察覺可能增加總價、延誤 Completion Date / Key Date 或影響工程性能嘅事項，均須盡快通知對方並召開風險檢討會議。若承建商未有發出一個有經驗承建商理應發出嘅 Early Warning，按 Clause 63.7，PM 評估 CE 時會當作佢已及早發出處理，從而剔除原本可以透過及早減緩措施避免嘅費用與工期損失。",
+      "reference": "NEC4 ECC — Clause 15.1 (Early Warning) & Clause 63.7 (Assessment where EW not given)"
+    },
+    {
+      "id": "COMM-006",
+      "categoryId": "commercial-nec4",
+      "question": "承建商根據 NEC4 ECC Clause 26（Subletting）申請分判部分工程（例如無坑頂管或喉管焊接分判商）時，PM／工程團隊審核批核必須查核以下邊組關鍵項目？",
+      "options": {
+        "A": "只須核對分判商報價是否為最低價即可批准，無須檢視合約條款",
+        "B": "核查分判商往績、財務穩健性、RSTCS（註冊專門行業承造商制度）牌照、安全與 QA 承諾，並確認分判合約納入 NEC4 條款及 Option C 必需嘅開簿審計權（Open-book Accounting）",
+        "C": "分判合約只需簽署簡單口頭協議，因 Option C 只審計總承建商賬目而不涉及分判商",
+        "D": "PM 只可拒絕分判商參與安全高危工序，無權審閱分判合約條件"
+      },
+      "answer": "B",
+      "explanation": "按 NEC4 Clause 26，承建商分判工程須經 PM 同意。喺香港公營工程及 Option C 目標價合約下，除審視分判商過往業績、財務狀況、RSTCS 註冊牌照、安全及 QA 承諾外，更關鍵係審查分判合約條款是否背對背納入 NEC4 要求，尤其必須包含開簿審計權（Open-book Accounting），否則 PM 無法核實 Defined Cost 及剔除 Disallowed Cost。",
+      "reference": "NEC4 ECC — Clause 26 (Subcontracting / Open-book Accounting) & HK RSTCS"
+    },
+    {
+      "id": "COMM-007",
+      "categoryId": "commercial-nec4",
+      "question": "根據 NEC4 ECC Clause 31.3，Project Manager 可以拒絕（Not Accept）承建商提交嘅進度表（Programme）嘅法定理由一共有 4 個。以下邊項「唔屬於」該 4 個法定理由？",
+      "options": {
+        "A": "承建商嘅施工計劃不可行（Not practicable）",
+        "B": "進度表遺漏合約要求顯示嘅資料（Missing required information），或不符合 Scope（例如未取得 XP 卻排期開挖公眾路）",
+        "C": "進度表嘅施工速度不現實（Not realistic，例如預計鋪管進度嚴重脫離 Site Diary 實績）",
+        "D": "承建商提交嘅預計完工日期（Planned Completion）比合約 Completion Date 早咗兩個月，令項目產生 Terminal Float"
+      },
+      "answer": "D",
+      "explanation": "Clause 31.3 訂明 PM 拒絕 Programme 嘅 4 個法定理由為：① 不可行（Not practicable）；② 漏合約要求資料（Does not show required info）；③ 不現實（Not realistic）；④ 不符合 Scope（Does not comply with Scope）。承建商計劃提早完工產生 Terminal Float（屬於承建商擁有）並唔係拒絕理由，如果 PM 用非合約理由拒絕，反而會觸發 Clause 60.1(9) 成為 CE！",
+      "reference": "NEC4 ECC — Clause 31.3 (Four Reasons for Not Accepting a Programme)"
+    },
+    {
+      "id": "COMM-008",
+      "categoryId": "commercial-nec4",
+      "question": "當承建商提交進度表（Programme）後，Project Manager 須於幾耐內回覆接納或按 Clause 31.3 列出理由拒絕？如果 PM 逾期一直唔覆會有咩合約後果？",
+      "options": {
+        "A": "PM 須於 2 星期內回覆；若逾期且經承建商發通知提點後再過 1 星期仍無回覆，會觸發 Clause 60.1(9) 成為 Compensation Event（注意：並唔係自動視作接納）",
+        "B": "PM 須於 4 星期內回覆；若逾期無覆，進度表即自動失效並罰款承建商",
+        "C": "PM 須於 7 日內回覆；逾期無覆即自動將 Completion Date 順延 1 個月",
+        "D": "NEC4 對 PM 審批進度表並無設定回覆時限，PM 可於完工前一次過批核"
+      },
+      "answer": "A",
+      "explanation": "按 NEC4 ECC Clause 31.3，PM 必須於收到 Programme 後 2 星期內通知承建商接納或列出合約理由拒絕。若 PM 逾期未覆，承建商發出提點通知後若 PM 再過 1 星期仍未回覆，就屬於「PM 無合理理由扣起／逾期不給予接納」，會觸發 Clause 60.1(9) 成為 Compensation Event（或按 NEC4 條文於特定提醒後視為默示接納／CE 風險，核心係嚴格遵守 2 星期＋1 星期時限，避免因 PM 延誤令業主招致 CE）。",
+      "reference": "NEC4 ECC — Clause 31.3 & Clause 60.1(9) (Timeframe for Programme Acceptance)"
+    },
+    {
+      "id": "COMM-009",
+      "categoryId": "commercial-nec4",
+      "question": "根據 NEC4 ECC Clause 32.2，承建商幾時需要提交修訂進度表（Revised Programme）？佢嘅核心作用係咩？",
+      "options": {
+        "A": "只需喺合約動工時交一次，之後全程以該基準進度表作唯一參考",
+        "B": "只有在項目超支超過 20% 時才須提交 Revised Programme",
+        "C": "須按合約訂明嘅時間間隔（例如每月一次）或於 PM 指示時提交，以反映實際施工進度、餘下工序計劃以及所有已通知／已實施 Compensation Events 對工期嘅影響",
+        "D": "由 Supervisor 負責每月編製並派發予承建商強制執行"
+      },
+      "answer": "C",
+      "explanation": "NEC4 視 Accepted Programme 為活文件（Live Management Tool）。Clause 32.2 規定承建商必須於合約指定間隔（Contract Data 訂明，通常每月）或應 PM 指示（或承建商自行選擇）提交 Revised Programme，如實反映實際進度、任何變更及 CE 對 Critical Path、Key Dates 與 Planned Completion 嘅影響，確保雙方有客觀基準評估工期。",
+      "reference": "NEC4 ECC — Clause 32.1 & Clause 32.2 (Revising the Programme)"
+    },
+    {
+      "id": "COMM-010",
+      "categoryId": "commercial-nec4",
+      "question": "關於 NEC4 ECC Clause 43 至 46 嘅缺失管理（Defects），以下邊種處理完全符合合約條款？",
+      "options": {
+        "A": "承建商於 Defect Correction Period 內修復自身缺失嘅成本，於 Option C 下可計入 Defined Cost 實報實銷",
+        "B": "於 Defects Date（通常完工後 12 個月）前雙方皆須通知缺失；承建商須於 Defect Correction Period 內自費修復（屬 Disallowed Cost）；若拒不修復，PM 按 Clause 46 評估第三方代修費用扣錢；若業主願意接受輕微不影響功能嘅缺失，可按 Clause 45 協商扣減 Prices",
+        "C": "只要完工過咗 1 個月，Supervisor 就無權再發出 Notification of Defects",
+        "D": "業主即使接受輕微外觀缺失（Clause 45），亦唔可以扣減合約 Prices"
+      },
+      "answer": "B",
+      "explanation": "NEC4 缺失管理非常清晰：喺 Defects Date（一般完工後 12 個月）前，Supervisor 同 Contractor 均須按 Clause 43 互相通知缺失；承建商必須於 Defect Correction Period 內修復，相關返工成本按 Clause 11.2(26) 屬 Disallowed Cost（唔可以喺 Option C 報銷）。若承建商唔修復，PM 按 Clause 46 評估由第三方修復之費用從付款扣除；若屬輕微缺失且業主同意唔修，雙方可按 Clause 45 修改 Scope 並相應扣減 Prices（及／或提早工期）。",
+      "reference": "NEC4 ECC — Clauses 43–46 (Defects Notification, Correction, Acceptance & Uncorrected Defects)"
+    },
+    {
+      "id": "COMM-011",
+      "categoryId": "commercial-nec4",
+      "question": "喺鄉村開挖污水渠期間遇到地底未有標示嘅大型花崗岩孤石層，承建商想按 NEC4 ECC Clause 60.1(12) 申請 Compensation Event，必須符合邊個法定門檻？",
+      "options": {
+        "A": "只要地質與承建商投標時嘅個人主觀猜測不同即自動成立",
+        "B": "Clause 60.1(12) 只適用於極端暴雨天氣，不適用於地底物理條件",
+        "C": "只要施工費用增加超過 HK$10,000 即自動歸類為 Clause 60.1(12)",
+        "D": "該物理條件須屬「一個有經驗嘅承建商於合約日期按 Site Information、公開資料及現場視察判斷，認為發生機會極低（so small a chance of occurring that it would have been unreasonable to have allowed for them）」"
+      },
+      "answer": "D",
+      "explanation": "Clause 60.1(12) 規管不可預見物理條件（Unforeseen Physical Conditions），核心客觀準則係：將實況與合約 Site Information（如 GI 報告）、公開可得資料及合理現場勘察比較，必須係一個有經驗承建商認為其發生機率極低、理應毋須於標價中預留風險嘅情況，先會構成 CE（並非所有遇石都自動成立，若 GI 已清楚顯示有孤石則不可索償）。",
+      "reference": "NEC4 ECC — Clause 60.1(12) & Clause 60.2 (Unforeseen Physical Conditions)"
+    },
+    {
+      "id": "COMM-012",
+      "categoryId": "commercial-nec4",
+      "question": "香港雨季頻繁，根據 NEC4 ECC Clause 60.1(13)，承建商要就惡劣天氣（Weather Measurement）成功申請 Compensation Event，必須滿足邊個條件？",
+      "options": {
+        "A": "只要當月落雨日數比上個月多一日即可索償",
+        "B": "每次懸掛黃色暴雨警告即自動延長工期 1 日並賠償費用",
+        "C": "該月份錄得嘅合約指定天氣指標必須達到「平均少於 10 年一遇（1-in-10-year）」嘅罕見程度，且須核對天文台數據與 Site Diary 確認實際影響 Critical Path 嘅超出部分",
+        "D": "惡劣天氣只可申請延長工期（EOT），喺 NEC4 下永遠唔可以調整合約價（Prices）"
+      },
+      "answer": "C",
+      "explanation": "NEC4 Clause 60.1(13) 採用高度客觀嘅氣象統計準則：當合約指定氣象站於某曆月錄得嘅天氣數值（如降雨量）超過「10 年一遇（once in ten years）」門檻，只有「超出該 1-in-10-year 基準」嘅部分先構成 CE，並須對照 Site Diary 驗證其對 Critical Path 嘅實際影響。注意：NEC4 中 CE 係一併評估時間與成本（Time & Cost together），而非傳統合約將 EOT 同 Loss & Expense 分拆。",
+      "reference": "NEC4 ECC — Clause 60.1(13) (Weather Measurement — 1-in-10-year Threshold)"
+    },
+    {
+      "id": "COMM-013",
+      "categoryId": "commercial-nec4",
+      "question": "關於 NEC4 ECC Clause 61.3 嘅「8 星期時效限制（8-week Time Bar）」，以下邊個情境承建商會因為逾期通知而喪失 Compensation Event 索償權？",
+      "options": {
+        "A": "PM 發出 PMI 019 更改 Scope（Clause 60.1(1)），而承建商超過 8 星期未通知",
+        "B": "承建商喺開挖時發現不可預見物理條件（Clause 60.1(12)），但喺知悉該事件已經發生後拖延超過 8 星期先向 PM 發出 CE 通知",
+        "C": "PM 自己發指示暫停某段工程，但 PM 忘記同時發 CE 通知",
+        "D": "PM 發出更改 Key Date 嘅指示後第 10 星期承建商才提交報價"
+      },
+      "answer": "B",
+      "explanation": "Clause 61.3 訂明 8 星期 Time Bar：對於「非由 PM 發出指示／證明／更改決定所引起」而需要承建商主動通知嘅 CE（例如 Clause 60.1(12) 不可預見地質或 60.1(13) 惡劣天氣），若承建商喺知悉事件後超過 8 星期仍未通知 PM，則喪失調整 Prices、Completion Date 及 Key Dates 嘅權利。相反，由 PM 發 PMI 更改 Scope（A/C）屬於 PM 自己應該按 Clause 61.1 通知嘅事件，不受承建商 8 星期 Time Bar 剝奪權利。",
+      "reference": "NEC4 ECC — Clause 61.1, 61.2, 61.3 (8-week Time Bar) & Clause 62"
+    },
+    {
+      "id": "COMM-014",
+      "categoryId": "commercial-nec4",
+      "question": "喺 DC/2023/14（NEC4 ECC Option C）月結審核承建商 Defined Cost 賬目時，以下邊項開支必須按 Clause 11.2(26) 列為「Disallowed Cost（不獲准成本）」剔除？",
+      "options": {
+        "A": "承建商為通過工地驗證而按合約 Scope 進行嘅首次正常 PE 喉氣壓測試費用（附完整單據）",
+        "B": "因承建商自己電熔焊接不良導致氣壓測試漏氣而重挖、重新焊接及覆測嘅返工開支，以及缺乏 Delivery Note／Time Sheet 支持嘅申報項目",
+        "C": "經 PM 按 PMI 019 指示改用無坑頂管而新增嘅 TBM 租賃及工料成本（具完整賬單）",
+        "D": "經 PM 批准分判並按規定提供開簿單據嘅 TWC 臨時工程核證費"
+      },
+      "answer": "B",
+      "explanation": "Option C 雖屬實報實銷（Defined Cost + Fee），但 Clause 11.2(26) 嚴格列出必須剔除嘅 Disallowed Cost，當中三大常見項目包括：① 無單據／賬目紀錄支持（缺 Delivery Note / Time Sheet）；② 未有用於提供工程（如未攞到 XP 卻白白安排人手機械喺工地閒置）；③ 因承建商自身缺失導致嘅返工（如試氣漏氣重焊、混凝土唔達標拆掉重做）。",
+      "reference": "NEC4 ECC Option C — Clause 11.2(26) (Disallowed Cost)"
+    },
+    {
+      "id": "COMM-015",
+      "categoryId": "commercial-nec4",
+      "question": "假設承建商喺尚未取得路政署挖掘准許證（XP）嘅情況下，自行提早安排一隊工人及挖泥機喺公眾路旁閒置待機兩日，並於 Option C 月結時將該兩日人工及機租計入 Defined Cost 申報。PM 應點處理？",
+      "options": {
+        "A": "全數批出，因為工人同機械確實有喺工地現場打卡",
+        "B": "將該筆閒置開支列為 Disallowed Cost（Clause 11.2(26)）從 Defined Cost 中剔除，因為該等資源「並未用於提供工程（Not used to Provide the Works）」",
+        "C": "容許納入 Defined Cost，但於完工時扣減 50% Fee",
+        "D": "自動批出 Clause 60.1(9) Compensation Event 補償承建商待機損失"
+      },
+      "answer": "B",
+      "explanation": "喺 Option C 成本核實中，資源「到咗現場」唔等於「用於提供工程（Used to Provide the Works）」。未獲批 XP 本身依法唔可以開挖，承建商在明知未有 XP 下白白調派人手機械閒置，有關浪費開支屬於 Clause 11.2(26) Disallowed Cost，必須從 Defined Cost 剔除，唔可以轉嫁予業主或計入 Pain/Gain Share 基數。",
+      "reference": "NEC4 ECC Option C — Clause 11.2(26) Disallowed Cost (Resources Not Used to Provide the Works)"
+    },
+    {
+      "id": "COMM-016",
+      "categoryId": "commercial-nec4",
+      "question": "喺 NEC4 ECC 合約中，「Key Date」同「Completion Date」有咩核心分別？喺 DC/2023/14 面對潛在樹木或走線延誤風險時，團隊用咩策略保住 KD3？",
+      "options": {
+        "A": "Key Date 同 Completion Date 完全相同，一份合約只可以設一個 Key Date",
+        "B": "Key Date 由承建商隨意自行更改，毋須 PM 發 PMI",
+        "C": "未達成 Key Date 不會引起任何財務責任，只有延誤 Completion Date 才會扣錢",
+        "D": "Key Date 係須達成特定條件（Condition）嘅里程碑日期，一份合約可設多個（如 DC/2023/14 透過 Advance Works 並行處理 XP、TTA 及 GI 勘探以保住 KD3）；Completion Date 係全盤完工日期，只有一個"
+      },
+      "answer": "D",
+      "explanation": "Completion Date 係整份合約（或 Sectional Completion 下各分部）嘅完工日期，核心全盤完工日期只有一個；Key Date 則係為配合其他承建商或接口而設、須於指定日期達成某項特定條件（Condition）嘅日期，合約可設多個（逾期達成須按 Clause 25.3 賠償業主因此額外產生嘅費用）。喺 DC/2023/14，團隊透過 Advance Works 並行提前辦理 XP、TTA 及 GI，成功鎖定及保住 KD3。",
+      "reference": "NEC4 ECC — Clause 11.2(9) Key Date, Clause 25.3 & DC/2023/14 KD3 Strategy"
+    },
+    {
+      "id": "COMM-017",
+      "categoryId": "commercial-nec4",
+      "question": "當一個 Compensation Event 經過 Clause 61.1 通知及 Clause 61.2 指示報價後，根據 Clause 62 承建商提交報價（Quotation）時，PM 喺評估 CE 嘅原則係點？",
+      "options": {
+        "A": "原則上以「事前預測（Forecast Defined Cost + Fee）」配合 CE 通知時之 Accepted Programme 評估時間與成本影響，促使雙方盡快達成協議鎖定目標價與工期",
+        "B": "必須等到該項工程全部做完先按實際發票事後實報實銷",
+        "C": "直接按承建商報價單金額全數批准，PM 無權自行作評估（PM's Assessment）",
+        "D": "一律採用投標時嘅舊單價乘以通脹率，毋須理會實際施工方法變更"
+      },
+      "answer": "A",
+      "explanation": "NEC4 CE 評估（Clauses 62–63）嘅精髓係「前瞻性預測（Prospective Forecast）」：按 Dividing Date 區分，已發生工作用 Actual Defined Cost，未發生工作用 Forecast Defined Cost 加 Fee，同時評估對 Accepted Programme Critical Path 嘅工期影響，目標係盡快敲定價格與工期而非拖到竣工大算賬。若承建商報價不合理或逾期未交，PM 有權按 Clause 64 作出 PM's Assessment。",
+      "reference": "NEC4 ECC — Clauses 61.1, 61.2, 62, 63 & 64 (CE Quotations & Assessment)"
+    },
+    {
+      "id": "COMM-018",
+      "categoryId": "commercial-nec4",
+      "question": "比較顧問工程師合約常見嘅「Reasonable Skill & Care」與「Fit for Purpose」兩項法律責任標準，點解顧問公司（如 MIEL）一般堅持前者而極力避免簽署後者？",
+      "options": {
+        "A": "Reasonable Skill & Care 屬顧問標準責任，僅於證明專業疏忽（Negligence）時承擔責任，獲專業彌償保險（PI Insurance）保障；Fit for Purpose 屬絕對責任（Strict/Absolute Obligation），不論有無疏忽只要達唔到預期功能就要賠，風險極高且一般 PI 保險不承保",
+        "B": "Fit for Purpose 責任比 Reasonable Skill & Care 更輕，所以業主一般不願意接受",
+        "C": "Reasonable Skill & Care 代表顧問毋須承擔任何設計錯誤責任，即使明顯計錯數亦免責",
+        "D": "只要有購買第三者公眾責任險（Public Liability Insurance），即可完全覆蓋 Fit for Purpose 責任"
+      },
+      "answer": "A",
+      "explanation": "法律與保險界線清晰：Reasonable Skill & Care 要求工程師發揮同業合理專業水平與謹慎，只在出現專業疏忽時須負法律責任，亦係標準 Professional Indemnity（PI）保險嘅承保範圍；Fit for Purpose 則屬絕對／嚴格責任（Strict Obligation），即使工程師已盡一切合理專業努力、毫無疏忽，只要最終成品未達預期效能就構成違約，絕大部分 PI 保單均明確排除 Fit for Purpose 責任。",
+      "reference": "Professional Liability — Reasonable Skill & Care vs Fit for Purpose (PI Insurance)"
+    },
+    {
+      "id": "HSW-001",
+      "categoryId": "health-safety",
+      "question": "喺香港進行 7 米深頂管井開挖、支撐、吊運及沙井內部接駁工序，以下邊組香港法例編號同規管範圍嘅配對「完全正確」？",
+      "options": {
+        "A": "Cap. 509 只適用於寫字樓而完全不適用於建築地盤；Cap. 59I 專管密閉空間氣體監測",
+        "B": "Cap. 28 管密閉空間安全；Cap. 59AE 管公眾道路挖掘准許證（XP）",
+        "C": "Cap. 59 & Cap. 59I（FIUO / CSSR）管開挖支撐吊運；Cap. 59AE 管密閉空間；Cap. 509（OSHO）管一般工作場所職安健與福利；Cap. 28 管公眾道路挖掘准許證（XP）",
+        "D": "Cap. 59AE 管吊運機械檢查；Cap. 59I 管工地廢水排放牌照"
+      },
+      "answer": "C",
+      "explanation": "香港工程安全與道路法例四大支柱必須準確記牢：Cap. 59《工廠及工業經營條例》（FIUO）及附屬 Cap. 59I《建築地盤（安全）規例》（CSSR）規管開挖、支撐、高空及吊運等建築工序；Cap. 59AE《工廠及工業經營（密閉空間）規例》專管 7m 深井及沙井密閉空間；Cap. 509《職業安全及健康條例》（OSHO）涵蓋工作場所職安健及福利；Cap. 28《土地（雜項條文）條例》規管公眾道路挖掘准許證（XP）。",
+      "reference": "HK Legislation — Cap. 59 / 59I (CSSR), Cap. 59AE, Cap. 509 (OSHO) & Cap. 28"
+    },
+    {
+      "id": "HSW-002",
+      "categoryId": "health-safety",
+      "question": "根據香港法例 Cap. 59AE《密閉空間規例》，進入 7 米深頂管井或活污水沙井前，邊個法定合資格人士負責編製風險評估、核證安全措施及簽發 Permit-to-Work（工作許可證）？",
+      "options": {
+        "A": "地盤管工（General Foreman）口頭批准即可",
+        "B": "路政署挖掘准許證稽查員（XP Inspector）",
+        "C": "挖掘機操作員或吊車信號員",
+        "D": "Designated Competent Person（DCP，指定合資格人士／合資格人士）"
+      },
+      "answer": "D",
+      "explanation": "按 Cap. 59AE 規定，進行密閉空間工作前必須由合資格人士（Competent Person / DCP）完成書面風險評估、核實所有安全預防措施（包括氣體測試、通風、隔離等）已經落實並簽發書面證明／工作許可證（Permit-to-Work），只准核准工人（Certified Workers）進入。",
+      "reference": "Cap. 59AE (Factories and Industrial Undertakings (Confined Spaces) Regulation) — DCP & Permit-to-Work"
+    },
+    {
+      "id": "HSW-003",
+      "categoryId": "health-safety",
+      "question": "除咗由 DCP 簽發 Permit-to-Work 之外，根據 Cap. 59AE 進入深沙井作業必須同時落實邊一組核心法定安全控制措施？",
+      "options": {
+        "A": "只需入井前測一次氣體，入井後可關閉抽風機以減低噪音",
+        "B": "只要佩戴普通外科口罩同反光衣，毋須設井口 Standby Person",
+        "C": "有效上游來水／能源隔離（Isolation）、實時連續氣體監測、強制機械通風、井口長駐候命人員（Standby Person），以及事前準備及演練緊急救援設備（如三腳架吊運＋呼吸器）",
+        "D": "由兩名工人同時入井互相照應即可，井口毋須留人駐守"
+      },
+      "answer": "C",
+      "explanation": "污水沙井存在 H2S、甲烷（CH4）、一氧化碳及缺氧等致命隱患，必須全面落實：上游隔離（防突發湧水／毒氣）、入井前及作業全程連續氣體監測、強制通風、井口長駐專責 Standby Person 保持通訊（嚴禁全體落井無人看守），以及現場備妥並事先演練三腳架吊運及自給式呼吸器（BA）救援程序。",
+      "reference": "Cap. 59AE & Labour Department Code of Practice for Safety and Health at Work in Confined Spaces"
+    },
+    {
+      "id": "HSW-004",
+      "categoryId": "health-safety",
+      "question": "沙井作業期間，突然發現井底一名工人懷疑吸入硫化氫（H2S）暈倒失聯，井口嘅 Standby Person 第一時間應該點做？",
+      "options": {
+        "A": "立即屏住呼吸衝落井底將暈倒同事背上地面，爭分奪秒",
+        "B": "先致電 Project Manager 請示是否批准報警，以免影響地盤安全紀錄",
+        "C": "向井底潑大量冷水嘗試弄醒工人",
+        "D": "嚴禁盲目衝落井！即刻響起緊急警報、啟動已配備呼吸器及三腳架嘅預定救援隊並致電報警（999），準確報告地盤位置及已知氣體危害"
+      },
+      "answer": "D",
+      "explanation": "密閉空間事故統計顯示，大量死亡個案係由未配戴呼吸器而盲目落井施救嘅「二次遇難者」造成！Standby Person 鐵律係「嚴禁未裝備呼吸器盲目下井」，必須即刻響警報、召喚配備自給式呼吸器（BA）及三腳架救援裝置嘅預定救援隊、立即報警並提供精準地址與已知危害資訊。",
+      "reference": "Cap. 59AE — Confined Space Emergency Rescue Protocol"
+    },
+    {
+      "id": "HSW-005",
+      "categoryId": "health-safety",
+      "question": "DC/2023/14 引入 4S（安全智慧工地系統）科技，包括 AI CCTV 進出監察、實時聯網氣體感測器及智能手錶。若工地突然斷網或 4S 系統當機，正確嘅安全管理原則係咩？",
+      "options": {
+        "A": "只要 4S 系統正常運作，便毋須安排井口 Standby Person 及書面 Permit-to-Work",
+        "B": "只要重啟 4S 路由器即可，期間工人可不帶個人氣體探測器繼續於井底施工",
+        "C": "「科技係輔助，法定程序先係底線」——即使 4S 斷網或故障，仍必須依靠法定紙本／備用 Permit、工人隨身獨立聲光警報個人氣體探測器及井口 Standby Person 維持安全底線",
+        "D": "因為已經有智能手錶監察心跳，所以毋須進行入井前強制通風"
+      },
+      "answer": "C",
+      "explanation": "4S（Smart Site Safety System）嘅定位係「主動預警同雙重保障」，絕唔可以取代 Cap. 59AE 法定程序！工程師必須緊記「科技係輔助，法定程序先係底線」——任何時候即使網絡中斷或平台故障，工人隨身獨立聲光警報氣體探測器、機械通風、Permit-to-Work 及井口 Standby Person 仍然獨立運作保障生命安全。",
+      "reference": "DEVB Smart Site Safety System (4S) & Cap. 59AE Statutory Baseline"
+    },
+    {
+      "id": "HSW-006",
+      "categoryId": "health-safety",
+      "question": "審核承建商提交嘅施工方案（Method Statement）時，除咗核對施工範圍、步驟、ICE 核證臨時工程及 QA/QC Hold Points 外，常用邊個管理框架全面檢視有無遺漏？",
+      "options": {
+        "A": "4M1E 框架（Man 人員資歷、Machine 機械檢驗、Material 物料合規、Method 施工步驟與 Hold Points、Environment 環境／交通／管線限制）",
+        "B": "只用 SWOT 分析檢視承建商利潤率",
+        "C": "只核對 Method Statement 頁數是否超過 50 頁",
+        "D": "只檢查承建商公司印章，細節留待出意外後才審查"
+      },
+      "answer": "A",
+      "explanation": "使用 4M1E（Man、Machine、Material、Method、Environment）框架審核 Method Statement 最有系統且不易掛一漏萬：Man（DCP、合資格焊工、吊車手牌照）、Machine（吊機 LGA/LGE 表格、TBM 參數）、Material（認可物料與測試證書）、Method（分步程序、ICE 核證 ELS、QA/QC Hold Points）、Environment（地下管線、TPZ、TTA、噪音及水質控制）。",
+      "reference": "DC/2023/14 Method Statement Review — 4M1E Framework"
+    },
+    {
+      "id": "HSW-007",
+      "categoryId": "health-safety",
+      "question": "編製及審查風險評估（Risk Assessment）時，控制危害必須嚴格遵循「控制層級（Hierarchy of Controls）」。由「最有效／最優先」到「最後防線」嘅正確順序係咩？",
+      "options": {
+        "A": "PPE → 行政管理 → 工程控制 → 替代 → 消除",
+        "B": "只要派發足夠 PPE 並張貼警告標語，便毋須考慮消除或工程控制",
+        "C": "行政管理 → Elimination（消除）→ PPE → 工程控制 → 替代",
+        "D": "Elimination（消除）→ Substitution（替代）→ Engineering Controls（工程控制）→ Administrative Controls（行政管理）→ PPE（個人防護裝備）"
+      },
+      "answer": "D",
+      "explanation": "Hierarchy of Controls 由最有效到最後防線依次為：① Elimination（從設計／工法徹底消除危害，如以無坑頂管消除長段深明挖）；② Substitution（以低風險替代高風險，如用無毒／低震動設備）；③ Engineering Controls（工程實體防護，如 ELS 支撐、強制通風）；④ Administrative Controls（行政程序、Permit-to-Work、輪班培訓）；⑤ PPE（最後防線，只保護佩戴者且依賴個人自律）。",
+      "reference": "Risk Assessment — Hierarchy of Controls (ISO 45001 / HSE / HK LD)"
+    },
+    {
+      "id": "HSW-008",
+      "categoryId": "health-safety",
+      "question": "你巡查上水鄉地盤期間，目擊兩名工人正走入一條超過 2 米深、完全無任何支撐（Unshored）且邊坡出現裂紋嘅泥坑（或見到有人無 Permit 準備落深沙井）。作為工程師，你嘅即時標準應變步驟係咩？",
+      "options": {
+        "A": "影相紀錄後返回寫字樓發電郵提醒承建商下星期開安全會時檢討",
+        "B": "因為你唔係承建商安全主任，無權叫停工人，只可口頭勸籲佢哋做快啲早啲上返嚟",
+        "C": "即場行使停工權立即叫停工序並撤離工人至安全位置 → 通知 Safety Officer、Site Agent 及 RE → 影相存證並發出書面整改通知 → 整改完成後親自覆檢並確認重簽 Permit 先准復工",
+        "D": "自行跳落坑幫工人扶住泥壁直到鋪完喉管"
+      },
+      "answer": "C",
+      "explanation": "面對即時生命威脅（Imminent Danger），任何工程師都有絕對責任同權力立即叫停高危作業、先將工人撤離危險區域；隨後即時通報 Safety Officer、Site Agent 及 RE，影相紀錄並發出書面整改要求（Site Safety Instruction / NCR），必須待合規支撐或 Permit 全部落實並經親自覆檢合格後，方可批准復工。",
+      "reference": "Cap. 59I (CSSR) Excavation Safety & Immediate Stop-Work Procedure"
+    },
+    {
+      "id": "HSW-009",
+      "categoryId": "health-safety",
+      "question": "根據香港法例 Cap. 28《土地（雜項條文）條例》，承建商喺公眾道路未持有有效挖掘准許證（Excavation Permit, XP）便擅自動工開挖，或者批期屆滿逾期未還原路面，分別會有咩後果？",
+      "options": {
+        "A": "無有效 XP 開挖公眾路屬刑事違法，須即時停工並上報；若逾期未完成還原，路政署（HyD）可收取高昂每日經濟成本（Economic Cost）；此外圍板、指示牌或 TTA 唔合規亦會喺 XP Audit 中被扣分（Demerit Points）",
+        "B": "只須事後補交申請表，不會構成違法或罰款",
+        "C": "逾期還原只會被運輸署罰款港幣 320 元定額罰款",
+        "D": "只要已經向村代表口頭交代，喺公眾道路開挖可豁免申請 Cap. 28 XP"
+      },
+      "answer": "A",
+      "explanation": "根據 Cap. 28，喺公眾街道開挖必須持有有效 XP，無證開挖屬違法行為（可被檢控），一旦發現必須立即停工及上報。若未能於 XP 有效期內完工還原而需申請延期，路政署會按道路級別徵收每日「經濟成本（Economic Cost）」；而且工地圍板、安全標誌、照明或 TTA 不符要求，會喺 HyD XP Audit 被扣減 Demerit Points，直接影響承建商及發證紀錄。",
+      "reference": "Cap. 28 (Land (Miscellaneous Provisions) Ordinance) — XP, Economic Cost & Demerit Points"
+    },
+    {
+      "id": "HSW-010",
+      "categoryId": "health-safety",
+      "question": "制定同審批公眾道路臨時交通安排（TTA）時，必須跟從邊本法定技術守則？並經邊個跨部門小組向邊三個政府部門取得批准？",
+      "options": {
+        "A": "跟從《DSD Sewerage Manual》，只需渠務署內部批准即可實施封路",
+        "B": "跟從《CS1 混凝土標準》，只需承建商安全主任簽字即可封閉行車線",
+        "C": "跟從建築物條例，只需屋宇署（BD）及消防處（FSD）批准",
+        "D": "跟從路政署《道路工程的照明、標誌及防護工作守則》（LSG CoP），經 TMLG（交通管理聯絡小組）取得運輸署（TD）、警務處（HKPF）及路政署（HyD）批准"
+      },
+      "answer": "D",
+      "explanation": "香港所有公眾道路工程之臨時交通安排（TTA）均須嚴格依從路政署《Code of Practice for the Lighting, Signing and Guarding of Road Works》（LSG CoP），並提交予 TMLG（Traffic Management Liaison Group，交通管理聯絡小組），由運輸署（TD）、香港警務處（HKPF）及路政署（HyD）審核批准後方可落實。",
+      "reference": "HyD LSG CoP (Lighting, Signing and Guarding) & TMLG Approval (TD / HKPF / HyD)"
+    },
+    {
+      "id": "HSW-011",
+      "categoryId": "health-safety",
+      "question": "喺上水鄉狹窄村路進行污水渠施工而須實施「單線雙程（Single-lane Two-way）」臨時封路時，哪兩項安排係不可或缺嘅安全與社區底線？",
+      "options": {
+        "A": "由司機自行互相禮讓通車，並完全封閉緊急車輛通道至晚上 10 時",
+        "B": "為免阻礙施工，可於開挖期間以泥頭封死村口，只留 0.5 米闊度供行人側身通過",
+        "C": "配置受訓人手旗手（Flagmen）或臨時紅綠燈（Portable Traffic Signals）有序放行，並時刻確保緊急車輛通道（EVA, Emergency Vehicular Access）暢通無阻",
+        "D": "只在有警員巡邏時才安排旗手指揮交通"
+      },
+      "answer": "C",
+      "explanation": "窄村路實行單線雙程行車時，必須以人手旗手（Flagmen，配對講機及清晰手旗／燈棒）或臨時交通燈（Portable Traffic Signals）控制雙向放行以防迎頭對峙或撞車；更重要係必須時刻維持緊急車輛通道（EVA）暢通（例如鋪設足夠承重鋼板或預留淨寬），確保消防車及救護車隨時能進入鄉村救援。",
+      "reference": "HyD LSG CoP — Single-lane Two-way Traffic Control & EVA Maintenance"
+    },
+    {
+      "id": "HSW-012",
+      "categoryId": "health-safety",
+      "question": "喺工地審核風險評估（Risk Assessment）時，以下邊項元素「唔應該」漏掉？點解「剩餘風險（Residual Risk）」同樣關鍵？",
+      "options": {
+        "A": "只需列出施工步驟，唔需要計算初始風險同剩餘風險",
+        "B": "必須包含危害識別、初始風險評級、按 Hierarchy of Controls 制定之緩解措施、實施措施後嘅剩餘風險（須降至 ALARP 可接受水平）以及緊急應變與救援程序",
+        "C": "只要將所有危害嘅剩餘風險一律寫成「零風險（Zero Risk）」，審批就會最快通過",
+        "D": "風險評估只適用於 TBM 頂管，一般明挖沙井毋須編製"
+      },
+      "answer": "B",
+      "explanation": "一份具實戰價值嘅 Risk Assessment 必須完整涵蓋：危害識別（Hazard Identification）、初始風險（Initial Risk）、按控制層級擬定嘅控制措施、實施後嘅剩餘風險（Residual Risk，確認已降至合理可行低水平 ALARP，而非虛假地寫成零風險），以及萬一失控時嘅緊急救援程序。",
+      "reference": "HK Labour Department Risk Assessment Guidance & Cap. 509 (OSHO)"
+    },
+    {
+      "id": "HSW-013",
+      "categoryId": "health-safety",
+      "question": "承建商擬於窄巷使用小型吊車將重型鋼板樁及混凝土預製件吊入 6.5 米深頂管井，根據 Cap. 59I（CSSR）及吊運安全守則，開吊前必須確認以下邊組項目？",
+      "options": {
+        "A": "確認吊機具備有效檢驗表格（Form 1–5）、吊具（Slings/Shackles）有有效安全負荷（SWL）檢驗標籤、操作員持有效牌照、地面承載力經核查（避免支腿壓塌坑邊）、設圍封禁區禁止人員站於吊物下方",
+        "B": "只要吊機司機經驗豐富，可將支腿（Outriggers）直接架設喺未支撐嘅泥坑邊緣",
+        "C": "吊運期間可讓工人在井底同時引導吊物正下方就位，以節省時間",
+        "D": "吊具只須每年由工地管工目測一次，毋須法定檢驗證明"
+      },
+      "answer": "A",
+      "explanation": "吊運屬建築地盤頭號致命高危工序之一（受 Cap. 59I / Cap. 59J 嚴格規管）。開吊前必須檢查吊機及吊具法定有效檢驗表格與安全操作負荷（SWL）、操作員與信號員資歷、支腿擺放位置及地基承載力（遠離坑邊免引致附加荷載塌方），並劃定吊運禁區，嚴禁任何人停留或穿梭於懸吊重物下方。",
+      "reference": "Cap. 59I (CSSR) & Cap. 59J (Lifting Appliances and Lifting Gear Regulations)"
+    },
+    {
+      "id": "HSW-014",
+      "categoryId": "health-safety",
+      "question": "將一個 7 米深頂管井內由「人工傳統深明挖」改為「無坑 TBM Pipe Jacking 減少長段明挖」，喺 Hierarchy of Controls 中屬於邊一層？如果只能為工人提供防毒面具同安全帶，又屬於邊一層？",
+      "options": {
+        "A": "兩者都屬於 Administrative Controls（行政管理）",
+        "B": "減少長段深坑開挖及路面風險屬 Elimination（消除）／Engineering 源頭降險；防毒面具同安全帶則屬最後防線 PPE（個人防護裝備）",
+        "C": "改用 TBM 屬於 PPE，而安全帶屬於 Elimination",
+        "D": "只要工人戴上安全帶就等同完成 Elimination"
+      },
+      "answer": "B",
+      "explanation": "喺源頭透過工法改變（如 TBM 無坑施工避開大範圍深明挖及繁複路面交通介面）消除大量人車衝突與塌坑風險，係最高效嘅 Elimination / Engineering 思維；而防毒面具、安全帶、安全鞋等 PPE 只屬最底層最後防線，無法消除環境危害本身。",
+      "reference": "Hierarchy of Controls — Elimination vs PPE"
+    },
+    {
+      "id": "HSW-015",
+      "categoryId": "health-safety",
+      "question": "喺鄉村窄巷進行明挖鋪管前，除咗查閱地下管線圖紙之外，針對防範挖穿帶電高壓電纜（Cap. 406 供電電纜保護）或煤氣喉，以下邊項做法係香港地盤強制標準？",
+      "options": {
+        "A": "直接用大型挖泥機快速掘至 1.5 米深，見到黃色警示帶先停手",
+        "B": "必須由合資格人士（Competent Person）先進行地下電纜／管線探測（Cable Detection / CAT & Genny），並以人工手掘探坑（Hand-dug Trial Pits）核實精準位置，嚴禁在未知或近活電纜處使用機械硬挖",
+        "C": "只要工程位於鄉村而非市區，地底必然沒有高壓電纜或通訊光纖",
+        "D": "只需睇 5 年前嘅舊管線紀錄圖即可安心機械開挖"
+      },
+      "answer": "B",
+      "explanation": "香港鄉村窄巷地底同樣密佈 CLP 電纜、水務署水管及電訊喉管。法例要求動土前必須取得最新管線圖、由合資格人士做探測掃描並開挖人工手掘探坑（Hand-dug Trial Pits）目視核實位置，於活管線附近嚴禁使用重型機械蠻挖，以防觸電、氣體洩漏或大規模停電停水。",
+      "reference": "Cap. 406H (Electricity Supply Lines (Protection) Regulation) & EMSD CoP"
+    },
+    {
+      "id": "HSW-016",
+      "categoryId": "health-safety",
+      "question": "喺香港酷熱夏季於露天鄉村工地鋪設污水渠，根據 Cap. 509（OSHO）及勞工處《預防工作時中暑指引》，承建商同工程管理團隊應落實咩福利與安全安排？",
+      "options": {
+        "A": "只要求工人自行購買樽裝水，其他安排視乎進度再決定",
+        "B": "按暑熱警告級別安排合理小休時間、於工地提供充足清潔飲用水、設置遮蔭防暑休息區、調整重體力工序時間，並監察工人健康狀況",
+        "C": "鼓勵工人脫下安全帽同反光衣以加快散熱",
+        "D": "要求工人連續工作 4 小時唔休息以便提早收工避暑"
+      },
+      "answer": "B",
+      "explanation": "Cap. 509（OSHO）保障僱員健康安全與福利，配合勞工處防中暑指引，酷熱天氣下須提供飲水設施、遮蔭防暑休息區、按工作暑熱警告安排小休及調配戶外重體力工作時段，同時不可因此豁免基本安全裝備（如安全帽）。",
+      "reference": "Cap. 509 (OSHO) & HK Labour Department Guidance Notes on Prevention of Heat Stroke at Work"
+    },
+    {
+      "id": "HSW-017",
+      "categoryId": "health-safety",
+      "question": "工地喺實施已獲 TMLG 批准嘅 TTA 期間，承建商因貪方便擅自將部分水馬及「前面道路工程」警告牌移開且無還原，被路政署 XP Audit 巡查發現。除咗立即安全風險外，會帶來咩直接監管後果？",
+      "options": {
+        "A": "只屬輕微外觀瑕疵，路政署不會作任何紀錄",
+        "B": "違反 LSG CoP 及 XP 條件，會喺路政署 XP Audit 中被扣分（Demerit Points），嚴重者可被發出整改通知甚至被勒令停工或影響日後申請 XP",
+        "C": "只會由渠務署負責代承建商擺放指示牌，唔會扣分",
+        "D": "只要即時補影一張舊相電郵給運輸署即可取消扣分"
+      },
+      "answer": "B",
+      "explanation": "XP 持證人及承建商必須於整個施工期內維持圍板、警示燈、水馬、路牌及行人通道完全符合 LSG CoP 及已批 TTA 圖則。路政署會進行突擊 XP Audit，不合規項目會直接被扣 Demerit Points，嚴重違規更會觸發停工令及影響承建商評核表現。",
+      "reference": "Cap. 28 XP Conditions, HyD LSG CoP & XP Audit Demerit Points System"
+    },
+    {
+      "id": "HSW-018",
+      "categoryId": "health-safety",
+      "question": "於已啟用污水渠作活渠接駁（Live Sewer Tie-in）前，進入現有沙井拆封堵或接駁喉管時，為何必須同時核實「上游氣囊／水閘隔離」、「氣體監測」及「緊急撤離計劃」？",
+      "options": {
+        "A": "因為上游一旦突發暴雨或泵房誤啟動，井內水位可於數十秒內急升淹沒工人；同時活污水易釋放致命濃度 H2S 及缺氧，無隔離同實時監測會造成群死群傷事故",
+        "B": "只是為了滿足文書存檔要求，實際上鄉村污水渠水量極微無安全風險",
+        "C": "因為氣囊隔離只用來防止垃圾流出，與工人安全無關",
+        "D": "只需在沙井蓋旁邊放置風扇自然吹風，即代表完成上游隔離"
+      },
+      "answer": "A",
+      "explanation": "活污水渠作業結合咗「突發淹溺（Engulfment / Flooding）」與「有毒及缺氧氣體（H2S / CH4 / O2 deficiency）」兩大高致命風險，尤其上游村屋用水或突發暴雨可引致水位驟升。因此必須先妥善做好上游水閘／氣囊（Inflatable Stopper）隔離連臨時 Over-pumping、持續氣體監測及強制通風，並備妥即時撤離與救援預案。",
+      "reference": "Cap. 59AE — Live Sewer Entry Isolation, Gas Monitoring & Flooding Controls"
+    },
+    {
+      "id": "SUST-001",
+      "categoryId": "sustainability-climate",
+      "question": "將上水鄉污水收集系統（DC/2023/14）對齊聯合國可持續發展目標（UNSDGs）時，以下邊項配對最準確反映項目淘汰化糞池及興建現代污水網＋地盤沉澱池嘅貢獻？",
+      "options": {
+        "A": "SDG 7（經濟適用清潔能源）及 SDG 17（促進目標實現的夥伴關係）",
+        "B": "SDG 4（優質教育）及 SDG 5（性別平等）",
+        "C": "SDG 1（消除貧窮）及 SDG 16（和平、正義與強大機構）",
+        "D": "SDG 3（良好健康與福祉，淘汰化糞池減低公共衛生風險）及 SDG 6（清潔飲水與衛生設施，興建現代污水網並於地盤設沉澱池配每月水質抽樣符合 Discharge License）"
+      },
+      "answer": "D",
+      "explanation": "DC/2023/14 直接對應多個 UNSDGs：淘汰容易失修滿溢嘅村屋化糞池、減少細菌與惡臭衛生風險對應 SDG 3（Good Health and Well-being）；興建現代化公共污水網，加上施工期於地盤設沉澱池（Sedimentation Tanks）及每月抽樣確保符合水污染管制排污牌照（Discharge License）對應 SDG 6（Clean Water and Sanitation）。",
+      "reference": "UNSDGs Alignment — SDG 3 & SDG 6 (DC/2023/14)"
+    },
+    {
+      "id": "SUST-002",
+      "categoryId": "sustainability-climate",
+      "question": "喺 DC/2023/14 工地嚴格執行泥頭車運載記錄制度（Trip Ticket System, TTS），主要對應邊個聯合國可持續發展目標（UNSDG）？其核心監管目的係咩？",
+      "options": {
+        "A": "SDG 12（負責任消費和生產），確保每一車建築拆建（C&D）廢料均運往政府認可公眾填料接收設施或堆填區，杜絕非法傾倒（Fly-tipping）",
+        "B": "SDG 14（水下生物），純粹用於計算泥頭車每日洗車用水量",
+        "C": "SDG 3（良好健康與福祉），純粹用於記錄司機每日工時",
+        "D": "SDG 11（可持續城市和社區），用於向村民收取道路使用費"
+      },
+      "answer": "A",
+      "explanation": "香港政府公營工程強制實施 Trip Ticket System（TTS），追蹤每一車惰性及非惰性建築廢料由地盤出發至政府指定接收設施（Public Fill / Sorting Facility / Landfill）嘅完整閉環單據，防止非法傾倒建築廢料，正正落實 SDG 12（Responsible Consumption and Production）。",
+      "reference": "UNSDG 12 & DEVB TC(W) Trip Ticket System for Disposal of C&D Materials"
+    },
+    {
+      "id": "SUST-003",
+      "categoryId": "sustainability-climate",
+      "question": "除咗 SDG 3、SDG 6 同 SDG 12 之外，DC/2023/14 改善 8 條鄉村居住環境以及大幅減少未經處理污水流入梧桐河等河道與海洋，分別對應邊兩個 UNSDGs？",
+      "options": {
+        "A": "SDG 2（零飢餓）及 SDG 8（體面工作和經濟增長）",
+        "B": "SDG 9（工業、創新和基建）及 SDG 15（陸地生物）",
+        "C": "SDG 10（減少不平等）及 SDG 13（氣候行動）",
+        "D": "SDG 11（可持續城市和社區 — 改善鄉村居住環境）及 SDG 14（水下生物 — 減少未經處理污水流入河道與海洋）"
+      },
+      "answer": "D",
+      "explanation": "喺 DC/2023/14 嘅五大對齊 UNSDGs 中：SDG 11（Sustainable Cities and Communities）反映項目改善上水鄉 8 條村嘅整體衛生與宜居社區環境；SDG 14（Life Below Water）則反映將原本滲入河道及海港嘅未處理鄉村污水改道截流送往污水處理廠，長遠保護水生生態。",
+      "reference": "UNSDGs Alignment — SDG 11 & SDG 14 (DC/2023/14)"
+    },
+    {
+      "id": "SUST-004",
+      "categoryId": "sustainability-climate",
+      "question": "喺氣候變化工程策略入面，「Adaptation（氣候適應）」同「Mitigation（減緩／減碳）」有咩本質分別？以下邊組喺 DC/2023/14 嘅例子分類完全正確？",
+      "options": {
+        "A": "兩者完全同義，都係指減少地盤用電量",
+        "B": "Adaptation 係減少溫室氣體排放（如用太陽能燈）；Mitigation 係加強基建抵禦極端天氣（如設防暑休息區）",
+        "C": "Adaptation 只適用於海堤工程，污水渠工程只涉及 Mitigation",
+        "D": "Adaptation 係應對極端天氣及氣候衝擊（如密封公共渠取代暴雨易滿溢化糞池、地盤設防暑休息區、容量評估考慮暴雨滲入量）；Mitigation 係從源頭減少溫室氣體排放（如無坑施工、重用 50% 乾淨挖掘土、太陽能燈及電動手推車）"
+      },
+      "answer": "D",
+      "explanation": "呢個係 ICE CPR 氣候題必問概念！Adaptation（適應）係提升基建、設計同施工安排對極端降雨（黑雨）、水浸及酷熱天氣嘅韌性（例如密封污水渠防化糞池暴雨滿溢、Peaking Factor 計及暴雨滲入、工地防暑設施）；Mitigation（減緩）係實質削減碳排放（例如無坑施工減路面重鋪隱含碳、原址重用約 50% 乾淨土減運泥碳排、太陽能設備及電動機械取代柴油發電機）。",
+      "reference": "ICE Climate Action & DC/2023/14 Adaptation vs Mitigation Strategy"
+    },
+    {
+      "id": "SUST-005",
+      "categoryId": "sustainability-climate",
+      "question": "面對香港近年越趨頻繁嘅黑色暴雨等極端降雨事件，鄉村污水系統點樣體現「氣候適應（Climate Adaptation）」？暴雨對污水渠水力設計會構成咩直接影響？",
+      "options": {
+        "A": "極端暴雨下，雖然香港行雨污分流，但透過沙井蓋或舊接駁滲入嘅地下水／雨水滲入量（Infiltration / Inflow）會上升，故須透過密封公共污水渠取代易滿溢化糞池，並於 Peaking Factor（PF = 8）及水力容量評估中充分預留安全餘量",
+        "B": "暴雨完全唔會對閉合式污水渠產生任何影響，所以毋須理會滲入量",
+        "C": "改回興建露天化糞池，方便暴雨直接沖走污水",
+        "D": "暴雨期間應關閉所有污水泵房，待天晴後先重新抽水"
+      },
+      "answer": "A",
+      "explanation": "極端暴雨會令傳統化糞池即時被洪水及高地下水位倒灌滿溢，造成嚴重衛生災難。以密封公共污水渠取代化糞池，並喺 EPD GESF Peaking Factor（本小型鄉村集水區採用 PF = 8，已含地下水滲入及雨水餘量）及滿管容量複核中考慮暴雨滲入上升，正正係核心氣候適應設計。",
+      "reference": "DC/2023/14 Climate Adaptation & EPD GESF Infiltration Allowance"
+    },
+    {
+      "id": "SUST-006",
+      "categoryId": "sustainability-climate",
+      "question": "喺 DC/2023/14 透過「無坑挖掘（TBM Pipe Jacking）」取代長段深明挖（Open-cut Trenching），喺減碳（Mitigation）方面嘅核心優勢係咩？",
+      "options": {
+        "A": "因為 TBM 頂管完全唔消耗任何電力或套管物料",
+        "B": "因為無坑挖掘無須任何膨潤土或水泥漿",
+        "C": "因為無坑挖掘可以免除所有沙井建設",
+        "D": "大幅減少大規模開挖泥土外運棄置量、減少大量臨時鋼板樁回填運輸，並顯著削減大面積混凝土及瀝青路面重鋪（Reinstatement）所產生嘅高隱含碳（Embodied Carbon）"
+      },
+      "answer": "D",
+      "explanation": "雖然 TBM 機頭同套管本身涉及電力與材料碳排，但同 80 多米深明挖比較，無坑頂管大幅減少開挖棄土體積、大幅縮減重型泥頭車往返傾倒及運入填料嘅車次，並避免大面積刨路與重鋪瀝青／混凝土路基，從全生命週期顯著降低隱含碳及運輸碳排。",
+      "reference": "PAS 2080 Whole-Life Carbon & DC/2023/14 Trenchless Carbon Mitigation"
+    },
+    {
+      "id": "SUST-007",
+      "categoryId": "sustainability-climate",
+      "question": "DC/2023/14 積極推動循環經濟，分類重用約 50% 乾淨挖掘泥土（Clean Excavated Soil）作工地回填以減低泥頭車運輸碳排。但重用原土前必須滿足邊組嚴格工程品質條件？",
+      "options": {
+        "A": "只要肉眼睇落唔太濕，即可連同樹根、大石及建築垃圾直接倒回坑內",
+        "B": "只可用於臨時圍板壓重，絕不可用於管溝回填",
+        "C": "必須先進行篩選分類（剔除有機物、大石及雜物並確認無污染／含水量合適），回填時須按規範分層鋪平壓實，並通過工地密度測試（如 ≥ 95% MDD）確保唔會造成日後路面沉降",
+        "D": "只須運往堆填區繞一圈取得 Trip Ticket 再運回地盤即可直接回填"
+      },
+      "answer": "C",
+      "explanation": "環保重用絕唔可以犧牲工程品質！原位或本項目分類重用約 50% 乾淨挖掘泥土（減少外運棄土與外購回填料雙向運輸碳排）必須經過篩選分揀、確保土質符合規格（無垃圾、無過大石塊、含水量受控），並嚴格按分層壓實（Layer-by-layer Compaction）配合工地密度測試（In-situ Density Test）驗收，保證回填承載力及防止沉降。",
+      "reference": "DC/2023/14 Soil Reuse Strategy (50% Clean Excavated Soil) & HyD Reinstatement Standards"
+    },
+    {
+      "id": "SUST-008",
+      "categoryId": "sustainability-climate",
+      "question": "喺 DC/2023/14 鄉村窄巷地盤引入「太陽能警示燈」、「太陽能 CCTV」及「遙控電動手推車（Electric Wheelbarrows）」取代傳統柴油發電機同燃油小型機具，點解喺香港特別具備減碳（Mitigation）同社區雙重效益？",
+      "options": {
+        "A": "香港電網發電結構主要以天然氣及核電為主，碳排放強度顯著低於小型現場柴油發電機；配合太陽能獨立供電設備，既減少溫室氣體及空氣污染物（NOx/PM），亦大幅降低窄巷夜間發電機噪音滋擾村民",
+        "B": "因為香港電網 100% 全部來自水力發電",
+        "C": "因為電動手推車完全唔需要充電，可永久自行運轉",
+        "D": "因為香港法例已全面禁止地盤使用任何柴油機械"
+      },
+      "answer": "A",
+      "explanation": "現場小型柴油發電機熱效率低、碳排高，且會排放廢氣（PM / NOx）及產生持續低頻噪音滋擾近在咫尺嘅村屋居民。改用太陽能警示燈／CCTV 並以充電式電動小型機具接駁香港市電（以天然氣及核電為主，碳強度明顯較柴油發電機低），同時兼顧減碳（Mitigation）同社區降噪改善空氣質素。",
+      "reference": "DC/2023/14 Green Site Plant & Hong Kong Grid Fuel Mix (Natural Gas & Nuclear)"
+    },
+    {
+      "id": "SUST-009",
+      "categoryId": "sustainability-climate",
+      "question": "根據發展局（DEVB）樹木管理指引，喺現有受保護樹木嘅「樹木保護區（TPZ, Tree Protection Zone）」範圍內，以下邊組行為係嚴格禁止嘅？點解？",
+      "options": {
+        "A": "TPZ 須以實體圍欄妥善圍封，嚴禁開挖、堆放建築物料、傾倒化學物／水泥水，以及停泊或行駛重型機械——避免切斷吸收根或壓實泥土（Soil Compaction）導致樹根窒息死亡",
+        "B": "只禁止斬斷樹幹，TPZ 內可以照常停泊 20 噸挖泥機同堆放鋼板樁",
+        "C": "只要喺樹身包上一層膠布，即可喺 TPZ 內隨意開挖 2 米深管溝",
+        "D": "TPZ 保護範圍一律固定為樹幹外 300 mm，範圍外毋須任何保護"
+      },
+      "answer": "A",
+      "explanation": "大樹嘅主要吸收根系廣泛分佈於表土層。根據 DEVB 樹木管理指引，TPZ 範圍內必須豎立穩固保護圍欄，嚴禁開挖、堆疊重物／物料、傾倒水泥漿或停泊重型機械；否則泥土一旦被壓實（Soil Compaction），土壤孔隙消失會阻礙水氣與氧氣交換，令樹根窒息並導致大樹緩慢枯死甚至倒塌。",
+      "reference": "DEVB Guidelines on Tree Preservation during Development — Tree Protection Zone (TPZ)"
+    },
+    {
+      "id": "SUST-010",
+      "categoryId": "sustainability-climate",
+      "question": "喺 SPSSPS 走線設計中，原本 82m 走線涉及影響大樹。根據香港 DEVB 樹木審批規定，如果選擇斬樹或移植樹木，對項目同合約有咩實質影響？因此團隊點樣決策？",
+      "options": {
+        "A": "斬樹只需地盤安全主任簽字當日即可執行，毫無延誤風險",
+        "B": "斬樹／移植須向政府提交詳盡樹木保護及移除申請（Tree Removal Application），並落實補償種植（Compensatory Planting，通常不少於 1:1），審批程序漫長極易危及合約 Key Date；故團隊改採 SPSSPS Option 3 走線繞開保護大樹，兼顧環保與工期",
+        "C": "只要願意繳交 HK$5,000 罰款即可免除補償種植要求",
+        "D": "即使選擇斬樹，亦毋須任何補償種植或政府批核"
+      },
+      "answer": "B",
+      "explanation": "香港公營工程對斬樹或移植（Felling / Transplanting）實施極嚴格審批，必須證明「無可行替代方案（No feasible alternative）」並提交完整補償種植計劃（通常 ≥ 1:1 比例），跨部門審批動輒數月甚至逾年，會直接拖垮合約 Key Date。改採 Option 3 繞避大樹既貫徹「保留為先」嘅可持續原則，亦直接保護項目進度。",
+      "reference": "DEVB TC(W) Tree Preservation (≥ 1:1 Compensatory Planting) & DC/2023/14 Option 3 Decision"
+    },
+    {
+      "id": "SUST-011",
+      "categoryId": "sustainability-climate",
+      "question": "DC/2023/14 地盤透過沉澱池（Sedimentation Tanks）處理工地排水並須每月抽樣確保符合環保署排污牌照（Discharge License）。如果某月水質化驗結果顯示懸浮固體（SS）或 pH 值超標，工程師應即時採取邊個步驟？",
+      "options": {
+        "A": "等下個月再抽樣睇下會唔會自然達標，期間繼續正常排放",
+        "B": "趁深夜無人見到時加快泵水排入附近河道以清空沉澱池",
+        "C": "立即停止工地排水排放，追查超標源頭，指令承建商採取糾正措施（如增加沉澱池容量、延長污水停留時間、加密清理池底淤泥或調整 pH 中和），必須待重新取樣化驗合格後方准恢復排放",
+        "D": "將水質化驗報告暫時扣起，毋須紀錄亦毋須調整沉澱池操作"
+      },
+      "answer": "C",
+      "explanation": "違反《水污染管制條例》（Cap. 358）Discharge License 屬違法行為且會直接污染河道生態（損害 SDG 6 及 SDG 14）。一旦發現水質超標，首要原則係「立即停排截斷污染」，隨即檢視並加強處理設施（加大沉澱池容積、延長停留時間、加密清淤、加裝除油／pH 調節），直至複檢達標方可恢復合法排放。",
+      "reference": "Cap. 358 (Water Pollution Control Ordinance) Discharge License & DC/2023/14 Site Effluent Control"
+    },
+    {
+      "id": "SUST-012",
+      "categoryId": "sustainability-climate",
+      "question": "喺工地廢水處理中，如果發現沉澱池出口水色仍然混濁（懸浮固體 Suspended Solids 偏高），除咗暫停排放外，以下邊個物理／操作改善措施最對症下藥？",
+      "options": {
+        "A": "加大水泵流量令泥水更快沖過沉澱池",
+        "B": "拆除池內隔板（Baffles）讓水流直線快速通過",
+        "C": "清除池底過滿嘅積泥、增設串聯沉澱池或加大容積以延長水力停留時間（Retention Time），並配合適當絮凝／隔板設計令微細泥粒充分沉降",
+        "D": "向沉澱池加入大量洗潔精令泥水變清"
+      },
+      "answer": "C",
+      "explanation": "沉澱池失效最常見原因係池底積泥過厚縮減有效容積，或進水流速過快令泥粒未及沉降就被帶走（Short-circuiting）。因此最有效做法係及時清淤、擴充／串聯沉澱池以延長停留時間（Retention Time）、保持隔板（Baffles）均勻佈水，必要時配以安全合規之化學絮凝處理。",
+      "reference": "EPD ProPECC PN 1/94 — Construction Site Drainage & Sedimentation Tank Operation"
+    },
+    {
+      "id": "SUST-013",
+      "categoryId": "sustainability-climate",
+      "question": "運用 PAS 2080 減碳層級（Build Nothing → Build Less → Build Clever → Build Efficiently）檢視 DC/2023/14 項目中嘅環保實踐，將「選擇單一頂進 Option 3 避開重複臨時井及減少開挖」同「使用電動手推車及重用 50% 泥土」配對，以下邊項最貼切？",
+      "options": {
+        "A": "兩者都屬於 Build Nothing（放棄興建整個鄉村污水系統）",
+        "B": "精簡走線與減少額外臨時井／深開挖體現 Build Less / Build Clever（從設計與工法優化減少建材與土方消耗）；工地採用電動機具、太陽能燈及分類重用 50% 泥土則體現 Build Efficiently（低碳高效施工）",
+        "C": "使用電動手推車屬於 Build Nothing，改走線屬於放棄品質",
+        "D": "PAS 2080 規定只有在全部項目「Build Nothing」先算成功，其他三個層級皆無效"
+      },
+      "answer": "B",
+      "explanation": "喺鄉村公共衛生剛性需求下唔可能「Build Nothing」（否則化糞池繼續污染環境），但工程師仍可逐層減碳：在設計／方案層面透過 Option 3 單一頂進減少臨時井與開挖範圍（Build Less / Build Clever）；在施工層面採用太陽能設備、電動手推車及原位重用 50% 乾淨土減少運輸排放（Build Efficiently）。",
+      "reference": "PAS 2080:2023 Carbon Reduction Hierarchy applied to DC/2023/14"
+    },
+    {
+      "id": "SUST-014",
+      "categoryId": "sustainability-climate",
+      "question": "喺鄉村進行污水渠工程同時需要保障周圍水體（SDG 14），點解即使項目本身係「環保基建（污水收集系統）」，施工期間依然需要嚴防泥漿、膨潤土（Bentonite）或柴油外洩入村內雨水渠？",
+      "options": {
+        "A": "因為雨水渠直接駁去污水處理廠，漏入泥漿只會增加處理廠費用",
+        "B": "因為香港行雨污分流（Separate System），村內雨水明渠及沙井直接排往天然河道（如梧桐河）及海港，施工期一旦洩漏高濁度泥水、鹼性水泥水、膨潤土或燃油，會即時毒害水生生物及淤塞河道",
+        "C": "因為膨潤土遇水會即時爆炸",
+        "D": "其實唔需要理會，因為雨水稀釋力足以完全消除所有泥漿污染"
+      },
+      "answer": "B",
+      "explanation": "香港實行嚴格雨污分流制，所有街井及村內雨水明渠均不經污水處理廠，直接流入附近河溪與海港。因此即使項目長遠目標係改善水質，施工期亦必須做好雨水井防泥沙圍擋（Sandbags / Geotextile）、化學品／燃油二級防漏盤（Drip Trays）及膨潤土泥漿閉環回收，避免「未見其利先見其害」。",
+      "reference": "UNSDG 6 & 14 / Cap. 358 WPCO & EPD ProPECC PN 1/94"
+    },
+    {
+      "id": "SUST-015",
+      "categoryId": "sustainability-climate",
+      "question": "執行工地 Trip Ticket System（TTS）防止非法傾倒建築廢料時，地盤工程團隊（包括駐地盤監工與承建商）應如何做好日常核查先算真正到位？",
+      "options": {
+        "A": "只需喺泥頭車駛出地盤時簽一張空白紙，毋須核對接收設施蓋印回單",
+        "B": "每車出閘核對車牌、廢料分類（惰性公眾填料 vs 非惰性廢物）並簽發 Trip Ticket，其後必須核對政府接收設施（如公眾填料庫／堆填區）交回嘅過磅單及電腦紀錄（Chits / CEDD records），確認「有出有入」閉環對賬",
+        "C": "將所有塑膠、木板同乾淨泥土全部混合裝車傾倒，毋須工地源頭分類",
+        "D": "Trip Ticket 只須喺完工當日由承建商寫一份總結信聲明「沒有非法傾倒」即可"
+      },
+      "answer": "B",
+      "explanation": "Trip Ticket System 防止 Fly-tipping 嘅關鍵在於「閉環對賬（Closed-loop Reconciliation）」：離場登記車牌、時間、廢料類別（先在工地做好源頭分類以便重用惰性物料及減輕堆填區壓力），再把離場紀錄與政府接收設施發回嘅正式過磅收據／電子紀錄逐一核對，一旦發現失蹤車次須即時追查上報。",
+      "reference": "DEVB TC(W) No. 6/2010 — Trip Ticket System for Disposal of C&D Materials (UNSDG 12)"
+    },
+    {
+      "id": "SUST-016",
+      "categoryId": "sustainability-climate",
+      "question": "喺鄉村窄巷選用 PE 污水管取代部分傳統剛性重型管材，從「可持續發展及全生命週期（Whole-Life Sustainability）」角度睇，除咗方便窄巷施工外仲有咩長遠好處？",
+      "options": {
+        "A": "PE 喉輕身減少吊運及運輸能耗、熱熔接駁幾乎零滲漏（防止污水外滲污染土壤地下水，亦防止地下水滲入增加下游泵房及污水廠抽水與處理能耗），且完全抗 H2S 腐蝕延長資產壽命",
+        "B": "PE 喉埋入泥土後 5 年內會自然生物降解，無須日後拆除",
+        "C": "PE 喉完全唔受陽光紫外線或高溫影響，可永久裸露放置於路面",
+        "D": "PE 喉因為唔使做熱熔焊接，接駁位只需用膠紙纏繞即可"
+      },
+      "answer": "A",
+      "explanation": "全生命週期可持續性不只看建造成本，更看營運階段能耗與壽命（Operational Carbon & Durability）：PE 喉熱熔接駁高度水密，杜絕地下水滲入（Infiltration），避免污水泵房同污水處理廠白白耗電抽送同處理乾淨地下水；加上抗 H2S 腐蝕大幅減低日後爆渠掘路重鋪頻率，係極具價值嘅全生命週期減碳與防污選擇。",
+      "reference": "DC/2023/14 PE Pipe Whole-Life Sustainability & Operational Carbon"
+    },
+    {
+      "id": "SUST-017",
+      "categoryId": "sustainability-climate",
+      "question": "為保護上水鄉一棵受關注大樹，承建商提議喺 TPZ 邊緣位置進行明挖並稱「只要唔斬斷主幹就無事」。作為工程師，你點樣從樹木生理同指引角度評估及把關？",
+      "options": {
+        "A": "同意承建商講法，只要樹幹無刮花就完全合規",
+        "B": "要求核對註冊樹藝師（Arborist）劃定嘅 TPZ 範圍，絕不批准在 TPZ 內隨意開挖或壓實土壤；如工程無可避免觸及保護區邊緣，須先徵詢樹藝師評估根系影響、研究微調走線或改用無坑工法，必要時執行規範人工氣槍／人手探根及護根措施",
+        "C": "直接叫工人將伸出泥面嘅所有樹根鋸斷，再塗上油漆掩飾",
+        "D": "叫承建商先斬樹，完工後補種一盆盆栽代替"
+      },
+      "answer": "B",
+      "explanation": "樹木穩定性同吸收水分養分全靠地下根系，只保護地上樹幹卻切斷根部或以重機壓實 TPZ 土壤，依然會令大樹失穩倒塌或死亡。工程師須依托專業樹藝師（Arborist）意見嚴守 DEVB 指引，優先透過改走線／無坑施工避開 TPZ，絕不可擅自斷根或先斬後奏。",
+      "reference": "DEVB Guidelines on Tree Preservation during Development"
+    },
+    {
+      "id": "SUST-018",
+      "categoryId": "sustainability-climate",
+      "question": "喺 DC/2023/14 準備 ICE CPR 面試討論「Climate Change & Sustainability」時，以下邊句總結最能體現特許工程師嘅全面視野（平衡工程、社區、環境與法規）？",
+      "options": {
+        "A": "可持續發展純粹係環保主任嘅職責，項目工程師只需理會進度同造價",
+        "B": "只要喺地盤換晒太陽能警示燈就等於 100% 達成淨零碳排放",
+        "C": "應從全生命週期出發，將 UNSDGs（3, 6, 11, 12, 14）、氣候雙軌策略（Adaptation 應對暴雨酷熱 + Mitigation 無坑減碳、50% 乾淨土重用與綠色機具）、嚴格環保合規（Discharge License、TTS、TPZ 護樹）有機融入日常設計決策與地盤管理",
+        "D": "為了絕對環保，任何工程都應該無限期停工以免產生任何碳排放"
+      },
+      "answer": "C",
+      "explanation": "ICE CPR 評審極看重工程師能唔能夠將可持續發展落地到真實項目決策（而唔係空喊口號）：一方面用具體數據同措施展現減碳（無坑頂管、50% 淨土重用、太陽能與電動機具）與氣候適應（取代化糞池、PF=8 滲入餘量、防暑）；另一方面守住環保法規底線（Discharge License、TTS、TPZ），同時顧及合約 Key Date 與社區福祉。",
+      "reference": "ICE Attribute 4 (Sustainable Development) & DC/2023/14 Sustainability Integration"
+    },
+    {
+      "id": "ETH-001",
+      "categoryId": "management-ethics",
+      "question": "根據香港建築標準《CS1: Testing Concrete》，混凝土田螺車（Ready-mixed Concrete Truck）到達地盤準備澆灌深沙井底板時，監工檢查 Delivery Ticket 必須核對邊組關鍵資料？",
+      "options": {
+        "A": "只需睇田螺車司機名同車牌號碼，毋須核對標號同出廠時間",
+        "B": "核對混凝土強度標號（如 Grade 40/20）、水灰比（Water/Cement Ratio）、指定坍落度及出廠時間（一般由攪拌加水起計須 ≤ 2 小時），並且嚴禁於現場私自加水稀釋",
+        "C": "出廠時間只要少於 6 小時都可接受；若太乾可由工人即場接駁水喉加水拌勻",
+        "D": "Grade 40/20 代表石仔最大粒徑 40 mm、28 日抗壓強度 20 MPa"
+      },
+      "answer": "B",
+      "explanation": "按香港 CS1 標準，田螺車到場必須核對 Delivery Ticket：強度等級（如 Grade 40/20 代表 28 日特徵抗壓強度 40 MPa、骨料最大標稱粒徑 20 mm，D 倒轉咗！）、水灰比、配合比及出廠時間（一般限時 ≤ 2 小時以防初凝失效），並且嚴禁喺工地擅自加水（加水會提高水灰比，大幅降低混凝土強度及增加收縮裂縫與滲水風險）。",
+      "reference": "HK Construction Standard CS1 (Testing Concrete) — Delivery Ticket & Batching Time"
+    },
+    {
+      "id": "ETH-002",
+      "categoryId": "management-ethics",
+      "question": "根據 CS1，澆灌混凝土前喺現場進行「坍落度測試（Slump Test）」主要係檢驗咩性能？如果坍落度過低（太乾）或過高（太稀），分別會導致咩品質缺陷？",
+      "options": {
+        "A": "檢驗混凝土 28 日最終抗壓強度；太稀強度越高",
+        "B": "檢驗混凝土鋼筋保護層厚度；太乾會引致鋼筋即時生鏽",
+        "C": "檢驗石屎車運載重量是否超載",
+        "D": "檢驗新鮮混凝土嘅工作度（Workability）——太乾（坍落度過低）難以震搗密實易出現蜂窩（Honeycombing）；太稀（坍落度過高）易出現骨料離析（Segregation）、泌水及大幅降低最終強度"
+      },
+      "answer": "D",
+      "explanation": "Slump Test 係衡量新鮮混凝土工作度（Workability / Consistence）嘅現場把關測試：坍落度過低（太乾硬）喺鋼筋密集處難以充分震搗，極易形成蜂窩（Honeycombing）同孔洞，破壞水密性；坍落度過高（太稀或被私自加水）則易引致粗骨料下沉離析（Segregation）及泌水（Bleeding），令混凝土強度顯著下降。",
+      "reference": "HK CS1 — Slump Test (Workability Control)"
+    },
+    {
+      "id": "ETH-003",
+      "categoryId": "management-ethics",
+      "question": "關於混凝土試塊抗壓測試（Cube Test，按 CS1），標準試塊尺寸、養護方式、實驗室資格以及 7 日與 28 日測試嘅角色分別係點？",
+      "options": {
+        "A": "100 mm 或 150 mm 隨意手捏成型，放喺露天太陽下風乾 28 日即可",
+        "B": "試塊只須由承建商地盤辦公室自行用鐵鎚敲打評估強度",
+        "C": "只要 7 日試塊達標，就可以取消 28 日抗壓測試並即時簽發 Defects Certificate",
+        "D": "150 mm 標準試塊，脫模後放於溫控養護池（Temperature-controlled Curing Tank）養護，送交 HOKLAS 認可實驗室進行 7 日（早期趨勢參考）及 28 日（法定驗收標準）抗壓強度測試"
+      },
+      "answer": "D",
+      "explanation": "按香港 CS1 及公營工程標準，標準混凝土抗壓試塊為 150 mm 立方體，製樣後須按規定置於恆溫養護水池（Curing Tank）標準養護，並送交具 HOKLAS（香港實驗所認可計劃）資格嘅獨立實驗室測試：7 日測試作早期強度發展參考（提早預警），28 日抗壓強度先係正式合約合規驗收基準。",
+      "reference": "HK CS1 — 150mm Cube Test, Curing Tank & HOKLAS 7-day / 28-day Testing"
+    },
+    {
+      "id": "ETH-004",
+      "categoryId": "management-ethics",
+      "question": "某個深 RC 沙井壁板嘅 28 日 HOKLAS 混凝土試塊抗壓測試結果未達標（Grade 40 唔及格）。喺 NEC4 合約及 QA/QC 程序下，正確嘅分步處理流程係咩？",
+      "options": {
+        "A": "由 Supervisor 發出 Notification of Defects（Clause 43）→ 安排於實體結構鑽芯測試（Core Test）核實真實結構強度 → 若芯樣合格，須檢討取樣／養護流程防重犯；若芯樣依然唔達標，則須拆除重做（屬 Disallowed Cost）",
+        "B": "立即未經查證就即時強迫承建商通宵炸毀整個沙井",
+        "C": "直接將該結構標記為合格，反正沙井埋喺地底唔會有事",
+        "D": "批出 Compensation Event 補償承建商重做費用"
+      },
+      "answer": "A",
+      "explanation": "28 日試塊唔達標有時可能源於取樣、震搗或養護失誤，亦可能係結構本身強度確實不足。標準專業處理流程係：① Supervisor 按 NEC4 Clause 43 正式發出 Notification of Defects；② 進行非破壞／鑽芯測試（Core Test）核實實體結構真實強度；③ 若 Core Test 證明結構強度合格，須追查並糾正製樣及養護程序；若 Core Test 同樣唔達標，承建商必須自費拆除重做（成本屬 Disallowed Cost，絕不構成 CE）。",
+      "reference": "HK CS1 (Core Testing) & NEC4 ECC Clause 43 (Notification of Defects)"
+    },
+    {
+      "id": "ETH-005",
+      "categoryId": "management-ethics",
+      "question": "為確保 6–7 米深鋼筋混凝土（RC）沙井於高地下水位下完全水密（Watertightness），喺施工縫、喉管穿牆位同完工驗收三個環節應落實邊組措施？",
+      "options": {
+        "A": "底板與井壁施工縫（Kicker Joint）須鑿毛（Scabbling）清除浮漿並加裝 PVC Waterstop 或遇水膨脹止水條（Hydrophilic Waterbar）；喉管穿牆位加設止水翼環（Puddle Flange）配合無收縮防水砂漿封堵；完工後進行滿水／無滲水檢查",
+        "B": "施工縫留光滑平面唔使處理；喉管直接用普通泥土塞縫；靠油漆防水",
+        "C": "只須於井外壁塗一層普通乳膠漆即可抵禦 6 米深地下水壓",
+        "D": "喉管穿牆位刻意留 20 mm 縫隙讓地下水流入井內以平衡水壓"
+      },
+      "answer": "A",
+      "explanation": "深 RC 沙井最易漏水嘅兩大薄弱位係「施工縫（Construction / Kicker Joint）」同「喉管穿牆位（Pipe Penetration）」。必須對施工縫徹底鑿毛（Scabbling）配 PVC Waterstop 或 Hydrophilic Waterbar 截斷滲水路徑；穿牆喉管加裝 Puddle Flange（止水環）並用無收縮防水砂漿（Non-shrink Waterproof Mortar）密實填封；完工後必須進行滿水試驗或嚴格無滲水驗收。",
+      "reference": "DSD Sewerage Manual & RC Water-retaining Structure Watertightness Details"
+    },
+    {
+      "id": "ETH-006",
+      "categoryId": "management-ethics",
+      "question": "監督 PE 污水喉電熔焊（Electrofusion）接駁及後續驗收時，邊三個 QA/QC 關口缺一不可？",
+      "options": {
+        "A": "① 核查焊工牌照、電熔加熱／冷卻時間及翻邊（Bead）品質；② 回填前見證 100% 氣壓測試（Air Test）；③ 完工後進行 100% CCTV 內窺鏡檢查確認無變形、錯口或積水",
+        "B": "只需隨機抽查 5% 焊口外觀，毋須氣壓測試同 CCTV",
+        "C": "先完成全部回填及鋪瀝青，半年後再做氣壓測試",
+        "D": "電熔焊只需加熱 10 秒並立即移動喉管加速冷卻"
+      },
+      "answer": "A",
+      "explanation": "PE 喉品質全靠嚴謹過程監控與三道硬把關：① 焊接階段核實焊工有效資格、刮皮清潔、自動讀碼加熱與嚴格遵守冷卻時間（冷卻期間絕不可移位）及檢視翻邊（Bead）／指示銷；② 回填封坑前必須見證 100% 氣壓測試（Air Test）確保零滲漏；③ 完工後做 100% CCTV 內窺鏡檢查核實坡度平順、無下垂積水及無壓扁變形。",
+      "reference": "DC/2023/14 PE Pipe Electrofusion, Air Test & CCTV QA/QC Hold Points"
+    },
+    {
+      "id": "ETH-007",
+      "categoryId": "management-ethics",
+      "question": "完成公眾道路污水渠鋪設後進行 XP 路面還原（Road Reinstatement）時，以下邊組 QA/QC 驗收標準正確？",
+      "options": {
+        "A": "回填一次過傾倒 1.5 米厚泥土再淋水自然沉降即可鋪瀝青",
+        "B": "路面還原毋須任何測試，只要路政署冇收到司機投訴即可",
+        "C": "壓實度只需達到 75% MDD，瀝青越凍越容易壓平",
+        "D": "分層回填壓實須通過工地密度測試（壓實度 ≥ 95% MDD，最大乾密度）、核對熱拌瀝青攤鋪及壓實溫度，並按規定鑽芯（Coring）核實瀝青／路基厚度達標"
+      },
+      "answer": "D",
+      "explanation": "公眾道路還原唔達標會引致日後路面下陷（Settlement）及龜裂，不但危害行車安全更會導致 XP 扣分及強制重鋪。必須嚴格管控分層回填壓實並通過工地密度測試（≥ 95% MDD）、監控瀝青出廠與攤鋪溫度（防冷料壓唔實導致剝落），並透過鑽芯核查各路面結構層厚度符合路政署規格。",
+      "reference": "HyD XP Reinstatement Standards — ≥ 95% MDD Compaction, Asphalt Temp & Core Thickness"
+    },
+    {
+      "id": "ETH-008",
+      "categoryId": "management-ethics",
+      "question": "將完工嘅鄉村污水系統移交予渠務署營運及維修部（DSD O&M）接管（Handover）時，必須同時齊備「實體測試」與「文件交付」。以下邊項屬於完整移交清單？",
+      "options": {
+        "A": "只需要口頭通知 DSD 已經完工，將沙井鎖匙放喺地盤辦公室即可",
+        "B": "只需提交招標階段嘅設計初圖（Tender Drawings）即可當作竣工圖",
+        "C": "實體測試：Air Test 紀錄、沙井水密驗收、100% CCTV 報告及聯合收貨巡視（Joint Handover Inspection）；文件交付：含實測坐標及 Invert Levels 嘅精準竣工圖（As-built Drawings）、GIS 數碼記錄，以及特別設備（如 SSH308b 水閘與隔篩）之 O&M Manuals 與備件（Spares）",
+        "D": "只需交付 10% 抽樣 CCTV 影片，毋須提交 GIS 記錄或 O&M Manuals"
+      },
+      "answer": "C",
+      "explanation": "DSD O&M 團隊未來數十年都要靠移交資料營運及維修資產，任何缺漏都會令佢哋拒絕接管（Hold up Handover）。實體方面須齊備 Air Test、沙井水密檢查、100% CCTV 報告及完成聯合巡視並清零瑕疵；文件方面須交付精準 As-built Drawings（附實測 XY 坐標及 Invert Levels）、GIS 數碼資產數據，以及機電／特種設備（如 SSH308b Penstock & Basket Screen）嘅完整 O&M Manuals 同合約規定備件。",
+      "reference": "DC/2023/14 Handover to DSD O&M — Physical Tests, As-built, GIS & O&M Manuals"
+    },
+    {
+      "id": "ETH-009",
+      "categoryId": "management-ethics",
+      "question": "喺 DC/2023/14 應用數碼工程工具（Digital Engineering）提升項目管治效率時，CDE、BIM 同 4S 各自發揮邊種核心作用？",
+      "options": {
+        "A": "CDE（Common Data Environment）作為單一真相來源統一圖則版本並作數碼 RISC／EWN／CE 全程追蹤；BIM 作 3D 地下管線碰撞檢查（Clash Detection）；4S 提供主動工地安全預警",
+        "B": "CDE 用來畫 3D 動畫宣傳片；BIM 用來替代工地安全主任；4S 用來計算合約目標價",
+        "C": "只要用咗 CDE 同 BIM，就可以唔再需要現場做人工探坑（Trial Pits）",
+        "D": "CDE 容許每位工程師各自用 WhatsApp 傳送唔同版本圖則施工"
+      },
+      "answer": "A",
+      "explanation": "數碼工程三大支柱各有專攻：CDE（Common Data Environment）確保所有持份者使用最新核准圖則（Single Source of Truth），並實現數碼化檢驗申請（RISC）、Early Warning（EWN）及 CE 審計追蹤；BIM 3D 模型於施工前預先發現地底管線與結構碰撞（Clash Detection），但仍須配合現場探坑實證；4S 則提供實時主動安全預警。",
+      "reference": "ISO 19650 (CDE), BIM Clash Detection & DEVB 4S Digital Engineering"
+    },
+    {
+      "id": "ETH-010",
+      "categoryId": "management-ethics",
+      "question": "作為帶領駐地盤助理工程師同監工團隊嘅工程師，你發現一位下屬近期經常漏填 RISC 檢驗紀錄且表現持續下滑。根據現代團隊管理原則，最專業嘅 4 步曲處理方法係咩？",
+      "options": {
+        "A": "喺地盤大會議室當眾嚴厲斥責佢，並立即要求人事部解僱佢",
+        "B": "從此所有細微工序全部由自己一手包辦微管理（Micromanagement），唔再分配任何工作畀佢",
+        "C": "① 私下 1-on-1 溝通了解根本原因（工作量、技能不足抑或個人困難）→ ② 提供針對性 Coaching 指導並訂立清晰可量度嘅短期改善目標（配 Hold Points 管理）→ ③ 密切跟進並書面記錄進展 → ④ 若經輔導仍無改善先正式上報 RE 處理",
+        "D": "隻眼開隻眼閉，幫佢暗中代簽所有漏填嘅檢驗紀錄以免得罪同事"
+      },
+      "answer": "C",
+      "explanation": "良好工程領導力講求以清晰目標同 QA/QC Hold Points 管理（而唔係低效嘅微管理），亦絕不能公然羞辱下屬或造假代簽。面對表現欠佳同事，標準 4 步曲為：先私下 1-on-1 找出根源（Root Cause）→ 提供指導培訓及設定具體可量度（SMART）短期目標 → 定期覆檢與記錄 → 若確實無改善才按程序上報 RE 作進一步人事或調配安排。",
+      "reference": "ICE Attribute 3 (Management & Leadership) — 4-Step Underperformance Handling"
+    },
+    {
+      "id": "ETH-011",
+      "categoryId": "management-ethics",
+      "question": "喺上水鄉 8 條村進行歷時多年嘅污水渠工程，面對村民擔心封路、出入不便同施工噪音，以下邊種社區及持份者溝通策略最有效？",
+      "options": {
+        "A": "唔好事前通知村民，以免佢哋反對，直接清晨帶機入村封路施工",
+        "B": "派發 100 頁純英文水力計算書同 NEC4 合約條文叫村民自己閱讀",
+        "C": "開工前主動聯同村代表（VR）以淺白非技術語言配清晰圖表單張解說受影響範圍與工期；收到投訴後即場跟進落實切實緩解措施（如鋪設穩固防滑鋼板通道、加設隔音屏障、按實際需要微調局部走線或施工時段）",
+        "D": "將所有村民投訴一概推給 1823 政府熱線，工地團隊不作回應"
+      },
+      "answer": "C",
+      "explanation": "鄉村工程成敗極度依賴社區信任（Social License to Operate）。主動於動工前聯繫村代表（Village Representatives, VR），用易明非技術語言及圖文單張提前交代路線、時間及聯絡熱線，並對日常投訴做到「即接即跟、實事求是」（鋪鋼板保出入、設隔音圍板、微調走線），既化解對立亦避免因村民阻工延誤 Key Date。",
+      "reference": "ICE Attribute 7 (Communication) & DC/2023/14 Village Stakeholder Engagement"
+    },
+    {
+      "id": "ETH-012",
+      "categoryId": "management-ethics",
+      "question": "根據《ICE Rules of Professional Conduct（專業操守守則）》，特許土木工程師必須恪守哪五大核心支柱？",
+      "options": {
+        "A": "利潤最大化、進度第一、絕對服從僱主、保密協議、技術創新",
+        "B": "只在英國本土工作時才需要遵守，在香港只需遵守承建商內部手冊",
+        "C": "速度、成本、品質、美觀、數碼化",
+        "D": "Integrity（誠信）、Public Health, Safety & Welfare（公眾健康安全與福祉優先）、Environment & Sustainability（環境與可持續發展）、Competence（嚴守個人勝任能力邊界）及 CPD（終身持續專業發展與 DAP/PDR）"
+      },
+      "answer": "D",
+      "explanation": "ICE Code of Conduct 五大支柱放諸全球皆準：① Integrity（誠信正直、避免利益衝突）；② Public Health, Safety & Welfare（公眾利益與安全凌駕一切商業壓力）；③ Environment & Sustainability（保護環境及促進可持續發展）；④ Competence（只承接自身勝任範圍內工作，超出邊界須尋求專家協助）；⑤ CPD（透過 Development Action Plan [DAP] 及 Personal Development Record [PDR] 持續學習提升專業能力）。",
+      "reference": "ICE Rules of Professional Conduct — Five Pillars & CPD (DAP/PDR)"
+    },
+    {
+      "id": "ETH-013",
+      "categoryId": "management-ethics",
+      "question": "【道德兩難情景題】臨近合約 Key Date 期限，某管理層／承建商代表私下向你施壓，要求你「特事特辦」跳過一段新鋪 PE 污水喉嘅氣壓測試（Air Test），直接喺系統簽核 RISC 俾佢哋即晚回填封路。根據 ICE Code of Conduct，你最專業且完整嘅處理步驟係咩？",
+      "options": {
+        "A": "堅定拒絕（安全、品質與誠信永遠高於進度）→ 用工程事實冷靜解釋跳過測試一旦日後滲漏返工嘅代價及罰款遠大於幾小時測試 → 主動提出合規替代方案（如安排加班即時見證測試、重排其他可施工工作面 Re-sequencing）→ 若對方持續施壓，要求書面指示並循正式渠道向上級（RE / PM / 公司合規機制）匯報",
+        "B": "為免影響 Key Date 同團隊關係，先簽核 RISC 容許回填，叫佢哋下次做番好",
+        "C": "拒絕簽字但唔講原因，直接轉身離場同請病假避開件事",
+        "D": "叫剛入職嘅實習工程師幫手代簽，自己唔留名字"
+      },
+      "answer": "A",
+      "explanation": "呢條係 ICE CPR 道德兩難經典高分結構：1. 立場堅定（Stand firm on Integrity & Safety — 絕不造假簽核）；2. 客觀理性說理（指出一旦埋地滲漏或 CCTV 肥佬，重挖返工兼 XP 延期成本遠超現時守規測試）；3. 建設性解難（Problem-solving：提出加班見證驗收或 Re-sequencing 追回進度，而非只懂說不）；4. 留痕與上報（若對方仍不當施壓，要求書面記錄並立即向 RE / 上級或 ICE 道德指引渠道上報）。",
+      "reference": "ICE Rules of Professional Conduct — Integrity, Public Interest & Ethical Dilemma Resolution"
+    },
+    {
+      "id": "ETH-014",
+      "categoryId": "management-ethics",
+      "question": "喺 ICE Code of Conduct「Competence（勝任能力邊界）」原則下，假設你專長係污水渠水力設計同地盤管理，而承建商交來一份極複雜嘅 7 米深軟土 ELS 岩土及結構有限元計算書，要求你即日個人審批作實。你應該點做？",
+      "options": {
+        "A": "為展現自己全能，唔明都要裝明，照簽批准免顯露弱點",
+        "B": "坦誠界定個人專業勝任能力邊界，唔越權簽發超出自身專長嘅岩土／結構核證；須核查該 ELS 是否已由合資格 Temporary Works Designer 設計及經獨立核證工程師（ICE）簽證，並將專業岩土疑問轉介予公司註冊岩土／結構專家審閱",
+        "C": "隨便叫承建商將鋼支撐加厚一倍便自行批核",
+        "D": "將計算書交畀完全無工程背景嘅文員核對數字加總即可簽批"
+      },
+      "answer": "B",
+      "explanation": "ICE Code of Conduct 明確要求會員必須誠實認知並嚴守個人勝任能力邊界（Competence Boundary）——切忌「唔識扮識」亂批高風險臨時工程。正確做法係確保法定專業分工到位（TWD 設計＋ICE 獨立核證），並就複雜岩土／結構疑問諮詢相應專科特許工程師。",
+      "reference": "ICE Rules of Professional Conduct — Rule 2 (Competence)"
+    },
+    {
+      "id": "ETH-015",
+      "categoryId": "management-ethics",
+      "question": "關於 ICE 會員嘅持續專業發展（CPD），以下邊項對 DAP 同 PDR 嘅描述最準確？",
+      "options": {
+        "A": "考到 CEng MICE 之後就終身唔需要再做任何 CPD 記錄",
+        "B": "DAP（Development Action Plan）係事前規劃未來一年嘅專業學習與能力提升目標；PDR（Personal Development Record）係事後記錄實際已完成嘅培訓、講座、項目反思與學習成果，兩者構成終身學習閉環",
+        "C": "CPD 只計算付費大學學位課程，地盤實戰反思、技術研討會及閱讀新法例一律唔算",
+        "D": "PDR 係用來記錄地盤工友出勤率嘅表格"
+      },
+      "answer": "B",
+      "explanation": "CPD（Continuing Professional Development）係 ICE 專業操守核心要求之一，亦係每年可能被抽查嘅會員義務：會員須持續維護 DAP（Development Action Plan，展望並訂立個人進修目標，例如 NEC4、PAS 2080 或無坑技術）及 PDR（Personal Development Record，記錄已完成學習活動及反思其對工作嘅實際幫助），涵蓋課程、研討會、自修與工作經驗總結。",
+      "reference": "ICE CPD Requirements — Development Action Plan (DAP) & Personal Development Record (PDR)"
+    },
+    {
+      "id": "ETH-016",
+      "categoryId": "management-ethics",
+      "question": "【利益衝突情景題】喺審核 DC/2023/14 一間新分判商嘅 Clause 26 分判資格或採購報價時，你發現該分判商嘅主要股東原來係你一位關係密切嘅親屬。按 ICE Integrity 原則你應點做？",
+      "options": {
+        "A": "只要我覺得自己內心公平就唔使同任何人講，照常參與評審",
+        "B": "立即主動以書面向公司／Project Manager 申報潛在利益衝突（Declare Conflict of Interest），並主動避席退出該分判商嘅評審及批核流程，由其他獨立人員處理",
+        "C": "刻意給予該分判商最低分以證明自己無私心",
+        "D": "私下通知親屬其他競爭對手嘅報價，但表面裝作唔認識"
+      },
+      "answer": "B",
+      "explanation": "ICE Integrity（誠信）原則不僅要求無實際偏私，更要求避免任何「表面或潛在利益衝突（Perceived or Potential Conflict of Interest）」。正確做法係第一時間透明書面申報並主動迴避（Recuse）所有評審、審批與付款核實工作，同時嚴守商業保密，維護公眾與業主對工程專業嘅信任。",
+      "reference": "ICE Rules of Professional Conduct — Rule 1 (Integrity & Conflict of Interest)"
+    },
+    {
+      "id": "ETH-017",
+      "categoryId": "management-ethics",
+      "question": "喺地盤 QA/QC 管理中，點解要喺 Method Statement 入面清晰設立「Hold Points（停工待檢點）」而唔係等工程全部做完先做一次總驗收？",
+      "options": {
+        "A": "因為 Hold Points 專用來故意拖慢承建商進度",
+        "B": "因為地下污水渠、鋼筋綁紮、止水帶、PE 電熔焊及氣壓測試一旦被混凝土澆灌或泥土回填覆蓋就無法目視檢查；設立 Hold Points 確保必須經監工／Supervisor 見證合格並簽發 RISC 後方准進入下一工序，從源頭防範隱蔽缺陷",
+        "C": "Hold Points 只適用於寫字樓裝修，土木地下工程毋須設立",
+        "D": "只要承建商事後提供口頭保證，任何 Hold Point 都可以跳過"
+      },
+      "answer": "B",
+      "explanation": "地下污水工程屬典型「隱蔽工程（Concealed Works）」：鋼筋保護層、施工縫鑿毛與止水帶（Waterstop）、Puddle Flange、PE 喉墊層及氣壓測試一旦封模落石屎或回填就無從直接查驗。透過 Hold Points 配合數碼 RISC 系統做到「先檢後蓋」，係防止高昂返工同長遠漏水事故嘅核心品管防線。",
+      "reference": "QA/QC Management — Hold Points & RISC Inspection Workflow"
+    },
+    {
+      "id": "ETH-018",
+      "categoryId": "management-ethics",
+      "question": "審核一份交予 DSD O&M 嘅完工 100% CCTV 內窺鏡報告時，發現某段重力 PE 污水管中段出現局部明顯下垂積水（Ponding / Sagging，深度達管徑 25%）。你應點處理？",
+      "options": {
+        "A": "將該段影片剪走唔交畀 DSD，確保如期收貨",
+        "B": "認為積水有助稀釋污水，直接批准移交",
+        "C": "拒絕接受該段移交，由 Supervisor 按 Clause 43 發出 Notification of Defects，追查成因（如墊層壓實不足或灌漿浮管），要求承建商提交糾正方案並自費整改至符合坡度及自清要求，重做氣壓測試及 CCTV 複檢合格後先准移交",
+        "D": "要求 DSD O&M 日後每星期派通渠車清理該段即可"
+      },
+      "answer": "C",
+      "explanation": "重力污水管出現明顯下垂積水（Ponding）會破壞自清流速（< 0.7 m/s），造成泥沙淤積堵塞及產生 H2S 腐蝕，絕不符合 DSD 移交規格。按 QA/QC 及誠信原則絕不可隱瞞剪片，必須由 Supervisor 按 Clause 43 發缺失通知，要求承建商自費整改（Disallowed Cost）並重過氣壓及 CCTV 驗收後方可移交。",
+      "reference": "DSD Handover CCTV Criteria, NEC4 Clause 43 & ICE Code of Conduct"
+    }
+  ]
+}

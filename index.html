@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="ICE CPR 刷題神器 — 專為香港及英國土木工程師準備 ICE Chartered Professional Review (CPR) 而設的離線選擇題溫習與模擬考試 PWA。">
+  <title>ICE CPR 刷題神器</title>
+
+  <!-- PWA & iOS Safari Home Screen Meta -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#1D4ED8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ICE CPR">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ==================== TAB 1: 練習首頁 ==================== -->
+    <section id="view-home" class="view view-active" aria-label="練習首頁">
+      <header class="top-header">
+        <div class="header-brand">
+          <div>
+            <h1 class="app-title">ICE CPR 刷題神器</h1>
+            <p class="app-subtitle" id="home-subtitle">Chartered Professional Review 題庫練習</p>
+          </div>
+          <span class="offline-pill" id="network-status-pill" aria-live="polite">就緒</span>
+        </div>
+      </header>
+
+      <main class="view-body with-tabbar">
+        <!-- 總進度條 -->
+        <div class="summary-strip" aria-label="總體學習進度">
+          <div class="summary-strip-row">
+            <span class="summary-label">總體掌握進度</span>
+            <span class="summary-count" id="home-total-progress">0 / 0</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="home-total-bar" style="width: 0%"></div>
+          </div>
+          <div class="summary-meta">
+            <span class="meta-dot meta-green"><i class="dot"></i>已掌握 <strong id="home-mastered-count">0</strong></span>
+            <span class="meta-dot meta-red"><i class="dot"></i>錯題 <strong id="home-wrong-inline-count">0</strong></span>
+            <span class="meta-dot meta-gray"><i class="dot"></i>未做 <strong id="home-unanswered-count">0</strong></span>
+          </div>
+        </div>
+
+        <!-- 頂部快捷入口：只溫錯題 / 已收藏書籤 -->
+        <div class="shortcut-grid" role="region" aria-label="快捷入口">
+          <button type="button" id="btn-shortcut-wrong" class="shortcut-card shortcut-wrong">
+            <div class="shortcut-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+              </svg>
+            </div>
+            <div class="shortcut-text">
+              <span class="shortcut-title">只溫錯題（紅題）</span>
+              <span class="shortcut-desc">重點重刷答錯題目</span>
+            </div>
+            <span class="shortcut-badge badge-red" id="badge-wrong-count">0</span>
+          </button>
+
+          <button type="button" id="btn-shortcut-bookmarks" class="shortcut-card shortcut-bookmark">
+            <div class="shortcut-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <div class="shortcut-text">
+              <span class="shortcut-title">已收藏書籤</span>
+              <span class="shortcut-desc">重溫標記重點題目</span>
+            </div>
+            <span class="shortcut-badge badge-amber" id="badge-bookmark-count">0</span>
+          </button>
+        </div>
+
+        <!-- 主題分類卡片列表 -->
+        <div class="section-heading">
+          <h2>專題分類練習</h2>
+          <span class="section-hint">點按分類開始刷題</span>
+        </div>
+
+        <div id="category-list" class="category-list" role="list">
+          <!-- Rendered dynamically from questions.json -->
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== TAB 2: 模擬考試設定頁 ==================== -->
+    <section id="view-mock-setup" class="view" aria-label="模擬考試設定">
+      <header class="top-header">
+        <div class="header-brand">
+          <div>
+            <h1 class="app-title">模擬考試</h1>
+            <p class="app-subtitle">限時閉卷測驗，交卷後即時評分及檢討錯題</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="view-body with-tabbar">
+        <div class="card setup-card">
+          <div class="setup-group">
+            <label class="setup-label">選擇題數</label>
+            <div class="segmented-options" id="mock-count-options" role="radiogroup" aria-label="模擬考試題數">
+              <button type="button" class="seg-btn" data-count="5">5 題<small>快速試玩</small></button>
+              <button type="button" class="seg-btn active" data-count="20">20 題<small>標準練習</small></button>
+              <button type="button" class="seg-btn" data-count="40">40 題<small>完整模考</small></button>
+            </div>
+            <p class="setup-note" id="mock-count-note"></p>
+          </div>
+
+          <div class="setup-group">
+            <label class="setup-label">考試限時</label>
+            <div class="segmented-options" id="mock-time-options" role="radiogroup" aria-label="模擬考試限時">
+              <button type="button" class="seg-btn" data-minutes="10">10 分鐘</button>
+              <button type="button" class="seg-btn active" data-minutes="30">30 分鐘</button>
+              <button type="button" class="seg-btn" data-minutes="45">45 分鐘</button>
+            </div>
+          </div>
+
+          <div class="setup-rules">
+            <div class="rule-item">
+              <span class="rule-dot"></span>
+              <span>考試期間<strong>不顯示即時答案</strong>，可隨時跳題及更改選項</span>
+            </div>
+            <div class="rule-item">
+              <span class="rule-dot"></span>
+              <span>頂部橙色倒數計時歸零後自動交卷，合格標準為 <strong>70%</strong></span>
+            </div>
+            <div class="rule-item">
+              <span class="rule-dot"></span>
+              <span>交卷後可逐題翻查所有錯題、正確答案及條款解釋</span>
+            </div>
+          </div>
+
+          <button type="button" id="btn-start-mock" class="btn btn-primary btn-block btn-lg">
+            開始模擬考試
+          </button>
+        </div>
+
+        <!-- 最近模擬考試紀錄 -->
+        <div class="section-heading">
+          <h2>最近模考成績</h2>
+          <span class="section-hint" id="mock-history-count">0 次紀錄</span>
+        </div>
+        <div id="mock-history-list" class="history-list">
+          <!-- Rendered dynamically -->
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== TAB 3: 我的頁面 ==================== -->
+    <section id="view-profile" class="view" aria-label="我的進度與設定">
+      <header class="top-header">
+        <div class="header-brand">
+          <div>
+            <h1 class="app-title">我的進度與設定</h1>
+            <p class="app-subtitle">所有紀錄自動儲存在本機瀏覽器（支援離線）</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="view-body with-tabbar">
+        <!-- 學習數據摘要 -->
+        <div class="stats-grid" aria-label="個人統計">
+          <div class="stat-tile">
+            <span class="stat-num" id="stat-answered">0</span>
+            <span class="stat-lbl">累計已答</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-num text-green" id="stat-accuracy">0%</span>
+            <span class="stat-lbl">目前正確率</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-num text-red" id="stat-wrong">0</span>
+            <span class="stat-lbl">待消滅錯題</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-num text-amber" id="stat-bookmarks">0</span>
+            <span class="stat-lbl">收藏書籤</span>
+          </div>
+        </div>
+
+        <!-- 溫習設定 -->
+        <div class="section-heading">
+          <h2>練習偏好設定</h2>
+        </div>
+        <div class="card settings-card">
+          <label class="setting-row" for="toggle-auto-explain">
+            <div class="setting-info">
+              <span class="setting-title">答題後自動展開答案解釋</span>
+              <span class="setting-desc">關閉時預設收合，點按「答案解釋」按鈕先展開</span>
+            </div>
+            <span class="switch">
+              <input type="checkbox" id="toggle-auto-explain">
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <!-- 進度備份與還原 -->
+        <div class="section-heading">
+          <h2>進度管理（JSON 備份）</h2>
+        </div>
+        <div class="card actions-card">
+          <button type="button" id="btn-export-progress" class="action-row">
+            <span class="action-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </span>
+            <span class="action-text">
+              <strong>匯出進度 (JSON)</strong>
+              <small>下載作答紀錄、書籤與模考成績備份檔</small>
+            </span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </button>
+
+          <button type="button" id="btn-import-progress" class="action-row">
+            <span class="action-icon icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </span>
+            <span class="action-text">
+              <strong>匯入進度</strong>
+              <small>由 JSON 檔案還原或跨裝置同步進度</small>
+            </span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </button>
+          <input type="file" id="input-import-file" accept=".json,application/json" hidden>
+
+          <button type="button" id="btn-reset-progress" class="action-row action-danger">
+            <span class="action-icon icon-red" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+              </svg>
+            </span>
+            <span class="action-text">
+              <strong>重設進度</strong>
+              <small>清除所有作答紀錄、書籤及模擬考試成績</small>
+            </span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <!-- iOS 加入主畫面提示 & 題庫資訊 -->
+        <div class="card info-card">
+          <h3>iPhone Safari 離線使用小貼士</h3>
+          <p>用 iPhone Safari 打開本站後，點按底部「分享」圖示 → 選擇<strong>「加入主畫面」</strong>，即可全螢幕如原生 App 般於地鐵或無網絡環境離線刷題。</p>
+          <div class="bank-meta" id="profile-bank-meta">題庫版本：v1.0.0</div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== 答題介面（練習模式 / 模擬考試共用） ==================== -->
+    <section id="view-quiz" class="view" aria-label="答題介面">
+      <!-- 練習模式頂部列 -->
+      <header id="quiz-topbar-practice" class="quiz-topbar">
+        <button type="button" id="btn-quiz-back" class="icon-btn" aria-label="返回">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="quiz-header-center">
+          <span class="quiz-progress-text" id="quiz-progress-text">1 / 10</span>
+          <span class="quiz-mode-subtitle" id="quiz-mode-subtitle">1. Technical & Drainage/SuDS</span>
+        </div>
+
+        <div class="quiz-header-actions">
+          <button type="button" id="btn-open-grid" class="icon-btn" aria-label="題目一覽">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+          </button>
+          <button type="button" id="btn-toggle-bookmark" class="icon-btn" aria-label="收藏書籤">
+            <svg id="icon-bookmark-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- 模擬考試頂部橙色倒數計時 Bar -->
+      <header id="quiz-topbar-mock" class="mock-timer-bar hidden">
+        <button type="button" id="btn-mock-exit" class="mock-bar-btn" aria-label="退出模擬考試">退出</button>
+        <div class="mock-timer-center">
+          <svg class="timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="8"></circle>
+            <polyline points="12 9 12 13 15 15"></polyline>
+            <line x1="9" y1="2" x2="15" y2="2"></line>
+          </svg>
+          <span id="mock-timer-display" class="mock-timer-digits">30:00</span>
+          <span id="mock-progress-pill" class="mock-progress-pill">1 / 10</span>
+        </div>
+        <div class="mock-bar-right">
+          <button type="button" id="btn-mock-grid" class="mock-bar-icon-btn" aria-label="題目一覽">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+          </button>
+          <button type="button" id="btn-mock-submit-top" class="mock-submit-btn">交卷</button>
+        </div>
+        <div class="mock-time-progress">
+          <div id="mock-time-fill" class="mock-time-fill" style="width: 100%"></div>
+        </div>
+      </header>
+
+      <!-- 題目與選項捲動區 -->
+      <main id="quiz-scroll-area" class="quiz-body">
+        <div class="question-meta-row">
+          <span class="question-id-tag" id="question-id-tag">TECH-001</span>
+          <span class="question-status-pill hidden" id="question-status-pill">已掌握</span>
+          <button type="button" id="btn-redo-question" class="redo-pill hidden">重做此題</button>
+        </div>
+
+        <article class="question-card">
+          <h2 id="question-text" class="question-text">載入題目中…</h2>
+        </article>
+
+        <div id="options-list" class="options-list" role="radiogroup" aria-label="選項">
+          <!-- 4 big option buttons A, B, C, D -->
+        </div>
+
+        <!-- 答案解釋區（練習模式專用） -->
+        <div id="explanation-section" class="explanation-section">
+          <button type="button" id="btn-toggle-explanation" class="btn-explanation-toggle" aria-expanded="false">
+            <span class="exp-toggle-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span>答案解釋</span>
+            </span>
+            <span class="exp-toggle-caret" id="exp-toggle-caret">展開 ▾</span>
+          </button>
+
+          <div id="explanation-panel" class="explanation-panel hidden">
+            <div class="explanation-answer-line" id="explanation-answer-line">正確答案：A</div>
+            <p class="explanation-body" id="explanation-text"></p>
+            <div class="explanation-ref" id="explanation-ref"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- 底部固定兩粒大掣：上一題 / 下一題 -->
+      <footer class="quiz-footer">
+        <button type="button" id="btn-prev-question" class="btn btn-prev">上一題</button>
+        <button type="button" id="btn-next-question" class="btn btn-next">下一題</button>
+      </footer>
+    </section>
+
+    <!-- ==================== 題目一覽（6 欄格仔頁） ==================== -->
+    <section id="view-grid" class="view" aria-label="題目一覽">
+      <header class="quiz-topbar">
+        <button type="button" id="btn-grid-back" class="icon-btn" aria-label="返回答題">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="quiz-header-center">
+          <span class="quiz-progress-text">題目一覽</span>
+          <span class="quiz-mode-subtitle" id="grid-subtitle">點按題號立即跳轉</span>
+        </div>
+        <div class="quiz-header-actions" style="width: 40px;"></div>
+      </header>
+
+      <main class="view-body grid-page-body">
+        <div class="grid-legend" id="grid-legend">
+          <!-- Populated dynamically for practice vs mock -->
+        </div>
+
+        <div id="question-grid-cells" class="question-grid" role="list">
+          <!-- 6-column grid cells -->
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== 模擬考試成績與錯題檢討頁 ==================== -->
+    <section id="view-mock-result" class="view" aria-label="模擬考試成績">
+      <header class="quiz-topbar">
+        <button type="button" id="btn-result-back" class="icon-btn" aria-label="返回模擬考試">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="quiz-header-center">
+          <span class="quiz-progress-text">模擬考試成績單</span>
+          <span class="quiz-mode-subtitle" id="result-date-subtitle"></span>
+        </div>
+        <div class="quiz-header-actions" style="width: 40px;"></div>
+      </header>
+
+      <main class="view-body result-body">
+        <div class="card result-hero" id="result-hero-card">
+          <span class="result-badge" id="result-pass-badge">合格 PASS</span>
+          <div class="result-score-big">
+            <span id="result-score-percent">80%</span>
+          </div>
+          <p class="result-score-sub" id="result-score-detail">答對 8 / 10 題 · 用時 04:12</p>
+
+          <div class="result-mini-stats">
+            <div class="mini-stat">
+              <strong class="text-green" id="result-correct-num">8</strong>
+              <span>答對</span>
+            </div>
+            <div class="mini-stat">
+              <strong class="text-red" id="result-wrong-num">2</strong>
+              <span>答錯</span>
+            </div>
+            <div class="mini-stat">
+              <strong class="text-muted" id="result-blank-num">0</strong>
+              <span>未答</span>
+            </div>
+          </div>
+
+          <div class="result-cta-row">
+            <button type="button" id="btn-result-home" class="btn btn-prev">返回首頁</button>
+            <button type="button" id="btn-result-retake" class="btn btn-next">再考一次</button>
+          </div>
+        </div>
+
+        <div class="review-filter-bar" role="tablist" aria-label="檢討篩選">
+          <button type="button" id="btn-review-wrong" class="filter-chip active" data-filter="wrong">只看錯題 / 未答</button>
+          <button type="button" id="btn-review-all" class="filter-chip" data-filter="all">全部題目</button>
+        </div>
+
+        <div id="result-review-list" class="review-list">
+          <!-- Rendered review cards with full green explanations -->
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== 底部固定 3 個導覽 Tab ==================== -->
+    <nav id="bottom-tabbar" class="bottom-tabbar" aria-label="主導覽列">
+      <button type="button" class="tab-item active" data-tab="home" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>練習</span>
+      </button>
+
+      <button type="button" class="tab-item" data-tab="mock">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="13" r="8"></circle>
+          <polyline points="12 9 12 13 15 15"></polyline>
+          <line x1="9" y1="2" x2="15" y2="2"></line>
+        </svg>
+        <span>模擬考試</span>
+      </button>
+
+      <button type="button" class="tab-item" data-tab="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>我的</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== 通用確認對話框 Modal ==================== -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <h3 id="modal-title" class="modal-title">確認操作</h3>
+      <p id="modal-message" class="modal-message"></p>
+      <div class="modal-actions">
+        <button type="button" id="modal-btn-cancel" class="btn btn-prev">取消</button>
+        <button type="button" id="modal-btn-confirm" class="btn btn-next">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Toast 輕提示 ==================== -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
