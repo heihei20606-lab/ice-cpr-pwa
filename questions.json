@@ -1,5 +1,5 @@
 {
-  "version": "4.0.0",
+  "version": "5.0.0",
   "updatedAt": "2026-12-27",
   "categories": [
     {
@@ -346,6 +346,76 @@
       "answer": "B",
       "explanation": "AI tools can hallucinate formulas, apply wrong roughness coefficients, or misread site survey datums. Engineering Judgement cannot be outsourced: every AI-assisted hydraulic or structural check must undergo independent manual verification by a competent engineer, who retains 100% legal and ethical accountability under the ICE Code of Conduct.",
       "reference": "ICE Code of Conduct & AI Engineering Judgement — Independent Verification"
+    },
+    {
+      "id": "TECH-023",
+      "categoryId": "technical-drainage",
+      "question": "Under CIRIA C753 (The SuDS Manual), what are the Four Pillars of Sustainable Drainage Systems (SuDS), and how does the SuDS Management Train operate?",
+      "options": {
+        "A": "Catchment Area, Rainfall Intensity, Pipe Roughness, and Gradient; SuDS applies solely to foul sewerage systems.",
+        "B": "Infiltration, Attenuation, Conveyance, and Discharge; the Management Train prioritises oversized deep concrete pipes to convey stormwater out of the catchment at maximum speed.",
+        "C": "Capital Cost, Operational Cost, Maintenance Frequency, and Design Life; the Management Train removes the need for any hydraulic storage.",
+        "D": "Water Quantity, Water Quality, Amenity, and Biodiversity; the Management Train manages surface runoff as close to source as possible (source control → site control → regional control) rather than piping everything rapidly downstream."
+      },
+      "answer": "D",
+      "explanation": "CIRIA C753 requires every SuDS scheme to balance Four Pillars simultaneously: Water Quantity (flood control), Water Quality (pollution removal), Amenity (better places for people), and Biodiversity (supporting wildlife). The Management Train mimics natural drainage by intercepting and treating runoff near source (e.g. green roofs, permeable paving, swales) before moving to site and regional controls.\n💡 中文概念：CIRIA C753 SuDS 四大支柱為 Water Quantity、Water Quality、Amenity 及 Biodiversity；管理鏈（Management Train）強調由源頭控制做起，而非一味靠大喉管急排下游。",
+      "reference": "CIRIA C753: The SuDS Manual — Chapters 1 & 2 (Four Pillars & Management Train)"
+    },
+    {
+      "id": "TECH-024",
+      "categoryId": "technical-drainage",
+      "question": "In urban drainage engineering (CIRIA C635 / HK DSD Stormwater Drainage Manual), what is the core design philosophy of 'Design for Exceedance' when rainfall intensity surpasses the underground pipe network's design return period (e.g. 1-in-30-year)?",
+      "options": {
+        "A": "Double all underground branch pipe diameters across the entire city so overland runoff can never occur under any storm.",
+        "B": "Plan and grade safe overland exceedance flow paths (using road profiles, kerbs, and blue-green corridors) and temporary storage/attenuation areas to route floodwater safely away from buildings, basements, and critical infrastructure.",
+        "C": "Weld all manhole covers and road gullies shut so surcharged pipes cannot spill onto roads.",
+        "D": "Treat exceedance storms strictly as force majeure with no need for spatial overland flow planning."
+      },
+      "answer": "B",
+      "explanation": "Upsizing buried sewers indefinitely to contain extreme storms is economically and spatially unviable. Design for Exceedance accepts that underground pipes will occasionally surcharge during extreme cloudbursts, so engineers intentionally shape highway cambers, kerbs, public open spaces, and blue-green corridors as controlled overland flow pathways and temporary storage to protect people and critical assets.",
+      "reference": "CIRIA C635: Designing for Exceedance in Urban Drainage / HK DSD Stormwater Drainage Manual"
+    },
+    {
+      "id": "TECH-025",
+      "categoryId": "technical-drainage",
+      "question": "In flood-risk and climate-adaptive infrastructure design, how does 'Resilience' differ fundamentally from 'Resistance'?",
+      "options": {
+        "A": "Resilience relies exclusively on building taller reinforced concrete seawalls with zero emergency recovery plan.",
+        "B": "Resistance and Resilience are interchangeable synonyms referring solely to concrete compressive strength.",
+        "C": "Resistance aims to keep water out entirely via hard barriers (e.g. floodwalls, sealed floodgates, elevated kerbs) up to a design threshold; Resilience accepts that extreme events may exceed thresholds and designs assets to absorb shock, remain safely operable or fail gracefully, and recover rapidly with minimal damage.",
+        "D": "Resistance allows buildings to flood freely while Resilience blocks all water permanently."
+      },
+      "answer": "C",
+      "explanation": "Hard Resistance measures (seawalls, flood doors, pumped barriers) work well up to their design level but can fail catastrophically once overtopped. Resilience complements Resistance by planning for exceedance—using sacrificial attenuation basins, elevated electrical switchgear, waterproof finishes, and rapid recovery systems so essential services bounce back quickly.\n💡 中文概念：Resistance（抗力）係靠硬防線擋水（如防洪牆），一旦超標可能災難性潰敗；Resilience（韌性）係接受極端事件會超標，設計能吸收衝擊、安全承托及快速復原嘅系統。",
+      "reference": "ICE Flood Resilience Guidance / CIRIA C753 & Climate-Resilient Infrastructure"
+    },
+    {
+      "id": "TECH-026",
+      "categoryId": "technical-drainage",
+      "question": "Under ISO 19650 (Information Management using BIM), what are the roles of the EIR, BEP, and MIDP, and what is the correct progression of the four information container states inside a Common Data Environment (CDE)?",
+      "options": {
+        "A": "EIR (Exchange Information Requirements) sets the Client's information needs; BEP (BIM Execution Plan) explains how the delivery team will meet them; MIDP (Master Information Delivery Plan) schedules all deliverables; CDE containers progress through Work in Progress (WIP) → Shared → Published → Archived.",
+        "B": "BEP is written solely by the Client; CDE containers move randomly from Archived directly to WIP without approval.",
+        "C": "ISO 19650 requires only 3D clash models and imposes no formal document approval workflow.",
+        "D": "MIDP stands for Monthly Interim Defined Payment and is governed by NEC4 Clause 50."
+      },
+      "answer": "A",
+      "explanation": "ISO 19650 establishes disciplined digital information governance: the Appointing Party (Client) defines Exchange Information Requirements (EIR), the Appointed Party responds with a BIM Execution Plan (BEP) and Master Information Delivery Plan (MIDP), and every model or drawing moves through controlled CDE approval gates: WIP (authoring) → Shared (coordination) → Published (authorised for construction) → Archived (audit trail).\n💡 中文概念：ISO 19650 核心文件：EIR（業主資訊需求）、BEP（團隊執行方案）、MIDP（交付總清單）；CDE 四狀態嚴格流轉為 WIP → Shared → Published → Archived。",
+      "reference": "BS EN ISO 19650-1 & 19650-2 — Information Management Using BIM (EIR, BEP, MIDP & CDE)"
+    },
+    {
+      "id": "TECH-027",
+      "categoryId": "technical-drainage",
+      "question": "When specifying low-carbon concrete (e.g. GGBS or PFA cement replacement under BS 8500 / EN 197-1) and low-carbon steel for civil structures, what key engineering trade-off must be managed on site?",
+      "options": {
+        "A": "Replacing OPC with GGBS/PFA (e.g. CEM III/A) cuts embodied carbon by ~30%–60% and boosts sulphate/chloride durability, but exhibits slower early-age strength gain—requiring careful formwork striking times and curing management; for steel, prioritising Electric Arc Furnace (EAF) high-recycled-content steel and member optimisation cuts carbon sharply.",
+        "B": "High-GGBS concrete always gains strength twice as fast as pure CEM I, allowing instant formwork stripping after 4 hours.",
+        "C": "Reducing concrete cover to reinforcement by 50% is the recommended method to lower embodied carbon in sewage chambers.",
+        "D": "Blast-furnace Basic Oxygen Furnace (BOF) virgin steel has lower embodied carbon than 100%-scrap EAF steel."
+      },
+      "answer": "A",
+      "explanation": "Supplementary cementitious materials (GGBS/PFA) substantially reduce Portland cement clinker carbon and improve long-term chemical durability in aggressive ground/sewerage environments, at the trade-off of slower early strength development (affecting cold-weather striking times and curing). For steelwork and rebar, specifying high-recycled Electric Arc Furnace (EAF) steel alongside lean structural optimisation achieves major carbon cuts without sacrificing durability.",
+      "reference": "ICE Low Carbon Concrete Routemap, BS 8500 / EN 197-1 & Low-Carbon Steel Specification"
     },
     {
       "id": "COMM-001",
@@ -810,6 +880,118 @@
       "reference": "Hong Kong SOPL (Cap. 652) — 28-day Statutory Adjudication & Right to Suspend/Slow Down Works"
     },
     {
+      "id": "COMM-034",
+      "categoryId": "commercial-nec4",
+      "question": "In engineering consultancy business finance, how do the Profit & Loss (P&L) account, Balance Sheet, and Cash Flow Statement differ, and why can a 'profitable' firm still collapse into insolvency?",
+      "options": {
+        "A": "The Balance Sheet tracks monthly staff timesheets only, whereas P&L lists physical site machinery.",
+        "B": "P&L, Balance Sheet, and Cash Flow Statement report identical figures; any firm showing positive P&L profit can never run out of cash.",
+        "C": "P&L measures revenue minus expenses over a period; the Balance Sheet is a snapshot of assets, liabilities, and equity at a point in time; the Cash Flow Statement tracks real cash inflows and outflows—a profitable firm on paper can still fail if slow client payments or unbilled WIP starve it of cash to pay salaries and suppliers.",
+        "D": "Cash Flow matters only to building contractors and has no relevance to engineering consultancies."
+      },
+      "answer": "C",
+      "explanation": "A classic ICE Attribute 3 examiner question: P&L reflects accrual-basis trading performance over a period (revenue vs costs), the Balance Sheet snapshots net worth (Assets = Liabilities + Equity) on a single date, and the Cash Flow Statement tracks actual liquidity. Because profit is recorded when earned rather than when cash arrives in the bank, severe debtor delays or bloated unbilled WIP can trigger cash-flow insolvency despite healthy P&L profit.\n💡 中文概念：P&L（損益表）睇一段時期帳面盈虧、Balance Sheet（資產負債表）係某一刻資產負債快照、Cash Flow 睇實際現金進出；帳面有賺但長期收唔到數一樣會現金流斷裂倒閉。",
+      "reference": "ICE Attribute 3 (Commercial Ability) — Core Financial Statements (P&L, Balance Sheet & Cash Flow)"
+    },
+    {
+      "id": "COMM-035",
+      "categoryId": "commercial-nec4",
+      "question": "In managing a consultancy's project profitability, what do Work in Progress (WIP), Utilisation Rate, and Overhead & Profit Multiplier mean?",
+      "options": {
+        "A": "A consultancy's hourly charge-out rate needs only to equal an engineer's direct basic salary with zero overhead multiplier.",
+        "B": "WIP refers solely to physical concrete pouring on site; Utilisation Rate measures how many hours a laptop stays switched on.",
+        "C": "Higher unbilled WIP is always financially desirable because it avoids sending invoices to clients.",
+        "D": "WIP is unbilled work already performed and recorded on timesheets (tying up cash until invoiced); Utilisation Rate is the percentage of staff paid hours booked to chargeable client projects; the Overhead & Profit Multiplier marks up direct staff salary cost to recover office overheads (rent, IT, PI insurance, non-billable time) plus target profit."
+      },
+      "answer": "D",
+      "explanation": "Project managers in consultancies protect business health by controlling three levers: keeping WIP low (converting delivered work promptly into invoices and cash), sustaining healthy staff Utilisation Rates (billable vs non-billable hours), and pricing fees using an Overhead & Profit Multiplier (commonly ~2.0–3.0× direct salary) so fixed corporate overheads and target margin are fully recovered.",
+      "reference": "ICE Attribute 3 (Commercial Ability) — Consultancy Financial KPIs (WIP, Utilisation & Multiplier)"
+    },
+    {
+      "id": "COMM-036",
+      "categoryId": "commercial-nec4",
+      "question": "How do the three core construction insurance policies—Professional Indemnity (PI), Public Liability (PL), and Contractors' All Risks (CAR)—divide risk across a civil engineering project?",
+      "options": {
+        "A": "PI covers third-party pedestrian injury; CAR covers consultant design negligence; Public Liability covers contractor staff salaries.",
+        "B": "A single Public Liability policy automatically replaces both PI Insurance and CAR Insurance.",
+        "C": "PI Insurance covers financial loss arising from professional design/advice negligence (typically held by consultants/D&B contractors); Public Liability covers accidental bodily injury or property damage to third parties/public arising from site activities; Contractors' All Risks (CAR) covers physical loss or damage to the permanent/temporary works and site materials during construction (e.g. storm, fire, collapse).",
+        "D": "Employers' Liability Insurance covers structural damage to the finished sewer network after handover."
+      },
+      "answer": "C",
+      "explanation": "Distinguishing insurance scopes is essential at CPR: PI covers breach of professional duty / negligent design (claims-made basis, usually maintained for 6–12 years post-completion); Public Liability protects against third-party personal injury or property damage (e.g. damaging a villager's car or house); CAR insures the physical construction works and materials against accidental damage during execution; and Employers' Liability (Employees' Compensation in HK) covers injury to one's own employees.\n💡 中文概念：三大保險界線——PI 保專業設計疏忽、Public Liability 保第三者（途人／鄰近物業）意外傷亡損毀、CAR（工程全險）保施工期間工程本體及物料嘅實體損毀（如風災塌方）。",
+      "reference": "Construction Insurance — PI vs Public Liability vs Contractors' All Risks (CAR)"
+    },
+    {
+      "id": "COMM-037",
+      "categoryId": "commercial-nec4",
+      "question": "Comparing Traditional (Design-Bid-Build) procurement with Design & Build (D&B), what are the primary trade-offs in design control, risk allocation, and overall programme duration?",
+      "options": {
+        "A": "Traditional gives the Client high design control and competitive pricing on a completed design, but separates design/build liability and lengthens sequential programme; D&B provides single-point responsibility and allows overlapping design and construction for faster delivery, at the trade-off of reduced Client design control and higher contractor risk pricing.",
+        "B": "Traditional gives single-point responsibility to the Contractor for all design errors, while D&B gives the Client 100% control over every reinforcement bar.",
+        "C": "D&B always takes longer than Traditional procurement because construction cannot begin until 100% of detailed design is completed.",
+        "D": "Traditional procurement prohibits competitive tendering."
+      },
+      "answer": "A",
+      "explanation": "Under Traditional (Design-Bid-Build), the Client's consultant completes design before tender—maximising Client control over quality and specification, but creating a split design/construction interface and longer sequential programme. Design & Build shifts design and buildability risk onto the Contractor under single-point responsibility and enables fast-track overlap, though Client changes post-award become costly.",
+      "reference": "ICE Attribute 3 — Procurement Routes (Traditional vs Design & Build)"
+    },
+    {
+      "id": "COMM-038",
+      "categoryId": "commercial-nec4",
+      "question": "When are Early Contractor Involvement (ECI) and Two-stage Tendering particularly valuable on complex civil infrastructure, and why is NEC4 ECC Option C well suited to a congested village sewerage contract like DC/2023/14?",
+      "options": {
+        "A": "ECI and Two-stage Tendering bring contractor buildability, temporary-works, and supply-chain expertise in during Stage 1 design to de-risk complex underground/trenchless works before agreeing a Stage 2 price; NEC4 Option C suits DC/2023/14 because village utilities, trees, and live-sewer interfaces carry high ground/access uncertainty where collaborative Pain/Gain Share and open-book risk management outperform rigid lump-sum adversarial contracts.",
+        "B": "ECI is used only when a project has zero technical uncertainty and simple repetitive paving.",
+        "C": "Two-stage Tendering locks in a fixed lump-sum price before any site investigation or design begins.",
+        "D": "NEC4 Option C transfers 100% of unforeseen utility and weather risk to the Contractor at zero extra fee."
+      },
+      "answer": "A",
+      "explanation": "Complex underground and urban/village works suffer heavily from adversarial claims under fixed lump sums. ECI / Two-stage Tendering harnesses contractor buildability early (e.g. TBM shaft logistics, traffic staging) to de-risk pricing before Stage 2 award. Similarly, NEC4 ECC Option C aligns Client and Contractor incentives on DC/2023/14 through Early Warnings, open-book Defined Cost, and Pain/Gain Share.",
+      "reference": "Procurement Strategy — ECI, Two-stage Tendering & NEC4 ECC Option C Rationale"
+    },
+    {
+      "id": "COMM-039",
+      "categoryId": "commercial-nec4",
+      "question": "Along the construction Dispute Resolution Ladder (Negotiation → Mediation → Adjudication → Arbitration / Litigation), how do cost, speed, binding effect, and commercial relationships change as disputes escalate?",
+      "options": {
+        "A": "Litigation is the fastest, cheapest, and most collaborative option, so parties should skip Negotiation and Mediation.",
+        "B": "Adjudication decisions are purely advisory and may be ignored until a court trial concludes.",
+        "C": "A mediator imposes a legally binding judgement against both parties without their agreement.",
+        "D": "Moving up the ladder increases cost, formality, and relationship damage: Negotiation and Mediation (facilitated by a neutral mediator) are low-cost, confidential, non-binding until settled, and preserve relationships; Adjudication provides a fast (typically 28-day), interim-binding 'pay now, argue later' decision; Arbitration/Litigation deliver final binding rulings at highest cost and duration."
+      },
+      "answer": "D",
+      "explanation": "ICE Reviewers expect Chartered Engineers to resolve disputes at the lowest effective rung: direct Negotiation and facilitated Mediation are fast, inexpensive, non-binding (unless a settlement agreement is signed), and relationship-preserving. Adjudication delivers rapid (28-day) temporarily binding decisions keeping cash flowing, whereas Arbitration and Litigation yield final binding determinations at high legal cost and strained relationships.\n💡 中文概念：爭議解決階梯（Negotiation → Mediation → Adjudication → Arbitration / Litigation）越往上越貴、越慢、越傷關係；Mediation 屬非約束性調解，Adjudication 係快速臨時具約束力（Pay now, argue later），仲裁／訴訟先係最終裁決。",
+      "reference": "Dispute Resolution Ladder — Negotiation, Mediation, Adjudication, Arbitration & Litigation"
+    },
+    {
+      "id": "COMM-040",
+      "categoryId": "commercial-nec4",
+      "question": "If a high-value technical construction dispute cannot be resolved through Negotiation, Mediation, or Adjudication, how does Arbitration differ from Court Litigation?",
+      "options": {
+        "A": "Arbitration proceedings are held in open public courtrooms and create binding public legal precedent, whereas Litigation is strictly private.",
+        "B": "Arbitration is private and confidential, lets parties select an arbitrator with specialist civil engineering/contract expertise, offers strong international enforceability (New York Convention), and has very limited grounds for appeal; Litigation is public, conducted before a state judge, creates legal precedent, and allows multi-tier appeals.",
+        "C": "Arbitration awards are never legally enforceable in Hong Kong or the UK.",
+        "D": "Litigation allows parties to hand-pick a Chartered Civil Engineer as their High Court judge."
+      },
+      "answer": "B",
+      "explanation": "Choosing between Arbitration and Litigation depends on commercial priorities: Arbitration offers confidentiality (protecting corporate reputation), specialist technical decision-makers, procedural flexibility, finality (limited appeal), and cross-border enforceability under the New York Convention. Litigation takes place in public courts, can join multi-party chains more easily, sets legal precedent, and permits broader appeals.",
+      "reference": "Dispute Resolution — Arbitration vs Litigation (New York Convention / HK Arbitration Ordinance)"
+    },
+    {
+      "id": "COMM-041",
+      "categoryId": "commercial-nec4",
+      "question": "During a monthly project control review using Earned Value Management (EVM), a sewerage package records Cost Performance Index CPI = 0.85 and Schedule Performance Index SPI = 0.90. What does this diagnose, and what should the Project Manager do?",
+      "options": {
+        "A": "Under budget and ahead of schedule—no management intervention needed.",
+        "B": "Over budget (earning only $0.85 of value per $1 spent, since CPI = EV / AC < 1.0) AND behind schedule (delivering 90% of planned work, since SPI = EV / PV < 1.0); forecast revised Estimate at Completion (EAC = BAC / CPI), diagnose root causes (e.g. low productivity, XP delays, rework), raise Early Warnings, and implement a corrective recovery plan.",
+        "C": "Under budget but behind schedule—accelerate spending without investigating root causes.",
+        "D": "Over budget and ahead of schedule—immediately release all contingency funds."
+      },
+      "answer": "B",
+      "explanation": "In EVM, indices below 1.0 indicate adverse variance: CPI = EV / AC = 0.85 means cost overrun (over budget), and SPI = EV / PV = 0.90 means schedule slippage (behind schedule). Forecasting Estimate at Completion (e.g. EAC = BAC / CPI) quantifies projected overrun early so the engineer can investigate root causes, issue NEC4 Early Warnings, strip out Disallowed Cost, and re-sequence works to recover.\n💡 中文概念：EVM 中 CPI = EV/AC < 1 代表超支（Over Budget），SPI = EV/PV < 1 代表進度落後（Behind Schedule）；應即時用 EAC 預測完工成本、追查根源、發 Early Warning 並制定追趕方案。",
+      "reference": "APM Body of Knowledge / ICE Attribute 2 & 3 — Earned Value Management (CPI, SPI & EAC)"
+    },
+    {
       "id": "HSW-001",
       "categoryId": "health-safety",
       "question": "For a 7 m deep pipe-jacking shaft, lifting operations, live manhole works, and public road excavations in Hong Kong, which pairing of statutory ordinances and their scope is completely accurate?",
@@ -1132,6 +1314,48 @@
       "reference": "DEVB 4S AI CCTV Limitations & Engineering Judgement in Safety Supervision"
     },
     {
+      "id": "HSW-024",
+      "categoryId": "health-safety",
+      "question": "Under the UK Construction (Design and Management) Regulations 2015 (CDM 2015), how are statutory duties divided among the Client, Principal Designer (PD), and Principal Contractor (PC), and what are the three core CDM documents?",
+      "options": {
+        "A": "The Client makes suitable project arrangements and provides Pre-Construction Information (PCI); the Principal Designer (PD) plans, manages, and coordinates health & safety during the pre-construction phase and prepares the Health & Safety File; the Principal Contractor (PC) plans, manages, and coordinates H&S during the construction phase via the Construction Phase Plan (CPP).",
+        "B": "The Client has zero H&S duties once a contractor is appointed; the Principal Contractor prepares the PCI before tender.",
+        "C": "The Principal Designer supervises daily scaffolding on site, while the Principal Contractor prepares permanent structural calculations.",
+        "D": "CDM 2015 applies exclusively to domestic house extensions and exempts civil engineering infrastructure."
+      },
+      "answer": "A",
+      "explanation": "UK Reviewers expect every ICE candidate to grasp CDM 2015 clearly: the Client sets the framework (sufficient time/resources + Pre-Construction Information, PCI), the Principal Designer (PD) leads pre-construction H&S coordination and compiles the handover Health & Safety File for future O&M, and the Principal Contractor (PC) executes site H&S coordination through the Construction Phase Plan (CPP).\n💡 中文概念：英國 CDM 2015 三大核心角色與文件——Client（提供 PCI 及足夠時間資源）、Principal Designer PD（統籌施工前設計安全及編製 Health & Safety File）、Principal Contractor PC（統籌施工期安全及執行 CPP）。",
+      "reference": "UK CDM Regulations 2015 (HSE L153) — Dutyholders (Client, PD, PC) & Core Documents"
+    },
+    {
+      "id": "HSW-025",
+      "categoryId": "health-safety",
+      "question": "If a UK ICE Reviewer asks: 'Hong Kong does not have a single CDM 2015 statute—how do you discharge equivalent Principal Designer / Designer safety duties (ERIC) on a Hong Kong public sewerage project?', what is the strongest answer?",
+      "options": {
+        "A": "Explain that because CDM 2015 is UK law, Hong Kong designers have no obligation to consider construction or maintenance safety.",
+        "B": "Explain that while Hong Kong splits statutory duties across Cap. 59/59I (CSSR), Cap. 59AE, and Cap. 509 (OSHO), equivalent design-stage H&S duties are enforced through DEVB's Design for Safety (DfS) Management System and contractual Scope—applying ERIC (Eliminate, Reduce, Inform, Control) via design risk registers, trenchless methods eliminating deep open-cut, and passing residual risk information into DSD O&M Manuals.",
+        "C": "State that Hong Kong transfers 100% of design safety risk onto the Contractor's Safety Officer at tender award.",
+        "D": "Claim that Cap. 28 (Excavation Permits) is Hong Kong's exact statutory equivalent of CDM 2015."
+      },
+      "answer": "B",
+      "explanation": "Bridging local practice to UK principles impresses international ICE Reviewers: Hong Kong achieves CDM-equivalent outcomes through statutory construction regulations (Cap. 59/59I/59AE/509) combined with DEVB's mandatory Design for Safety (DfS) framework on public works—systematically applying ERIC (Eliminate, Reduce, Inform, Control) across design, construction, and O&M handover.",
+      "reference": "CDM 2015 (Reg 9 / ERIC) vs Hong Kong DEVB Design for Safety (DfS) & Cap. 59/509"
+    },
+    {
+      "id": "HSW-026",
+      "categoryId": "health-safety",
+      "question": "How does the UK BS 5975 Temporary Works management procedure (TWC, TWS, Design Check Categories 0–3, Permit to Load/Strike) align with Hong Kong's Temporary Works Designer (TWD) and Independent Checking Engineer (ICE) regime?",
+      "options": {
+        "A": "BS 5975 appoints a Temporary Works Coordinator (TWC) (assisted by TWS) to maintain a TW Register, enforce risk-proportionate Design Checks (Cat 0–3, where Cat 3 requires fully independent external checking—analogous to Hong Kong's statutory ICE check for deep ELS), and sign written Permits to Load and Permits to Strike/Unload before applying or removing loads.",
+        "B": "BS 5975 forbids independent checking of temporary works and lets site foremen pour concrete once visually satisfied.",
+        "C": "Under BS 5975, Permit to Load is issued by the concrete batching plant supervisor rather than the TWC.",
+        "D": "BS 5975 Category 3 requires only a self-check by the same junior engineer who produced the calculation."
+      },
+      "answer": "A",
+      "explanation": "Knowing BS 5975 allows Hong Kong engineers to converse fluently with UK Reviewers: BS 5975 establishes procedural control via a TWC/TWS, TW Register, Design Briefs, proportionate Design Check Categories (Cat 0 simple standard → Cat 1 same team → Cat 2 independent team → Cat 3 separate organisation, mirroring Hong Kong's TWD + Independent Checking Engineer [ICE] model for deep shafts), and formal Permits to Load and Permits to Strike/Unload.\n💡 中文概念：英國 BS 5975 由 TWC 統籌臨時工程清單、分級校核（Cat 3 須獨立外部機構核證，正對標香港深井 ELS 嘅 TWD＋ICE 制度）及落石屎／拆模前簽發 Permit to Load / Permit to Strike。",
+      "reference": "BS 5975:2019 (Temporary Works Procedures — TWC, Categories 0–3 & Permits) vs HK TWD/ICE"
+    },
+    {
       "id": "SUST-001",
       "categoryId": "sustainability-climate",
       "question": "When aligning Contract DC/2023/14 (Sheung Shui Heung Village Sewerage System) with the UN Sustainable Development Goals (UNSDGs), which pairing accurately captures retiring village septic tanks and constructing modern foul sewers with compliant site sedimentation tanks?",
@@ -1372,7 +1596,7 @@
     {
       "id": "SUST-018",
       "categoryId": "sustainability-climate",
-      "question": "In an ICE CPR interview discussing Sustainable Development (Attribute 4) on Contract DC/2023/14, which framing best demonstrates Chartered-level judgement?",
+      "question": "In an ICE CPR interview discussing Sustainable Development (Attribute 5) on Contract DC/2023/14, which framing best demonstrates Chartered-level judgement?",
       "options": {
         "A": "State that sustainability is solely the Environmental Officer's responsibility while engineers focus purely on cost and time.",
         "B": "Claim that installing solar warning lights alone achieves 100% net-zero carbon on the contract.",
@@ -1381,7 +1605,7 @@
       },
       "answer": "C",
       "explanation": "ICE Reviewers assess practical, quantified integration rather than generic slogans: tying real DC/2023/14 engineering choices to UNSDGs, distinguishing Adaptation from Mitigation with concrete figures (50% soil reuse, trenchless Option 3 preserving mature trees and Key Dates, solar/electric plant), and upholding strict statutory compliance under Cap. 358, DEVB tree guidelines, and TTS.",
-      "reference": "ICE Attribute 4 (Sustainable Development) & DC/2023/14 Sustainability Integration"
+      "reference": "ICE Attribute 5 (Sustainable Development) & DC/2023/14 Sustainability Integration"
     },
     {
       "id": "SUST-019",
@@ -1424,6 +1648,62 @@
       "answer": "B",
       "explanation": "Credible engineering communication never hides behind one-sided spin. Candidly acknowledging short-term disruption, detailing tangible green/quiet mitigations, and framing the permanent gains (eliminating overflowing septic tanks and protecting local streams) builds genuine community trust.",
       "reference": "Balanced Sustainability Trade-offs & Stakeholder Communication"
+    },
+    {
+      "id": "SUST-022",
+      "categoryId": "sustainability-climate",
+      "question": "Under PAS 2080:2023 (Carbon Management in Buildings and Infrastructure), what are the three categories of Whole-Life Carbon, and why must asset owners and designers engage the entire value chain early?",
+      "options": {
+        "A": "User Carbon refers solely to carbon emitted by the Contractor's head-office computers.",
+        "B": "PAS 2080 tracks only site diesel fuel burned during excavation and ignores materials and pumping electricity.",
+        "C": "Capital Carbon (embodied emissions from materials, transport, and construction/end-of-life), Operational Carbon (emissions from energy/chemicals to run and maintain the asset, e.g. SPSSPS pumping electricity), and User Carbon (emissions from end-users interacting with the asset, e.g. traffic diversions during roadworks); early planning stages hold the greatest carbon-reduction influence across the whole value chain.",
+        "D": "Operational Carbon can be reduced only after the asset is demolished."
+      },
+      "answer": "C",
+      "explanation": "PAS 2080:2023 separates Whole-Life Carbon into three clear pillars: Capital Carbon (cradle-to-handover plus maintenance replacement & end-of-life embodied emissions), Operational Carbon (ongoing energy/treatment to operate the asset—such as sewage pumping and treatment electricity), and User Carbon (emissions generated by public users, e.g. congested traffic detours during open-cut road closures). Early engagement across clients, designers, contractors, and suppliers unlocks the highest reduction potential.\n💡 中文概念：PAS 2080 三大碳分類——Capital Carbon（建材運輸施工隱含碳）、Operational Carbon（營運抽水維修能耗碳）、User Carbon（使用者碳，如掘路封路塞車排放）。",
+      "reference": "PAS 2080:2023 — Whole-Life Carbon (Capital, Operational & User Carbon)"
+    },
+    {
+      "id": "SUST-023",
+      "categoryId": "sustainability-climate",
+      "question": "In the context of Net Zero 2050 targets (UK Climate Change Act 2008 / Hong Kong Climate Action Plan 2050), how are Greenhouse Gas (GHG) emissions classified into Scope 1, Scope 2, and Scope 3, and which Scope dominates civil construction?",
+      "options": {
+        "A": "Scope 2 represents direct diesel exhaust from dump trucks on site.",
+        "B": "Scope 1 covers cement manufacturing overseas; Scope 3 covers only site office air-conditioning.",
+        "C": "Net Zero 2050 requires zero reduction in Scope 3 emissions as long as site offices buy green electricity.",
+        "D": "Scope 1 = direct on-site fuel combustion (e.g. diesel excavators/generators); Scope 2 = indirect emissions from purchased grid electricity; Scope 3 = wider upstream/downstream value-chain emissions (embodied carbon in concrete, steel, PE pipes, haulage, and waste)—Scope 3 typically dominates civil infrastructure carbon footprints."
+      },
+      "answer": "D",
+      "explanation": "Under the GHG Protocol supporting Net Zero 2050 (UK statutory target and HK Climate Action Plan 2050): Scope 1 covers direct site fuel burning, Scope 2 covers purchased electricity (e.g. site power/TBM), and Scope 3 covers upstream and downstream supply-chain emissions—principally embodied carbon in concrete, steel, plastics, and subcontracted haulage, which typically represents > 70%–80% of a civil project's capital footprint.\n💡 中文概念：GHG 三範疇——Scope 1（地盤直接燒柴油）、Scope 2（外購電網電力）、Scope 3（上下游供應鏈如石屎、鋼材、喉管與運輸隱含碳——佔土木工程碳足跡最大比例）。",
+      "reference": "GHG Protocol (Scopes 1, 2 & 3), UK Net Zero 2050 & Hong Kong Climate Action Plan 2050"
+    },
+    {
+      "id": "SUST-024",
+      "categoryId": "sustainability-climate",
+      "question": "What are Nature-based Solutions (NbS) in civil and water engineering, and what co-benefits do they deliver compared with purely hard 'grey' concrete infrastructure?",
+      "options": {
+        "A": "NbS use or mimic natural ecosystems—such as constructed wetlands, vegetated bioswales, permeable paving, and river revitalisation—to manage flood risk and treat runoff while simultaneously enhancing biodiversity, urban cooling, carbon sequestration, and community wellbeing.",
+        "B": "NbS mean abandoning all engineering design standards and allowing rivers to flood villages unchecked.",
+        "C": "NbS consist exclusively of buried reinforced concrete flood storage tanks painted green.",
+        "D": "NbS cannot be combined with conventional grey infrastructure in hybrid urban catchments."
+      },
+      "answer": "A",
+      "explanation": "Nature-based Solutions (NbS) harness ecological processes (often in hybrid combination with grey infrastructure) to solve engineering challenges—attenuating storm peaks and filtering pollutants via bioswales, rain gardens, wetlands, or revitalised channels while delivering multi-functional co-benefits in ecology, heat-island mitigation, aesthetics, and mental wellbeing.",
+      "reference": "IUCN / ICE Nature-based Solutions (NbS) & Blue-Green Infrastructure"
+    },
+    {
+      "id": "SUST-025",
+      "categoryId": "sustainability-climate",
+      "question": "Under the UK Environment Act 2021, what is mandatory Biodiversity Net Gain (BNG), and in what strict order must the Ecological Mitigation Hierarchy be applied (comparing with Hong Kong tree/ecological compensation)?",
+      "options": {
+        "A": "Mandatory ≥ 10% measurable Biodiversity Net Gain (leaving habitats at least 10% better than pre-development, maintained for 30 years); apply the Mitigation Hierarchy strictly in order: Avoid → Minimise → Restore/Rehabilitate → Offset (last resort), mirroring Hong Kong's DEVB 'preserve first' principle before ≥ 1:1 compensatory planting.",
+        "B": "BNG permits developers to clear all habitats freely and pay cash offsets first without trying to avoid impact.",
+        "C": "BNG requires only maintaining 50% of pre-development habitat value for 12 months.",
+        "D": "Offsetting off-site is always preferred over avoiding habitat loss on site."
+      },
+      "answer": "A",
+      "explanation": "UK Reviewers frequently raise BNG (mandatory ≥ 10% biodiversity uplift under the Environment Act 2021, secured for 30 years via biodiversity metrics). Crucially, engineers must follow the Mitigation Hierarchy top-down—Avoid impacts first (just as SPSSPS Option 3 bypassed the mature tree), then Minimise, then Restore on site, using Offsetting strictly as a last resort.\n💡 中文概念：英國 Environment Act 強制 ≥ 10% 生物多樣性淨增益（BNG，維持 30 年）；必須嚴格按緩解層級 Avoid → Minimise → Restore → Offset（最後先補種／抵銷）執行。",
+      "reference": "UK Environment Act 2021 — Biodiversity Net Gain (≥ 10% BNG) & Ecological Mitigation Hierarchy"
     },
     {
       "id": "ETH-001",
@@ -1554,7 +1834,7 @@
     {
       "id": "ETH-010",
       "categoryId": "management-ethics",
-      "question": "While supervising junior site engineers and inspectors, you notice one team member repeatedly omitting RISC inspection entries with declining performance. Which structured four-step management approach aligns with ICE Attribute 3 (Management & Leadership)?",
+      "question": "While supervising junior site engineers and inspectors, you notice one team member repeatedly omitting RISC inspection entries with declining performance. Which structured four-step management approach aligns with ICE Attribute 2 (Management & Leadership)?",
       "options": {
         "A": "Reprimand the individual publicly in the weekly site meeting and demand immediate dismissal.",
         "B": "Take over every minor task yourself through micromanagement so nothing is delegated to them.",
@@ -1563,7 +1843,7 @@
       },
       "answer": "C",
       "explanation": "Effective engineering leadership manages through clear objectives and QA/QC Hold Points rather than micromanagement—and never falsifies records or humiliates staff publicly. The four-step professional approach starts constructively with private root-cause inquiry, moves to coaching and measurable short-term goals, tracks progress transparently with documentation, and escalates to the RE only when coaching fails.\n💡 中文概念：處理表現下滑下屬四步曲：① 私下 1-on-1 搵根源 → ② Coaching 加清晰可量度短期目標 → ③ 密切跟進記錄 → ④ 無改善先上報 RE（切忌微管理、當眾斥責或代簽造假）。",
-      "reference": "ICE Attribute 3 (Management & Leadership) — 4-Step Underperformance Management"
+      "reference": "ICE Attribute 2 (Management & Leadership) — 4-Step Underperformance Management"
     },
     {
       "id": "ETH-011",
@@ -1577,7 +1857,7 @@
       },
       "answer": "C",
       "explanation": "Rural infrastructure depends on maintaining a social licence to operate. Proactive pre-construction liaison with Village Representatives (VRs) using clear, non-technical leaflets—backed by rapid, visible on-site mitigation (safe steel decking access, noise barriers, thoughtful sequencing)—defuses friction and prevents community stoppages that could jeopardise Key Dates.",
-      "reference": "ICE Attribute 7 (Communication) & DC/2023/14 Village Stakeholder Engagement"
+      "reference": "ICE Attribute 6 (Interpersonal Skills & Communication) & DC/2023/14 Village Stakeholder Engagement"
     },
     {
       "id": "ETH-012",
@@ -1858,6 +2138,90 @@
       "answer": "C",
       "explanation": "This integrates NEC4 Option C, ICE Integrity, and Hong Kong's SOPL (Cap. 652): never hold back legitimate admitted sums in silence (which breaches SOPL's 30-day response / 60-day payment duties and risks 28-day Adjudication or lawful work suspension), yet never compromise public-fund probity by paying unverified or unvested items—issue a timely, transparent Payment Response itemising admitted sums and exact contractual grounds for every deduction.\n💡 中文概念：結合 NEC4 Option C 與香港 SOPL（Cap. 652）——必須於 30 日內發清晰 Payment Response，60 日內照付已核實有單據嘅 Defined Cost，同時列明合約理據剔除未核實／未符合 Vesting Certificate 條件嘅項目。",
       "reference": "Hong Kong SOPL (Cap. 652 — 30-day Response / 60-day Payment), NEC4 Option C & ICE Integrity"
+    },
+    {
+      "id": "ETH-032",
+      "categoryId": "management-ethics",
+      "question": "Why does the Institution of Civil Engineers (ICE) emphasise 'Outcomes-based CPD' rather than simply collecting a fixed quota such as '30 hours of lectures per year'?",
+      "options": {
+        "A": "Because sitting through 30 hours of unrelated webinars automatically satisfies an ICE CPD audit.",
+        "B": "Because ICE no longer requires Chartered Members to complete any CPD after election.",
+        "C": "Because only paid university exams count as outcomes-based CPD.",
+        "D": "Because ICE evaluates how planned learning actually improved your engineering judgement, competence, and real-world practice—demonstrated through a reflective cycle linking your Development Action Plan (DAP) to learning actions and Personal Development Record (PDR) outcomes, not passive attendance hours."
+      },
+      "answer": "D",
+      "explanation": "A very common Attribute 7 interview trap: ICE moved away from rigid hour-counting ('30 hours') to Outcomes-based CPD. Reviewers look for purposeful planning (DAP), diverse formal and informal learning (mentoring, site lessons, code updates, seminars), and honest PDR reflection showing what you learned and how it changed your professional performance.",
+      "reference": "ICE Attribute 7 (Professional Commitment) — Outcomes-based CPD (DAP & PDR)"
+    },
+    {
+      "id": "ETH-033",
+      "categoryId": "management-ethics",
+      "question": "Under the ICE Royal Charter (1828), what is the Institution's overarching charitable purpose, and how are governance roles divided between the ICE Trustee Board and the ICE Council?",
+      "options": {
+        "A": "ICE exists primarily as a trade union to negotiate higher engineer salaries, managed solely by local regional committees.",
+        "B": "ICE was founded in 1995 exclusively to administer NEC4 contracts.",
+        "C": "The ICE Council manages daily commercial bank accounts while the Trustee Board only organises social dinners.",
+        "D": "ICE is a Registered Charity advancing civil engineering for Public Benefit (famed for Thomas Telford's charter vision of directing the great sources of power in Nature for the use and convenience of humanity); the Trustee Board holds legal, strategic, and fiduciary governance responsibility, while the ICE Council acts as the representative member voice advising on professional and policy matters."
+      },
+      "answer": "D",
+      "explanation": "Founded in 1818 and granted its Royal Charter in 1828, ICE operates as a Registered Charity dedicated to Public Benefit (not a trade union). Governance separates fiduciary/strategic oversight under the smaller Trustee Board from broad member representation and professional advice under the elected ICE Council.",
+      "reference": "ICE Royal Charter (1828) & Governance Structure (Trustee Board vs ICE Council)"
+    },
+    {
+      "id": "ETH-034",
+      "categoryId": "management-ethics",
+      "question": "[Anti-Bribery & Hospitality] Ahead of a major NEC4 Option C Compensation Event assessment, a subcontractor invites you and your family to an expensive luxury banquet and offers an undeclared cash 'red packet' / gift voucher. Under the UK Bribery Act 2010 and Hong Kong's Prevention of Bribery Ordinance (POBO, Cap. 201 / ICAC), how must you respond?",
+      "options": {
+        "A": "Accept the dinner quietly as normal local relationship-building, provided you still intend to judge the CE fairly.",
+        "B": "Accept the gift voucher and donate it to the site tea fund without telling anyone.",
+        "C": "Politely but firmly decline immediately—never accept gifts, cash advantages, or disproportionate hospitality that could influence or appear to influence impartial judgement; log the refusal in your employer's gift/hospitality register and report any corrupt inducement to management and, where appropriate, ICAC / compliance authorities.",
+        "D": "Only cash bribes above HK$50,000 breach Cap. 201 or the UK Bribery Act."
+      },
+      "answer": "C",
+      "explanation": "Both the UK Bribery Act 2010 and Hong Kong's POBO (Cap. 201, enforced by ICAC) impose strict zero-tolerance liability with no minimum monetary threshold for corrupt advantages—and even the perception of undue influence breaches ICE Rule 1 (Integrity). Decline promptly, record the approach per company gift/hospitality policy, and escalate corrupt offers formally.\n💡 中文概念：英國《反賄賂法》與香港《防止賄賂條例》（POBO, Cap. 201 / ICAC）均對任何金額嘅不當利益零容忍；遇到承建商／分判商送昂貴禮品或宴請須即刻堅決婉拒、登記禮品冊並按規上報。",
+      "reference": "UK Bribery Act 2010, HK Prevention of Bribery Ordinance (POBO, Cap. 201 / ICAC) & ICE Rule 1"
+    },
+    {
+      "id": "ETH-035",
+      "categoryId": "management-ethics",
+      "question": "[Whistleblowing] You uncover deliberate falsification of concrete cube certificates on a public works site. You raise it with your direct line manager, who tells you to 'stay quiet and bury the paperwork' to protect the company's bonus. What is the proper ethical Whistleblowing escalation path?",
+      "options": {
+        "A": "Obey your line manager's instruction because employee loyalty overrides public safety.",
+        "B": "Preserve objective factual evidence confidentially, escalate past the conflicted line manager via your employer's independent internal whistleblowing / ethics compliance hotline or senior board director, and if internal channels fail to halt the danger or illegality, report to the Client, relevant statutory regulator (e.g. BD/DSD/ICAC/HSE), and seek confidential advice from the ICE Ethics Helpline—avoiding reckless public media leaks first.",
+        "C": "Post confidential client drawings and allegations anonymously on public social media immediately without using internal or statutory channels.",
+        "D": "Resign quietly without informing anyone so you are no longer personally involved."
+      },
+      "answer": "B",
+      "explanation": "ICE Rule 1 & Rule 3 place public safety and integrity above employer pressure. Responsible Whistleblowing follows a disciplined, evidence-based escalation ladder: document facts objectively, bypass the conflicted manager using internal whistleblowing/compliance channels, and escalate to the Client, statutory authorities (e.g. ICAC/government regulators), or ICE Ethics guidance if internal action fails—never quietly walking away while a public-safety hazard persists.",
+      "reference": "ICE Rules of Professional Conduct — Whistleblowing Escalation & Public Interest"
+    },
+    {
+      "id": "ETH-036",
+      "categoryId": "management-ethics",
+      "question": "Under Hong Kong's Personal Data (Privacy) Ordinance (PDPO, Cap. 486) and UK GDPR principles, what data-privacy and confidentiality safeguards must engineers apply when managing 4S worker smartwatches, villager contact lists, and tender pricing files?",
+      "options": {
+        "A": "Collect only necessary data for a clearly notified purpose (data minimisation), restrict access strictly to authorised personnel on secure systems (CDE/4S platform), protect sensitive commercial tender/cost data from unauthorised disclosure, and delete or anonymise personal data once no longer needed.",
+        "B": "Share villagers' personal phone numbers and workers' smartwatch heart-rate logs freely across public WhatsApp groups for speed.",
+        "C": "Data privacy laws apply solely to banks and hospitals, not civil engineering sites.",
+        "D": "Retain all operatives' HKID copies and biometric records permanently on personal USB drives."
+      },
+      "answer": "A",
+      "explanation": "Modern civil projects handle sensitive personal data (4S biometric/location logs, worker IDs, villager contact registers) alongside commercially confidential tender/Defined Cost records. Compliance with HK PDPO (Cap. 486), UK GDPR, and ICE Integrity demands purpose limitation, data minimisation, informed notice, role-based access control, secure storage, and timely disposal.",
+      "reference": "HK Personal Data (Privacy) Ordinance (PDPO, Cap. 486), UK GDPR & ICE Confidentiality"
+    },
+    {
+      "id": "ETH-037",
+      "categoryId": "management-ethics",
+      "question": "[Interview Must-Have: Own Mistake & Communication Discipline] You discover that an invert level you checked and issued on a working drawing last week contains a 150 mm calculation error—and pipe laying starts tomorrow. What is the gold-standard five-step professional response (and what Communication Task pitfall must also be avoided if writing to external parties)?",
+      "options": {
+        "A": "Quietly alter the drawing tomorrow without telling anyone and hope the surveyor does not notice.",
+        "B": "Own the mistake immediately with zero cover-up → halt affected site works and assess hydraulic/safety/commercial impact → inform your RE/line manager and Client transparently with verified facts → produce and independently verify the corrected design/remedial solution → capture root-cause lessons in QA checklists and your PDR to prevent recurrence (and when writing externally, avoid leaking confidential internal cost figures or making unauthorised admissions of legal liability).",
+        "C": "Blame the CAD technician in front of the Contractor to protect your personal credibility.",
+        "D": "Wait until Completion CCTV reveals the ponding, then raise a Compensation Event."
+      },
+      "answer": "B",
+      "explanation": "Almost every ICE CPR panel asks how you handle your own mistake. Reviewers look for maturity, integrity, and ownership: (1) own it immediately—never conceal or blame-shift, (2) prevent site error/assess impact, (3) communicate transparently with facts and options to RE/Client, (4) have the fix independently checked, and (5) embed learning into QA checklists and your CPD PDR. Equally, in external communications/Written Exercises, stay truthful and empathetic without breaching commercial confidentiality or making unauthorised legal liability admissions.\n💡 中文概念：面試必問「承認自己犯錯」五步曲：① 即刻承擔零隱瞞 → ② 叫停受影響工序評估影響 → ③ 帶齊事實透明通知 RE/業主 → ④ 獨立覆核補救方案 → ⑤ 寫入 QA 檢查表及 PDR 反思防重犯。",
+      "reference": "ICE Attributes 2, 6 & 7 — Handling Own Mistakes, Integrity & External Communication Boundaries"
     }
   ]
 }

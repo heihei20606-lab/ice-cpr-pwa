@@ -11,7 +11,7 @@ ice-cpr-pwa/
 ├── index.html          # Single-page PWA shell with iOS full-screen meta tags
 ├── style.css           # Mobile-first exam prep UI styles (safe-area aware)
 ├── app.js              # Practice, 6-column grid, mock exam timer, localStorage JSON backup
-├── questions.json      # Standalone English question bank (130 MCQs across 5 topics)
+├── questions.json      # Standalone English question bank (156 MCQs across 5 topics)
 ├── manifest.json       # PWA Web App Manifest
 ├── sw.js               # Service Worker (offline caching + network-first question bank)
 └── icons/              # PWA & iOS home-screen icons (180 / 192 / 512 px)
