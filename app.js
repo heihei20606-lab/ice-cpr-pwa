@@ -15,7 +15,7 @@
 
   // App runtime data
   let questionBank = {
-    version: '1.0.0',
+    version: '3.0.0',
     updatedAt: '',
     categories: [],
     questions: []
@@ -25,32 +25,6 @@
 
   // Active Quiz Session (Practice or Mock)
   let session = null;
-  /*
-    Practice session shape:
-    {
-      kind: 'practice',
-      mode: 'category' | 'wrong' | 'bookmarks',
-      title: string,
-      questions: Question[],
-      index: number,
-      unlockedIds: Set<string>,   // questions allowed to be answered/re-answered right now
-      explanationOpen: boolean
-    }
-
-    Mock session shape:
-    {
-      kind: 'mock',
-      title: '模擬考試',
-      questions: Question[],
-      index: number,
-      answers: { [questionId]: 'A'|'B'|'C'|'D' },
-      limitMin: number,
-      totalSec: number,
-      remainingSec: number,
-      startedAt: number,
-      timerId: number | null
-    }
-  */
 
   let mockConfig = {
     count: 20,
@@ -129,7 +103,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (err) {
       console.error('Failed to save state:', err);
-      showToast('儲存進度失敗：瀏覽器空間不足或處於無痕模式');
+      showToast('Failed to save progress: storage full or Private Browsing enabled');
     }
   }
 
@@ -220,12 +194,12 @@
     if (idx >= 0) {
       state.bookmarks.splice(idx, 1);
       saveState();
-      showToast('已取消收藏書籤');
+      showToast('Removed from bookmarks');
       return false;
     } else {
       state.bookmarks.push(qId);
       saveState();
-      showToast('已收藏至書籤');
+      showToast('Saved to bookmarks');
       return true;
     }
   }
@@ -240,7 +214,7 @@
     }, 2200);
   }
 
-  function openModal({ title, message, confirmText = '確定', cancelText = '取消', danger = false, onConfirm }) {
+  function openModal({ title, message, confirmText = 'Confirm', cancelText = 'Cancel', danger = false, onConfirm }) {
     $('modal-title').textContent = title;
     $('modal-message').textContent = message;
     $('modal-btn-cancel').textContent = cancelText;
@@ -327,7 +301,7 @@
             <div class="cat-bar-correct" style="width: ${correctPct}%"></div>
             <div class="cat-bar-wrong" style="width: ${wrongPct}%"></div>
           </div>
-          <span class="category-mini-status">綠 ${catCorrect} · 紅 ${catWrong}</span>
+          <span class="category-mini-status">${catCorrect} OK · ${catWrong} Wrong</span>
         </div>
       `;
 
@@ -341,11 +315,10 @@
   function startCategoryPractice(cat) {
     const qs = questionBank.questions.filter((q) => q.categoryId === cat.id);
     if (qs.length === 0) {
-      showToast('此分類暫時未有題目');
+      showToast('No questions in this topic yet');
       return;
     }
 
-    // Resume from first unanswered question, else start from 0
     const firstUnansweredIdx = qs.findIndex((q) => !state.records[q.id]);
     const startIdx = firstUnansweredIdx >= 0 ? firstUnansweredIdx : 0;
 
@@ -367,15 +340,14 @@
   function startWrongPractice() {
     const wrongQs = getWrongQuestions();
     if (wrongQs.length === 0) {
-      showToast('太好了！目前沒有錯題（紅題）');
+      showToast('Great work! No wrong questions to review.');
       return;
     }
 
-    // Unlock all wrong questions in this session so user can immediately re-attempt them
     session = {
       kind: 'practice',
       mode: 'wrong',
-      title: '只溫錯題（紅題）',
+      title: 'Wrong Only (Red)',
       questions: wrongQs,
       index: 0,
       unlockedIds: new Set(wrongQs.map((q) => q.id)),
@@ -389,14 +361,14 @@
   function startBookmarksPractice() {
     const bmQs = getBookmarkedQuestions();
     if (bmQs.length === 0) {
-      showToast('尚未收藏任何書籤題目');
+      showToast('No bookmarked questions yet');
       return;
     }
 
     session = {
       kind: 'practice',
       mode: 'bookmarks',
-      title: '已收藏書籤',
+      title: 'Bookmarked Questions',
       questions: bmQs,
       index: 0,
       unlockedIds: new Set(),
@@ -424,7 +396,6 @@
     const total = session.questions.length;
     const isMock = session.kind === 'mock';
 
-    // Toggle topbars
     $('quiz-topbar-practice').classList.toggle('hidden', isMock);
     $('quiz-topbar-mock').classList.toggle('hidden', !isMock);
 
@@ -440,7 +411,6 @@
       bmBtn.setAttribute('aria-pressed', String(bmActive));
     }
 
-    // Question meta & text
     $('question-id-tag').textContent = q.id;
     $('question-text').textContent = q.question;
 
@@ -452,16 +422,16 @@
     if (!isMock && isAnsweredLocked) {
       statusPill.classList.remove('hidden', 'status-correct', 'status-wrong');
       if (rec.status === 'correct') {
-        statusPill.textContent = '已掌握（綠）';
+        statusPill.textContent = 'Mastered';
         statusPill.classList.add('status-correct');
       } else {
-        statusPill.textContent = '錯題（紅）';
+        statusPill.textContent = 'Wrong';
         statusPill.classList.add('status-wrong');
       }
       redoBtn.classList.remove('hidden');
     } else if (!isMock && session.mode === 'wrong' && session.unlockedIds.has(q.id)) {
       statusPill.classList.remove('hidden', 'status-correct');
-      statusPill.textContent = '重刷錯題';
+      statusPill.textContent = 'Retry Missed';
       statusPill.classList.add('status-wrong');
       redoBtn.classList.add('hidden');
     } else {
@@ -518,11 +488,11 @@
       expSection.classList.add('hidden');
     } else {
       expSection.classList.remove('hidden');
-      $('explanation-answer-line').textContent = `正確答案：${q.answer}`;
-      $('explanation-text').textContent = q.explanation || '暫無解釋';
+      $('explanation-answer-line').textContent = `Correct Answer: ${q.answer}`;
+      $('explanation-text').textContent = q.explanation || 'No explanation provided.';
       const refEl = $('explanation-ref');
       if (q.reference) {
-        refEl.textContent = `出處 / 條款：${q.reference}`;
+        refEl.textContent = `Reference: ${q.reference}`;
         refEl.classList.remove('hidden');
       } else {
         refEl.classList.add('hidden');
@@ -530,20 +500,19 @@
       renderExplanationCollapseState();
     }
 
-    // Bottom Prev / Next Buttons
+    // Bottom Previous / Next Buttons
     const prevBtn = $('btn-prev-question');
     const nextBtn = $('btn-next-question');
     prevBtn.disabled = session.index === 0;
 
     if (isMock && session.index === total - 1) {
-      nextBtn.textContent = '交卷';
+      nextBtn.textContent = 'Submit Exam';
       nextBtn.disabled = false;
     } else {
-      nextBtn.textContent = '下一題';
+      nextBtn.textContent = 'Next';
       nextBtn.disabled = session.index >= total - 1;
     }
 
-    // Scroll quiz area back to top smoothly when switching questions
     $('quiz-scroll-area').scrollTop = 0;
   }
 
@@ -556,7 +525,7 @@
     const isOpen = Boolean(session.explanationOpen);
     panel.classList.toggle('hidden', !isOpen);
     toggleBtn.setAttribute('aria-expanded', String(isOpen));
-    caret.textContent = isOpen ? '收合 ▴' : '展開 ▾';
+    caret.textContent = isOpen ? 'Hide ▴' : 'Show ▾';
   }
 
   function handleSelectOption(letter) {
@@ -569,7 +538,6 @@
       return;
     }
 
-    // Practice mode: instant judgement
     const isCorrect = letter === q.answer;
     state.records[q.id] = {
       selected: letter,
@@ -619,21 +587,21 @@
     if (!session) return;
 
     const isMock = session.kind === 'mock';
-    $('grid-subtitle').textContent = `${session.title}（共 ${session.questions.length} 題）`;
+    $('grid-subtitle').textContent = `${session.title} (${session.questions.length} Qs)`;
 
     const legendEl = $('grid-legend');
     if (isMock) {
       legendEl.innerHTML = `
-        <span class="legend-item"><i class="legend-swatch swatch-blue"></i>已作答</span>
-        <span class="legend-item"><i class="legend-swatch swatch-gray"></i>未作答</span>
-        <span class="legend-item"><i class="legend-swatch swatch-current"></i>當前題目</span>
+        <span class="legend-item"><i class="legend-swatch swatch-blue"></i>Answered</span>
+        <span class="legend-item"><i class="legend-swatch swatch-gray"></i>Unanswered</span>
+        <span class="legend-item"><i class="legend-swatch swatch-current"></i>Current</span>
       `;
     } else {
       legendEl.innerHTML = `
-        <span class="legend-item"><i class="legend-swatch swatch-green"></i>答啱</span>
-        <span class="legend-item"><i class="legend-swatch swatch-red"></i>答錯</span>
-        <span class="legend-item"><i class="legend-swatch swatch-gray"></i>未做</span>
-        <span class="legend-item"><i class="legend-swatch swatch-current"></i>當前題目</span>
+        <span class="legend-item"><i class="legend-swatch swatch-green"></i>Correct</span>
+        <span class="legend-item"><i class="legend-swatch swatch-red"></i>Wrong</span>
+        <span class="legend-item"><i class="legend-swatch swatch-gray"></i>Unanswered</span>
+        <span class="legend-item"><i class="legend-swatch swatch-current"></i>Current</span>
       `;
     }
 
@@ -645,7 +613,7 @@
       cell.type = 'button';
       cell.className = 'grid-cell';
       cell.setAttribute('role', 'listitem');
-      cell.setAttribute('aria-label', `第 ${idx + 1} 題`);
+      cell.setAttribute('aria-label', `Question ${idx + 1}`);
 
       if (isMock) {
         if (session.answers[q.id]) {
@@ -699,21 +667,21 @@
     const noteEl = $('mock-count-note');
 
     if (bankCount === 0) {
-      noteEl.textContent = '題庫尚未載入題目';
+      noteEl.textContent = 'No questions loaded in the bank yet.';
     } else if (mockConfig.count > bankCount) {
-      noteEl.textContent = `目前題庫共 ${bankCount} 題，將隨機抽取全部 ${bankCount} 題作答。`;
+      noteEl.textContent = `Bank currently has ${bankCount} questions; all ${bankCount} will be shuffled and drawn.`;
     } else {
-      noteEl.textContent = `將由題庫（共 ${bankCount} 題）隨機抽取 ${mockConfig.count} 題。`;
+      noteEl.textContent = `${mockConfig.count} random questions will be drawn from the ${bankCount}-question bank.`;
     }
 
-    // Render mock history
     const historyCountEl = $('mock-history-count');
     const historyListEl = $('mock-history-list');
-    historyCountEl.textContent = `${state.mockHistory.length} 次紀錄`;
+    const attemptWord = state.mockHistory.length === 1 ? 'attempt' : 'attempts';
+    historyCountEl.textContent = `${state.mockHistory.length} ${attemptWord}`;
     historyListEl.innerHTML = '';
 
     if (state.mockHistory.length === 0) {
-      historyListEl.innerHTML = '<div class="empty-state">尚未有模擬考試紀錄，立即挑戰一次吧！</div>';
+      historyListEl.innerHTML = '<div class="empty-state">No mock exam attempts yet. Start your first timed test above!</div>';
       return;
     }
 
@@ -722,11 +690,11 @@
       row.className = 'history-item';
       row.innerHTML = `
         <div class="history-left">
-          <span class="history-title">${item.percent}%（${item.correct} / ${item.total} 題）</span>
-          <span class="history-meta">${formatDateTime(item.date)} · 用時 ${formatTimeMMSS(item.durationSec)}</span>
+          <span class="history-title">${item.percent}% (${item.correct} / ${item.total})</span>
+          <span class="history-meta">${formatDateTime(item.date)} · Time ${formatTimeMMSS(item.durationSec)}</span>
         </div>
         <span class="history-badge ${item.passed ? 'history-pass' : 'history-fail'}">
-          ${item.passed ? '合格' : '未合格'}
+          ${item.passed ? 'PASS' : 'FAIL'}
         </span>
       `;
       historyListEl.appendChild(row);
@@ -736,7 +704,7 @@
   function startMockExam() {
     const bankCount = questionBank.questions.length;
     if (bankCount === 0) {
-      showToast('題庫暫時未有題目');
+      showToast('No questions available in the bank');
       return;
     }
 
@@ -748,7 +716,7 @@
 
     session = {
       kind: 'mock',
-      title: '模擬考試',
+      title: 'Mock Exam',
       questions: chosenQuestions,
       index: 0,
       answers: {},
@@ -769,7 +737,7 @@
 
       if (session.remainingSec <= 0) {
         stopMockTimer();
-        showToast('時間到，已自動交卷！');
+        showToast('Time is up — exam submitted automatically.');
         finalizeMockExam();
       }
     }, 1000);
@@ -802,14 +770,14 @@
     const unanswered = total - answeredCount;
 
     const msg = unanswered > 0
-      ? `你仲有 ${unanswered} 題未作答，確定要立即交卷計分嗎？`
-      : `全部 ${total} 題已作答，確定要立即交卷計分嗎？`;
+      ? `You still have ${unanswered} unanswered question${unanswered === 1 ? '' : 's'}. Submit now for grading?`
+      : `All ${total} questions answered. Submit your exam now for grading?`;
 
     openModal({
-      title: '確認交卷',
+      title: 'Submit Mock Exam?',
       message: msg,
-      confirmText: '立即交卷',
-      cancelText: '繼續檢查',
+      confirmText: 'Submit Now',
+      cancelText: 'Keep Reviewing',
       onConfirm: () => {
         closeModal();
         finalizeMockExam();
@@ -819,10 +787,10 @@
 
   function promptExitMock() {
     openModal({
-      title: '退出模擬考試？',
-      message: '退出後本次作答進度將不會儲存或計分，確定離開嗎？',
-      confirmText: '確定退出',
-      cancelText: '留低繼續',
+      title: 'Exit Mock Exam?',
+      message: 'Your current answers and timer will be discarded without saving. Are you sure you want to leave?',
+      confirmText: 'Exit Exam',
+      cancelText: 'Stay',
       danger: true,
       onConfirm: () => {
         closeModal();
@@ -894,13 +862,13 @@
 
     $('result-date-subtitle').textContent = formatDateTime(summary.date);
     const badge = $('result-pass-badge');
-    badge.textContent = summary.passed ? '合格 PASS' : '未合格 FAIL';
+    badge.textContent = summary.passed ? 'PASS' : 'FAIL';
     badge.classList.toggle('is-pass', summary.passed);
     badge.classList.toggle('is-fail', !summary.passed);
 
     $('result-score-percent').textContent = `${summary.percent}%`;
     $('result-score-detail').textContent =
-      `答對 ${summary.correct} / ${summary.total} 題 · 用時 ${formatTimeMMSS(summary.durationSec)}（合格線 ${PASS_THRESHOLD_PERCENT}%）`;
+      `${summary.correct} / ${summary.total} correct · Time ${formatTimeMMSS(summary.durationSec)} (Pass mark: ${PASS_THRESHOLD_PERCENT}%)`;
 
     $('result-correct-num').textContent = String(summary.correct);
     $('result-wrong-num').textContent = String(summary.wrong);
@@ -920,7 +888,7 @@
       });
 
     if (items.length === 0) {
-      reviewListEl.innerHTML = '<div class="empty-state">全對滿分！沒有任何錯題或未答題目。</div>';
+      reviewListEl.innerHTML = '<div class="empty-state">Perfect score! No wrong or unanswered questions.</div>';
       return;
     }
 
@@ -933,18 +901,18 @@
 
       let statusHtml = '';
       if (isCorrect) {
-        statusHtml = '<span class="review-status-tag tag-correct">答對 ✓</span>';
+        statusHtml = '<span class="review-status-tag tag-correct">Correct ✓</span>';
       } else if (isBlank) {
-        statusHtml = '<span class="review-status-tag tag-blank">未作答</span>';
+        statusHtml = '<span class="review-status-tag tag-blank">Unanswered</span>';
       } else {
-        statusHtml = '<span class="review-status-tag tag-wrong">答錯 ✕</span>';
+        statusHtml = '<span class="review-status-tag tag-wrong">Wrong ✕</span>';
       }
 
       const yourAnsBlock = !isCorrect
         ? `<div class="review-ans-line review-ans-yours-wrong">
-            <strong>你嘅選擇：</strong>${
+            <strong>Your Answer:</strong> ${
               isBlank
-                ? '未作答'
+                ? 'Unanswered'
                 : `${chosen}. ${escapeHtml(q.options[chosen] || '')}`
             }
           </div>`
@@ -952,7 +920,7 @@
 
       const correctAnsBlock = `
         <div class="review-ans-line review-ans-correct">
-          <strong>正確答案：</strong>${q.answer}. ${escapeHtml(q.options[q.answer] || '')}
+          <strong>Correct Answer:</strong> ${q.answer}. ${escapeHtml(q.options[q.answer] || '')}
         </div>
       `;
 
@@ -960,11 +928,11 @@
 
       card.innerHTML = `
         <div class="review-card-head">
-          <span class="review-q-num">第 ${idx + 1} 題 · ${escapeHtml(q.id)}</span>
+          <span class="review-q-num">Q${idx + 1} · ${escapeHtml(q.id)}</span>
           <div style="display:flex;align-items:center;gap:6px;">
             ${statusHtml}
             <button type="button" class="redo-pill review-bm-btn" data-qid="${escapeHtml(q.id)}">
-              ${bmActive ? '★ 已收藏' : '☆ 收藏'}
+              ${bmActive ? '★ Saved' : '☆ Save'}
             </button>
           </div>
         </div>
@@ -975,14 +943,14 @@
         </div>
         <div class="review-exp-box">
           <div>${escapeHtml(q.explanation || '')}</div>
-          ${q.reference ? `<div class="review-exp-ref">出處 / 條款：${escapeHtml(q.reference)}</div>` : ''}
+          ${q.reference ? `<div class="review-exp-ref">Reference: ${escapeHtml(q.reference)}</div>` : ''}
         </div>
       `;
 
       const bmBtn = card.querySelector('.review-bm-btn');
       bmBtn.addEventListener('click', () => {
         const nowActive = toggleBookmark(q.id);
-        bmBtn.textContent = nowActive ? '★ 已收藏' : '☆ 收藏';
+        bmBtn.textContent = nowActive ? '★ Saved' : '☆ Save';
       });
 
       reviewListEl.appendChild(card);
@@ -1014,12 +982,12 @@
     $('toggle-auto-explain').checked = Boolean(state.settings.autoExpandExplanation);
 
     $('profile-bank-meta').textContent =
-      `題庫版本：v${questionBank.version || '1.0.0'} · 共 ${questionBank.questions.length} 題 · 模擬考紀錄 ${state.mockHistory.length} 次`;
+      `Bank v${questionBank.version || '3.0.0'} · ${questionBank.questions.length} Qs · ${state.mockHistory.length} mock exams`;
   }
 
   function exportProgressJson() {
     const payload = {
-      app: 'ICE CPR 刷題神器',
+      app: 'ICE CPR Exam Prep',
       schemaVersion: 1,
       exportedAt: new Date().toISOString(),
       data: state
@@ -1040,7 +1008,7 @@
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-    showToast(`已匯出進度檔 ${filename}`);
+    showToast(`Exported ${filename}`);
   }
 
   function handleImportFileSelected(event) {
@@ -1054,7 +1022,7 @@
         const parsed = JSON.parse(String(reader.result));
         const incoming = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
         if (!incoming || typeof incoming !== 'object' || (!incoming.records && !incoming.bookmarks && !incoming.mockHistory)) {
-          showToast('匯入失敗：JSON 檔案格式不正確');
+          showToast('Import failed: invalid progress JSON format');
           return;
         }
 
@@ -1064,10 +1032,10 @@
         const mockCount = normalized.mockHistory.length;
 
         openModal({
-          title: '確認匯入進度？',
-          message: `偵測到 ${recCount} 條作答紀錄、${bmCount} 個書籤及 ${mockCount} 次模考紀錄。匯入將會覆蓋目前裝置上的進度。`,
-          confirmText: '覆蓋匯入',
-          cancelText: '取消',
+          title: 'Import Progress?',
+          message: `Found ${recCount} answer record(s), ${bmCount} bookmark(s), and ${mockCount} mock exam(s). Importing will overwrite your current local progress.`,
+          confirmText: 'Overwrite & Import',
+          cancelText: 'Cancel',
           onConfirm: () => {
             state = normalized;
             saveState();
@@ -1075,12 +1043,12 @@
             renderHome();
             renderMockSetup();
             renderProfile();
-            showToast('進度匯入成功！');
+            showToast('Progress imported successfully');
           }
         });
       } catch (err) {
         console.error('Import error:', err);
-        showToast('匯入失敗：無法解析 JSON 檔案');
+        showToast('Import failed: unable to parse JSON file');
       }
     };
     reader.readAsText(file);
@@ -1088,10 +1056,10 @@
 
   function promptResetProgress() {
     openModal({
-      title: '確認重設所有進度？',
-      message: '此操作將永久清除所有答題紀錄、錯題、書籤及模擬考試成績，建議先「匯出進度 (JSON)」備份。',
-      confirmText: '確定重設',
-      cancelText: '取消',
+      title: 'Reset All Progress?',
+      message: 'This will permanently clear all answer records, wrong-question flags, bookmarks, and mock exam history. Export a JSON backup first if needed.',
+      confirmText: 'Reset Everything',
+      cancelText: 'Cancel',
       danger: true,
       onConfirm: () => {
         state = DEFAULT_STATE();
@@ -1100,7 +1068,7 @@
         renderHome();
         renderMockSetup();
         renderProfile();
-        showToast('已重設所有學習進度');
+        showToast('All study progress has been reset');
       }
     });
   }
@@ -1110,10 +1078,10 @@
   function updateNetworkStatus() {
     const pill = $('network-status-pill');
     if (navigator.onLine) {
-      pill.textContent = '離線就緒';
+      pill.textContent = 'Offline Ready';
       pill.classList.remove('is-offline');
     } else {
-      pill.textContent = '離線模式';
+      pill.textContent = 'Offline Mode';
       pill.classList.add('is-offline');
     }
   }
@@ -1131,7 +1099,6 @@
   // ==================== Event Wiring ====================
 
   function bindEvents() {
-    // Bottom 3-tab navigation
     tabItems.forEach((btn) => {
       btn.addEventListener('click', () => {
         const target = btn.dataset.tab;
@@ -1148,11 +1115,9 @@
       });
     });
 
-    // Home shortcuts
     $('btn-shortcut-wrong').addEventListener('click', startWrongPractice);
     $('btn-shortcut-bookmarks').addEventListener('click', startBookmarksPractice);
 
-    // Practice Quiz topbar & controls
     $('btn-quiz-back').addEventListener('click', () => {
       session = null;
       renderHome();
@@ -1186,17 +1151,14 @@
     $('btn-prev-question').addEventListener('click', goPrevQuestion);
     $('btn-next-question').addEventListener('click', goNextQuestion);
 
-    // Mock topbar buttons
     $('btn-mock-exit').addEventListener('click', promptExitMock);
     $('btn-mock-submit-top').addEventListener('click', promptSubmitMock);
 
-    // Grid view back
     $('btn-grid-back').addEventListener('click', () => {
       showView('quiz');
       renderQuiz();
     });
 
-    // Mock Setup segmented buttons
     $('mock-count-options').addEventListener('click', (e) => {
       const btn = e.target.closest('.seg-btn');
       if (!btn) return;
@@ -1218,7 +1180,6 @@
 
     $('btn-start-mock').addEventListener('click', startMockExam);
 
-    // Mock Result buttons
     $('btn-result-back').addEventListener('click', () => {
       renderMockSetup();
       showView('mock');
@@ -1244,11 +1205,10 @@
       renderMockResult();
     });
 
-    // Profile settings & backup
     $('toggle-auto-explain').addEventListener('change', (e) => {
       state.settings.autoExpandExplanation = e.target.checked;
       saveState();
-      showToast(e.target.checked ? '已開啟：答題後自動展開解釋' : '已關閉：答案解釋預設收合');
+      showToast(e.target.checked ? 'Auto-expand explanations enabled' : 'Explanations collapsed by default');
     });
 
     $('btn-export-progress').addEventListener('click', exportProgressJson);
@@ -1256,7 +1216,6 @@
     $('input-import-file').addEventListener('change', handleImportFileSelected);
     $('btn-reset-progress').addEventListener('click', promptResetProgress);
 
-    // Modal actions
     $('modal-btn-cancel').addEventListener('click', closeModal);
     $('modal-btn-confirm').addEventListener('click', () => {
       if (typeof modalConfirmHandler === 'function') {
@@ -1269,7 +1228,7 @@
       if (e.target === $('modal-backdrop')) closeModal();
     });
 
-    // Gentle swipe left/right on quiz screen for mobile ergonomics
+    // Gentle swipe left/right on quiz screen
     let touchStartX = 0;
     let touchStartY = 0;
     const quizArea = $('quiz-scroll-area');
@@ -1289,7 +1248,6 @@
       }
     }, { passive: true });
 
-    // Online / offline status listeners
     window.addEventListener('online', updateNetworkStatus);
     window.addEventListener('offline', updateNetworkStatus);
   }
@@ -1307,7 +1265,7 @@
       questionBank = data;
     } catch (err) {
       console.error('Failed to load questions.json:', err);
-      showToast('無法載入題庫 questions.json，請透過網頁伺服器或 GitHub Pages 開啟');
+      showToast('Failed to load questions.json. Open via HTTP/HTTPS server or GitHub Pages.');
     }
   }
 

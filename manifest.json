@@ -1,14 +1,14 @@
 {
-  "name": "ICE CPR 刷題神器",
+  "name": "ICE CPR Exam Prep",
   "short_name": "ICE CPR",
-  "description": "Mobile-First 離線 ICE Chartered Professional Review (CPR) 選擇題溫習與模擬考試工具",
+  "description": "Mobile-first offline PWA for ICE Chartered Professional Review (CPR) multiple-choice practice and timed mock exams",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#F3F5F8",
   "theme_color": "#1D4ED8",
-  "lang": "zh-HK",
+  "lang": "en",
   "icons": [
     {
       "src": "./icons/icon-192.png",

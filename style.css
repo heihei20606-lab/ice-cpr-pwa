@@ -971,6 +971,7 @@ button, input {
   font-size: 0.925rem;
   line-height: 1.68;
   color: #15803D;
+  white-space: pre-line;
 }
 
 .explanation-ref {
@@ -1511,6 +1512,7 @@ button, input {
   font-size: 0.85rem;
   line-height: 1.6;
   color: #15803D;
+  white-space: pre-line;
 }
 
 .review-exp-ref {

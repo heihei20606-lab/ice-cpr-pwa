@@ -1,52 +1,52 @@
-# ICE CPR 刷題神器 (Offline-First Mobile PWA)
+# ICE CPR Exam Prep (Offline-First Mobile PWA)
 
-專為準備 **ICE Chartered Professional Review (CPR)** 而設嘅純前端、Mobile-First 離線選擇題溫習 PWA。零後端、無需建置工具，直接放上 GitHub Pages 即可喺 iPhone Safari「加入主畫面」全螢幕離線刷題。
+A pure frontend, mobile-first Progressive Web App (PWA) for **ICE Chartered Professional Review (CPR)** revision and timed mock exams, tailored around **Contract DC/2023/14 (Sheung Shui Heung Village Sewerage System — NEC4 ECC Option C)**.
 
-## 檔案結構
+Zero backend, zero build tools — ready to host on GitHub Pages and install on iPhone Safari via **Add to Home Screen** for full-screen offline study.
+
+## File Structure
 
 ```text
 ice-cpr-pwa/
-├── index.html          # 單頁 PWA 介面結構（含 iOS 全螢幕 Meta）
-├── style.css           # Mobile-First 傳統考牌 App 視覺風格
-├── app.js              # 練習、6 欄格仔、模擬考試、localStorage 備份邏輯
-├── questions.json      # 獨立題庫資料（已內置 5 大分類共 10 條 ICE CPR 範例題）
+├── index.html          # Single-page PWA shell with iOS full-screen meta tags
+├── style.css           # Mobile-first exam prep UI styles (safe-area aware)
+├── app.js              # Practice, 6-column grid, mock exam timer, localStorage JSON backup
+├── questions.json      # Standalone English question bank (90 MCQs across 5 topics)
 ├── manifest.json       # PWA Web App Manifest
-├── sw.js               # Service Worker（支援離線使用及題庫自動更新）
-└── icons/              # PWA / iOS 主畫面圖示（180 / 192 / 512px）
+├── sw.js               # Service Worker (offline caching + network-first question bank)
+└── icons/              # PWA & iOS home-screen icons (180 / 192 / 512 px)
 ```
 
-## 點樣擴充題庫 (`questions.json`)
+## Expanding `questions.json`
 
-直接編輯 `questions.json`，喺 `"questions"` 陣列內按以下格式新增題目即可（無須修改任何 JS 程式碼）：
+Add new entries to the `"questions"` array in `questions.json` without changing any application code:
 
 ```json
 {
-  "id": "COMM-003",
+  "id": "COMM-019",
   "categoryId": "commercial-nec4",
-  "question": "你嘅題目內容（支援中英夾雜）...",
+  "question": "Your question text...",
   "options": {
-    "A": "選項 A",
-    "B": "選項 B",
-    "C": "選項 C",
-    "D": "選項 D"
+    "A": "Option A",
+    "B": "Option B",
+    "C": "Option C",
+    "D": "Option D"
   },
   "answer": "B",
-  "explanation": "詳細解釋內容...",
+  "explanation": "Detailed explanation of why B is correct and why distractors are wrong.",
   "reference": "NEC4 ECC — Clause XX"
 }
 ```
 
-現有 5 個 `categoryId`：
-- `technical-drainage`（1. Technical & Drainage/SuDS）
-- `commercial-nec4`（2. Commercial & NEC4）
-- `health-safety`（3. Health, Safety & Welfare）
-- `sustainability-climate`（4. Sustainability & Climate）
-- `management-ethics`（5. Management & Ethics）
+### Category IDs
+- `technical-drainage` — 1. Technical & Drainage/SuDS
+- `commercial-nec4` — 2. Commercial & NEC4
+- `health-safety` — 3. Health, Safety & Welfare
+- `sustainability-climate` — 4. Sustainability & Climate
+- `management-ethics` — 5. Management & Ethics
 
-## 部署至 GitHub Pages 及加入 iPhone 主畫面
+## Using Offline on iPhone Safari
 
-1. 將整個資料夾內容推送到你嘅 GitHub Repository（例如 `ice-cpr-pwa`）。
-2. 於 GitHub Repo 開啟 **Settings → Pages → Build and deployment**，選擇 `Deploy from a branch` 並揀選 `main` 分支 `/ (root)`，按 **Save**。
-3. 等約 1–2 分鐘後，用 **iPhone Safari** 打開 `https://<你嘅用戶名>.github.io/<Repo名>/`。
-4. 點按 Safari 底部 **分享（Share）** 圖示 → 選擇 **「加入主畫面（Add to Home Screen）」** → **新增**。
-5. 首次開啟載入題庫後，之後即使喺飛機或地鐵無網絡環境，都可全螢幕離線刷題！
+1. Open the deployed GitHub Pages URL in **iPhone Safari**.
+2. Tap the **Share** icon at the bottom bar → **Add to Home Screen** → **Add**.
+3. Launch the **ICE CPR** icon from your home screen. Once loaded online for the first time, the Service Worker caches all assets and questions for full offline use.
