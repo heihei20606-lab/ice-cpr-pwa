@@ -1,5 +1,5 @@
 {
-  "version": "3.0.0",
+  "version": "4.0.0",
   "updatedAt": "2026-12-27",
   "categories": [
     {
@@ -292,6 +292,62 @@
       "reference": "DC/2023/14 Sheet Piling Obstruction, Thrust Block & AAA Monitoring Protocol"
     },
     {
+      "id": "TECH-019",
+      "categoryId": "technical-drainage",
+      "question": "What is the formal engineering definition of Value Engineering (VE), how does it differ from simple cost cutting, and how does DC/2023/14 SPSSPS Option 3 exemplify genuine VE?",
+      "options": {
+        "A": "Value = Function / Whole-life Cost; VE optimises whole-life cost and programme while maintaining or enhancing function, safety, and durability—exemplified by SPSSPS Option 3 (a single continuous ~82–86 m pipe jack reducing manholes from 3 to 1 [SSH308b], eliminating multiple deep shafts, preserving mature trees, and shortening programme to protect the Key Date).",
+        "B": "Value = Capital Cost / Scope; VE means substituting lower-grade pipes and thinner manhole walls to cut tender price.",
+        "C": "VE means deleting mandatory QA/QC tests such as Air Tests and CCTV to speed up handover.",
+        "D": "VE applies only during the post-Completion Defects Correction Period."
+      },
+      "answer": "A",
+      "explanation": "True Value Engineering (Value = Function / Whole-life Cost) is never cheap corner-cutting that degrades safety or durability. On DC/2023/14, SPSSPS Option 3 delivered identical or superior hydraulic performance while cutting manholes from 3 down to 1 (SSH308b), eliminating multiple deep shafts, avoiding tree removal, lowering whole-life maintenance and embodied carbon, and safeguarding the Key Date.\n💡 中文概念：價值工程公式係 Value = Function / Whole-life Cost，絕非偷工減料；SPSSPS Option 3 單一連續頂管將沙井由 3 個減至 1 個（SSH308b）、省深井、護大樹兼趕及 Key Date 正係最佳例子。",
+      "reference": "Value Engineering (Value = Function / Whole-life Cost) — DC/2023/14 SPSSPS Option 3"
+    },
+    {
+      "id": "TECH-020",
+      "categoryId": "technical-drainage",
+      "question": "Applying 'Systems Thinking'—a headline theme of 2026 ICE President Julie Wood—to a village sewerage alignment problem in Sheung Shui Heung, how does a Chartered Engineer approach the technical solution?",
+      "options": {
+        "A": "Size the sewer diameter strictly in isolation using hydraulic spreadsheets without considering trees, utilities, land ownership, or O&M access.",
+        "B": "Prioritise the shortest straight-line geometry regardless of community impact or future maintenance.",
+        "C": "Delegate every engineering decision to a standalone software script without multidisciplinary coordination.",
+        "D": "Evaluate the sewer as part of an interconnected system—integrating hydraulics, geotechnical/utility risks, arboricultural constraints (TPZ), village access/social value, climate resilience, constructability, and long-term DSD O&M rather than solving a single technical parameter in isolation."
+      },
+      "answer": "D",
+      "explanation": "Systems Thinking recognises that infrastructure decisions ripple across technical, environmental, social, commercial, and operational domains. Solving a sewer alignment holistically—balancing Colebrook-White hydraulics, 600 mm live-sewer clearance, mature tree preservation, village access, whole-life carbon, and DSD O&M maintainability—exemplifies better infrastructure decision-making.",
+      "reference": "ICE 162nd President Julie Wood (2026) — Systems Thinking in Infrastructure Engineering"
+    },
+    {
+      "id": "TECH-021",
+      "categoryId": "technical-drainage",
+      "question": "During site execution of village sewerage branches, a stakeholder casually requests extending a new branch sewer by 35 metres into an adjacent lane not shown on the Contract Drawings. What is the correct technical and contractual discipline before altering site works?",
+      "options": {
+        "A": "Instruct the foreman verbally to lay the extra 35 m immediately so the resident is pleased, and submit a variation claim months later.",
+        "B": "Lay the extra 35 m using leftover pipes without updating As-built Drawings or GIS.",
+        "C": "Verify whether the extra length sits outside the Contract Scope, assess technical feasibility (hydraulics, invert tie-in, minimum cover, utilities, XP/TTA), obtain a Clause 65 Proposed Instruction quotation for cost and Key Date impact, and secure formal Client budget approval before any PMI is issued.",
+        "D": "Tell the Contractor to absorb the extra 35 m free of charge under its original Activity Schedule."
+      },
+      "answer": "C",
+      "explanation": "Uncontrolled informal additions cause Scope Creep, hydraulic/invert mismatches, illegal unpermitted excavation (missing XP), and budget overruns. Checking technical feasibility first (hydraulics, utilities, permits) and using a NEC4 Clause 65 Proposed Instruction quotation ensures informed Client approval before committing site resources via a formal PMI.",
+      "reference": "Technical Governance & NEC4 Clause 65 (Controlling Scope Creep)"
+    },
+    {
+      "id": "TECH-022",
+      "categoryId": "technical-drainage",
+      "question": "Suppose an engineer uses an AI-assisted tool or automated script to check Colebrook-White pipe capacities and invert levels across 8.5 km of village sewers. What is the mandatory engineering verification standard before relying on those outputs?",
+      "options": {
+        "A": "Accept the AI spreadsheet output immediately because software never makes arithmetic or conceptual mistakes.",
+        "B": "Treat AI strictly as a co-pilot and perform independent human verification—spot-checking Colebrook-White equations, ks = 1.5 mm, velocity limits (0.7–3.0 m/s), Peaking Factor = 8, and actual site survey levels—because full professional and legal accountability rests with the signing engineer.",
+        "C": "Insert a disclaimer stating the AI software—not the engineer—is legally liable for any design error.",
+        "D": "Run the same prompt twice in the same AI tool; identical outputs constitute independent checking."
+      },
+      "answer": "B",
+      "explanation": "AI tools can hallucinate formulas, apply wrong roughness coefficients, or misread site survey datums. Engineering Judgement cannot be outsourced: every AI-assisted hydraulic or structural check must undergo independent manual verification by a competent engineer, who retains 100% legal and ethical accountability under the ICE Code of Conduct.",
+      "reference": "ICE Code of Conduct & AI Engineering Judgement — Independent Verification"
+    },
+    {
       "id": "COMM-001",
       "categoryId": "commercial-nec4",
       "question": "Contract DC/2023/14 (HK$119.75M) is procured under NEC4 ECC Option C (Target Contract with Activity Schedule). How do interim monthly payments and final cost settlement operate under Option C?",
@@ -542,6 +598,216 @@
       "answer": "A",
       "explanation": "'Reasonable Skill and Care' requires the engineer to perform to the standard of a reasonably competent peer—liability arises only upon negligence, which aligns with Professional Indemnity (PI) insurance cover. Conversely, 'Fit for Purpose' is a strict/absolute warranty: even without negligence, failure to achieve the intended performance breaches contract, creating uninsurable exposure because standard PI policies exclude fitness-for-purpose guarantees.\n💡 中文概念：Reasonable Skill & Care 僅疏忽先負責任（PI 保險覆蓋）；Fit for Purpose 屬絕對責任，無論有無疏忽達唔到效能都要賠，一般 PI 保險唔包。",
       "reference": "Professional Liability — Reasonable Skill & Care vs Fit for Purpose (PI Insurance)"
+    },
+    {
+      "id": "COMM-019",
+      "categoryId": "commercial-nec4",
+      "question": "At Completion under NEC4 ECC Option C (Clause 53), which two figures are compared to calculate the Contractor's share (pain/gain share), and how does a Gain Share outcome incentivise Value Engineering?",
+      "options": {
+        "A": "Original tender lump sum versus final remeasured Bill of Quantities; all savings go 100% to the Client.",
+        "B": "Final Activity Schedule price versus the Client's internal confidential budget estimate.",
+        "C": "Total invoiced Contractor expenditure (including Disallowed Cost) versus the original unadjusted tender sum.",
+        "D": "Actual Price for Work Done to Date (PWDD = Defined Cost + Fee minus Disallowed Cost) versus the adjusted Target Price (Total of the Prices = Activity Schedule adjusted for implemented CEs); where PWDD is below the Target Price, savings are shared (e.g. 50/50), actively rewarding collaborative Value Engineering."
+      },
+      "answer": "D",
+      "explanation": "Under Clause 53, final PWDD (verified Defined Cost + Fee less Disallowed Cost) is compared against the adjusted Target Price (Total of the Prices, incorporating all implemented Compensation Events). When PWDD < Target Price, the resulting Gain Share splits savings between Client and Contractor (commonly 50/50 within the first share band), aligning both parties to pursue genuine Value Engineering rather than adversarial claims.\n💡 中文概念：Clause 53 比較最終 PWDD（Defined Cost + Fee 扣 Disallowed Cost）同調整後目標價（Activity Schedule 加減已批 CE）；慳到錢按比例（如 50/50）Gain Share，鼓勵價值工程。",
+      "reference": "NEC4 ECC Option C — Clause 53 (The Contractor's Share — Gain Share)"
+    },
+    {
+      "id": "COMM-020",
+      "categoryId": "commercial-nec4",
+      "question": "Under an NEC4 ECC Option C Pain Share structure where final PWDD significantly exceeds the adjusted Target Price (Total of the Prices), what typically happens once cost overrun surpasses the upper share-range threshold (e.g. 110%–120% of Target Price)?",
+      "options": {
+        "A": "The Client absorbs 100% of all further overspend to prevent Contractor insolvency.",
+        "B": "The Project Manager automatically raises the Target Price to match actual expenditure.",
+        "C": "Beyond the upper share-range cap (e.g. 110%–120% of Target Price), the Contractor typically bears 100% of any further cost overrun, establishing a hard commercial cap on the Client's financial exposure.",
+        "D": "Pain Share stops immediately and the contract converts retroactively into a cost-plus Option E contract."
+      },
+      "answer": "C",
+      "explanation": "While moderate overruns above the Target Price are shared according to the Contract Data share ranges (Pain Share), public-sector Option C contracts almost always set an upper cap (commonly around 110%–120% of Total of the Prices) above which the Contractor's share becomes 100%. This protects public funds by capping the Client's maximum liability while preserving the Contractor's strong incentive to control site efficiency.\n💡 中文概念：PWDD 超出目標價按比例共擔超支（Pain Share）；但一旦突破合約上限（如 110%–120% 目標價），超出部分通常由承建商 100% 獨自承擔以封頂業主風險。",
+      "reference": "NEC4 ECC Option C — Clause 53 (Pain Share Ranges & Cap on Client Liability)"
+    },
+    {
+      "id": "COMM-021",
+      "categoryId": "commercial-nec4",
+      "question": "How does the contractual financial remedy for missing a Key Date (Clauses 11.2(9) & 25.3) differ fundamentally from missing the Completion Date under NEC4 Secondary Option X7?",
+      "options": {
+        "A": "Both trigger identical fixed daily liquidated Delay Damages stated in Contract Data.",
+        "B": "Missing a Key Date triggers fixed daily Delay Damages, whereas missing the Completion Date recovers actual unliquidated losses.",
+        "C": "Missing the Completion Date triggers fixed daily Delay Damages under Option X7, whereas missing a Key Date does NOT incur fixed daily damages—instead, under Clause 25.3, the Project Manager assesses and recovers the actual additional cost incurred by the Client (e.g. standing-time claims from a follow-on E&M contractor unable to access the site).",
+        "D": "Neither missing a Key Date nor missing the Completion Date entitles the Client to recover costs under Option C."
+      },
+      "answer": "C",
+      "explanation": "Option X7 applies pre-agreed fixed daily Delay Damages to late Completion. By contrast, a Key Date sets a milestone Condition required so the Client or Others can proceed; failing to meet a Key Date invokes Clause 25.3, under which the PM assesses the Client's actual additional cost incurred on the same project (such as prolongation claims from an interfacing E&M contractor) and deducts it from the Contractor.\n💡 中文概念：延誤 Completion Date 賠 Option X7 每日固定違約金；延誤 Key Date 唔係固定日罰款，而係按 Clause 25.3 由 PM 評估業主招致嘅實際額外成本（如另一張機電合約停工索償）向承建商追討。",
+      "reference": "NEC4 ECC — Clauses 11.2(9), 25.3 (Key Dates) & Secondary Option X7 (Delay Damages)"
+    },
+    {
+      "id": "COMM-022",
+      "categoryId": "commercial-nec4",
+      "question": "Why does NEC4 ECC Clause 61.3 impose an 8-week notification Time Bar on Contractor-notified Compensation Events, and what is the critical exception to this Time Bar?",
+      "options": {
+        "A": "It applies solely to Compensation Events exceeding 10% of the Target Price.",
+        "B": "It applies equally to every single Compensation Event—including PMIs—so even if the PM instructs extra work, failing to notify within 8 weeks forfeits payment.",
+        "C": "It bars only time extensions while leaving cost recovery completely unaffected after 8 weeks.",
+        "D": "It prevents end-of-contract 'ambush claims' by forcing contemporaneous risk visibility; critically, Compensation Events arising from the Project Manager's or Supervisor's own instruction, certificate, or changed decision (e.g. PMI 019) are EXEMPT from the 8-week Time Bar because the PM has the primary duty to notify them."
+      },
+      "answer": "D",
+      "explanation": "The 8-week Time Bar under Clause 61.3 prevents Contractors from stockpiling hidden claims for a late 'ambush' at final account, enabling real-time mitigation and cost certainty for events like unforeseen ground or severe weather. However, where a CE stems from a PM or Supervisor instruction, notification, certificate, or changed decision (e.g. PMI 019), the PM already knows about it and is obligated to notify under Clause 61.1—so the Contractor is NOT time-barred.\n💡 中文概念：Clause 61.3 8 星期 Time Bar 旨在杜絕完工「突襲索償」；但極重要例外係——由 PM 或 Supervisor 自己發出嘅指令（如 PMI 019），PM 有責主動通知 CE，絕不受 8 星期 Time Bar 限制。",
+      "reference": "NEC4 ECC — Clauses 61.1 & 61.3 (8-week Time Bar Rationale & PM Instruction Exception)"
+    },
+    {
+      "id": "COMM-023",
+      "categoryId": "commercial-nec4",
+      "question": "When the Contractor submits an inflated or poorly substantiated Compensation Event quotation, within what timeframe must the Project Manager reply under NEC4 Clause 62.3, and what three contractual options are available?",
+      "options": {
+        "A": "Reply within 2 weeks; the PM must choose one of three options: (1) accept the quotation, (2) instruct a revised quotation giving specific reasons for the errors, or (3) notify that the PM will make an independent PM Assessment under Clause 64.",
+        "B": "Reply within 6 weeks; either ignore the quotation indefinitely or reject the CE entitlement altogether.",
+        "C": "Reply within 24 hours; the PM must negotiate verbally without issuing any formal written response.",
+        "D": "Reply only after Completion once actual final invoices are submitted."
+      },
+      "answer": "A",
+      "explanation": "Delaying a response risks deemed acceptance mechanics under Clause 62.6. Clause 62.3 obligates the PM to reply within 2 weeks of receiving a CE quotation by either: (1) accepting it, (2) instructing a revised quotation while clearly stating what is wrong (e.g. inflated rates or Disallowed Cost), or (3) notifying that the PM will carry out a PM Assessment under Clause 64.",
+      "reference": "NEC4 ECC — Clauses 62.3, 62.4 & 62.6 (PM Reply to CE Quotations)"
+    },
+    {
+      "id": "COMM-024",
+      "categoryId": "commercial-nec4",
+      "question": "When is the Project Manager entitled to make an independent PM Assessment under NEC4 Clause 64.1, what objective evidence should underpin it, and what is the Contractor's recourse if it disagrees?",
+      "options": {
+        "A": "The PM may use Clause 64.1 only after the Contractor stops work; the assessment stays suspended until a court ruling.",
+        "B": "Only the Supervisor may issue a Clause 64.1 assessment, based solely on original tender Activity Schedule rates.",
+        "C": "Clause 64.1 allows the PM to set the CE value to zero arbitrarily, with no right of review or Adjudication.",
+        "D": "Clause 64.1 applies where the Contractor submits a late quotation, omits programme impact, embeds Disallowed Cost, or fails to assess properly; the PM assesses objectively using Site Diaries, reasonable Defined Cost, and the latest Accepted Programme. The PM Assessment is implemented immediately (avoiding work stoppage), and if dissatisfied, the Contractor may refer it to Adjudication."
+      },
+      "answer": "D",
+      "explanation": "Clause 64.1 prevents commercial gridlock when a Contractor fails to submit a compliant or timely quotation (e.g. omitting Critical Path programme analysis or sneaking in Disallowed Cost). The PM compiles an objective, auditable assessment grounded in Site Diaries, reasonable Forecast/Actual Defined Cost, and the latest Accepted Programme. Once notified, it is implemented immediately so progress and cash flow continue—while preserving the Contractor's right to challenge via Adjudication.\n💡 中文概念：承建商報價逾期、漏附 Programme 或混入 Disallowed Cost 時，PM 可按 Clause 64.1 依據地盤日記、合理 Defined Cost 同最新 Accepted Programme 自行評估並即時生效，承建商不服可經 Adjudication 覆核而唔會停工。",
+      "reference": "NEC4 ECC — Clauses 64.1, 64.2 & 66 (PM Assessment & Implementation)"
+    },
+    {
+      "id": "COMM-025",
+      "categoryId": "commercial-nec4",
+      "question": "Suppose an experienced contractor could reasonably anticipate occasional small cobbles in a trench based on Site Information, yet encounters massive continuous granite boulders qualifying under Clause 60.1(12). Under Clauses 60.2 and 60.3, how must the Compensation Event be valued?",
+      "options": {
+        "A": "Reimburse 100% of the entire trench excavation cost from ground level downwards as a fresh CE.",
+        "B": "Split the total trench cost 50/50 regardless of what the GI report disclosed.",
+        "C": "Apply the Experienced Contractor Test (within Site boundaries, non-weather) and compensate ONLY the difference (delta) between the actual physical conditions encountered and what an experienced contractor would reasonably have allowed for at the Contract Date.",
+        "D": "Reject the CE completely because Site Information mentioned cobbles, so boulders can never qualify."
+      },
+      "answer": "C",
+      "explanation": "Clause 60.1(12) covers physical conditions within the Site (excluding weather) that an experienced contractor would have judged—from Site Information, public utility records, and visual inspection—to have so small a chance of occurring that allowing for them would have been unreasonable. Crucially, Clause 60.2 limits compensation strictly to the DIFFERENCE between what was reasonably expected and what was actually encountered—never re-pricing the entire work section.\n💡 中文概念：Clause 60.1(12) 不可預見物理條件採用有經驗承建商測試，且評估只補償「實際情況與合理預期之間嘅差額（Difference）」，絕非成段重新計價。",
+      "reference": "NEC4 ECC — Clauses 60.1(12), 60.2 & 60.3 (Difference Principle)"
+    },
+    {
+      "id": "COMM-026",
+      "categoryId": "commercial-nec4",
+      "question": "Under NEC4 ECC programme management, how does ownership of 'Total Float' differ from ownership of 'Terminal Float'?",
+      "options": {
+        "A": "Total Float belongs exclusively to the Contractor, whereas Terminal Float belongs exclusively to the Client.",
+        "B": "Both Total Float and Terminal Float are owned solely by the Project Manager to absorb Client-caused delays.",
+        "C": "Total Float (buffer on non-critical paths) is shared by the project on a 'first-come, first-served' basis and consuming it does not extend the Completion Date; Terminal Float (buffer between Planned Completion and the Contract Completion Date) is strictly owned by the Contractor.",
+        "D": "NEC4 abolishes all float and treats every activity as sitting on the Critical Path."
+      },
+      "answer": "C",
+      "explanation": "NEC4 makes a sharp, exam-favourite distinction between float types: Total Float on non-critical activities is a shared project resource ('first-come, first-served')—whoever delays first consumes it without moving the Completion Date. Terminal Float—the gap created when a Contractor plans to finish earlier than the contractual Completion Date—belongs strictly to the Contractor and cannot be eaten up by Client-risk Compensation Events.\n💡 中文概念：Total Float（非關鍵路徑緩衝）係共用先到先得，消耗咗唔會延長 Completion Date；Terminal Float（Planned Completion 至 Contract Completion Date 之間）屬承建商專屬擁有。",
+      "reference": "NEC4 ECC — Clause 63.5 (Total Float vs Terminal Float Ownership)"
+    },
+    {
+      "id": "COMM-027",
+      "categoryId": "commercial-nec4",
+      "question": "[Float Worked Scenario] On the latest Accepted Programme, the Contractor's Planned Completion is 3 weeks ahead of the Contract Completion Date (3 weeks of Terminal Float). A Client-instructed Compensation Event delays Planned Completion by 1 week. By how much must the Contract Completion Date be extended under NEC4 Clause 63.5?",
+      "options": {
+        "A": "1 week—the Contract Completion Date must move out by 1 week so the Contractor's 3-week Terminal Float is fully preserved.",
+        "B": "0 weeks—the 1-week delay is simply absorbed by the Contractor's 3-week Terminal Float.",
+        "C": "3 weeks—the entire Terminal Float is added automatically on top of the 1-week delay.",
+        "D": "0.5 weeks—Terminal Float is split 50/50 under Option C Pain/Gain Share."
+      },
+      "answer": "A",
+      "explanation": "Under Clause 63.5, a delay to the Completion Date is assessed as the length of time that, due to the Compensation Event, Planned Completion is later than Planned Completion as shown on the Accepted Programme. Because Planned Completion moves later by 1 week, the Contract Completion Date MUST also be extended by 1 week—preserving the Contractor's full 3-week Terminal Float.",
+      "reference": "NEC4 ECC — Clause 63.5 (Preserving Contractor's Terminal Float)"
+    },
+    {
+      "id": "COMM-028",
+      "categoryId": "commercial-nec4",
+      "question": "How did NEC4 simplify the Fee structure compared with NEC3, and what cost elements are covered by the NEC4 Fee Percentage?",
+      "options": {
+        "A": "NEC4 split the single NEC3 fee into three separate fees for plant, materials, and labour.",
+        "B": "The NEC4 Fee Percentage covers only statutory safety equipment and site office electricity.",
+        "C": "NEC4 abolished the Fee Percentage completely so Contractors earn profit solely from Gain Share.",
+        "D": "NEC4 consolidated NEC3's separate Direct Fee Percentage and Subcontracted Fee Percentage into a single Fee Percentage covering head-office overheads, profit, and commercial risk allowance."
+      },
+      "answer": "D",
+      "explanation": "To streamline administration and eliminate disputes over whether work was direct or subcontracted, NEC4 merged NEC3's separate Direct Fee and Subcontracted Fee into one unified Fee Percentage stated in Contract Data Part Two. That Fee covers everything outside the Schedule of Cost Components—primarily head-office overheads, profit, and commercial risk.",
+      "reference": "NEC4 ECC — Single Fee Percentage (Clause 11.2(10) & Contract Data Part Two)"
+    },
+    {
+      "id": "COMM-029",
+      "categoryId": "commercial-nec4",
+      "question": "Under the NEC4 ECC Option C Schedule of Cost Components, what is the commercial significance of 'Working Areas', and why must the Project Manager disallow claims for head-office staff working outside the Working Areas?",
+      "options": {
+        "A": "Only direct labour, plant, and equipment employed within the contractually defined Working Areas (site and designated yards) qualify as Defined Cost; head-office support staff outside the Working Areas are already remunerated within the Fee Percentage, so claiming them as Defined Cost constitutes prohibited double-counting.",
+        "B": "Any employee anywhere in the Contractor's global head office may be billed directly to Defined Cost provided they send one email about the project.",
+        "C": "Working Areas determine only where safety helmets must be worn and have no impact on cost reimbursement.",
+        "D": "Head-office staff may be charged to Defined Cost whenever the Contractor's Fee Percentage is below 10%."
+      },
+      "answer": "A",
+      "explanation": "Under the Schedule of Cost Components (Option C), direct people costs are reimbursable as Defined Cost only when their normal place of working is within the Working Areas (or for time actually spent working inside the Working Areas). Head-office directors, HR, and off-site corporate overheads are already recovered through the Fee Percentage—charging them again as Defined Cost is classic double-counting and must be disallowed.\n💡 中文概念：Schedule of Cost Components 規定只有於指定 Working Areas（地盤及指定物料場）內嘅直接人機先可入 Defined Cost；總部後勤已包喺單一 Fee 內，嚴禁重複請款（Double-counting）。",
+      "reference": "NEC4 ECC Option C — Schedule of Cost Components & Working Areas"
+    },
+    {
+      "id": "COMM-030",
+      "categoryId": "commercial-nec4",
+      "question": "How should a Project Manager proactively prevent 'Scope Creep' when stakeholders request informal site enhancements or extra works beyond the contracted Scope?",
+      "options": {
+        "A": "Verbally tell the Site Agent to carry out the extra work quietly and sort out the bill at final account.",
+        "B": "Check requests rigorously against the contractual Scope; before issuing any PMI for genuine new requirements, instruct a Clause 65 Proposed Instruction quotation to forecast cost and Key Date impact and obtain formal Client budget approval first.",
+        "C": "Refuse all Client requests permanently because Scope can never be varied under NEC4.",
+        "D": "Hide extra works inside existing Activity Schedule items without raising a Compensation Event."
+      },
+      "answer": "B",
+      "explanation": "Controlling Scope Creep requires verifying whether a request sits inside or outside the existing Scope. For valid new additions, NEC4 Clause 65 allows the PM to instruct a quotation for a Proposed Instruction—giving the Client full visibility of cost and Key Date/programme impact to secure budget sign-off BEFORE committing to a binding Clause 14.3 PMI.",
+      "reference": "NEC4 ECC — Clause 65 (Proposed Instructions) & Scope Creep Control"
+    },
+    {
+      "id": "COMM-031",
+      "categoryId": "commercial-nec4",
+      "question": "Facing severe cash-flow pressure, a Contractor asks the Project Manager to certify unverified Defined Cost and off-site materials not yet delivered to site in this month's assessment. How should the PM balance safeguarding public funds with NEC4 Clause 10.2 (Mutual Trust and Co-operation)?",
+      "options": {
+        "A": "Approve the unverified advance payment unofficially this month and deduct it next month to help the Contractor.",
+        "B": "Reject unverified or non-compliant claims firmly to safeguard public funds, while assisting lawfully under Clause 10.2 by expediting audits of properly substantiated Defined Cost, clearing any backlog of pending CE assessments, and checking whether off-site precast items satisfy strict contractual Vesting Certificate (title transfer) and insurance requirements.",
+        "C": "Refuse all communication with the Contractor's commercial team until the next formal monthly cycle.",
+        "D": "Waive open-book receipts permanently for the remainder of the contract."
+      },
+      "answer": "B",
+      "explanation": "Upholding financial probity does not mean being adversarial. Under public-works governance and ICE Integrity, the PM must never certify unsubstantiated costs or unvested off-site goods. Simultaneously, acting in the spirit of Clause 10.2 ('mutual trust and co-operation'), the PM can lawfully ease cash flow by accelerating open-book verification of valid invoices, implementing agreed CEs promptly, and assessing off-site prefabricated items strictly where title transfer (Vesting Certificate), marking, and insurance rules are met.\n💡 中文概念：現金流壓力下絕不可亂批無單據或未到場物料；同時可按 Clause 10.2 合法協助——加快核實有單據嘅 Defined Cost、清積壓 CE，以及核查場外預製件是否符合嚴格 Vesting Certificate（產權轉讓）及保險要求。",
+      "reference": "NEC4 ECC — Clause 10.2 (Mutual Trust & Co-operation), Public Probity & Vesting Certificates"
+    },
+    {
+      "id": "COMM-032",
+      "categoryId": "commercial-nec4",
+      "question": "Under Hong Kong's Construction Industry Security of Payment Ordinance (SOPL, Cap. 652), when did the Ordinance come into force, what unfair subcontract practice does it ban, and what statutory timelines apply to Payment Responses and payment of admitted sums?",
+      "options": {
+        "A": "Effective 1 January 2020; permits 'pay-when-paid' clauses; requires a Payment Response within 90 days and payment within 120 days.",
+        "B": "Effective 28 August 2025 (applying to major public and private construction contracts and subcontracts entered into on or after that date); outlaws 'pay-when-paid' clauses; requires a Payment Response within 30 days of a Payment Claim (stating the admitted sum and clear reasons for any deductions such as Disallowed Cost) and payment of the admitted amount within 60 days.",
+        "C": "Effective 28 August 2025; applies exclusively to private residential contracts and exempts all Government public works.",
+        "D": "Effective 28 August 2025; prohibits deducting Disallowed Cost even where fully reasoned in a Payment Response."
+      },
+      "answer": "B",
+      "explanation": "Hong Kong's SOPL (Cap. 652) took effect on 28 August 2025 for major public and private construction contracts and subcontracts signed on or after that date. It outlaws unfair conditional payment ('pay-when-paid') clauses, mandates a written Payment Response within 30 days of receiving a Payment Claim (explicitly itemising admitted sums and transparent reasons for deductions such as Disallowed Cost), and requires payment of the admitted sum within 60 days.\n💡 中文概念：香港《建造業付款保障條例》（SOPL, Cap. 652）於 2025 年 8 月 28 日生效：禁「先收後付（Pay-when-paid）」、收 Payment Claim 後 30 日內出 Payment Response（列明扣減理據）、60 日內付已承認金額。",
+      "reference": "Hong Kong Construction Industry Security of Payment Ordinance (SOPL, Cap. 652 — Effective 28 August 2025)"
+    },
+    {
+      "id": "COMM-033",
+      "categoryId": "commercial-nec4",
+      "question": "Under Hong Kong's Security of Payment Ordinance (SOPL, Cap. 652), what two statutory enforcement remedies protect a claiming contractor or subcontractor when a payment dispute arises or an admitted/adjudicated sum goes unpaid?",
+      "options": {
+        "A": "The claimant must wait until final account after Defects Certificate before commencing High Court litigation, and may never slow down site works.",
+        "B": "The claimant may initiate rapid statutory Adjudication within 28 days of a payment dispute arising, and if the paying party fails to pay an admitted or adjudicated sum on time, the claimant holds a statutory right to suspend or slow down the works.",
+        "C": "The claimant may unilaterally seize the Client's public highway land without court order.",
+        "D": "Adjudication under SOPL takes a minimum of 18 months and is non-binding."
+      },
+      "answer": "B",
+      "explanation": "SOPL (Cap. 652) gives real teeth to payment security across the Hong Kong supply chain: payment disputes can be referred to rapid statutory Adjudication within 28 days, and—crucially—if an admitted sum or adjudicator's determination remains unpaid past its due date, the claiming contractor/subcontractor gains a statutory right to suspend or reduce the rate of progress of the works (after serving proper notice) without being in breach of contract.\n💡 中文概念：SOPL（Cap. 652）兩大法定追討武器：付款爭議可於 28 日內啟動快速審裁（Adjudication）；若欠款方逾期唔找數，承建商／分判商有法定權利減慢進度或停工（Suspend / Slow down works）。",
+      "reference": "Hong Kong SOPL (Cap. 652) — 28-day Statutory Adjudication & Right to Suspend/Slow Down Works"
     },
     {
       "id": "HSW-001",
@@ -796,6 +1062,76 @@
       "reference": "Cap. 59AE — Live Sewer Entry Isolation, Gas Monitoring & Engulfment Controls"
     },
     {
+      "id": "HSW-019",
+      "categoryId": "health-safety",
+      "question": "Under the Development Bureau's (DEVB) mandatory Smart Site Safety System (4S) policy for Hong Kong public works, what role does the Centralized Management Platform play, and what remains the non-negotiable statutory safety baseline for confined spaces?",
+      "options": {
+        "A": "The Centralized Management Platform integrates real-time site safety telemetry (confined-space gas monitors, AI CCTV danger-zone alerts, worker smartwatches) for proactive intervention; however, technology is an aid only—Cap. 59AE standalone personal gas detectors, forced ventilation, Permits-to-Work, and a physical Standby Person remain the mandatory statutory baseline.",
+        "B": "The Centralized Management Platform replaces the Safety Officer and removes the legal need for Cap. 59AE Permits-to-Work.",
+        "C": "4S is optional on Government sewerage contracts and monitors only tower cranes.",
+        "D": "Once worker smartwatches are linked to the 4S platform, gas testing before shaft entry is no longer required."
+      },
+      "answer": "A",
+      "explanation": "DEVB mandates 4S across public works to elevate real-time hazard visibility via a Centralized Management Platform uniting gas sensors, AI CCTV zone alerts, and wearable smartwatches. Yet any wireless platform can suffer dead zones or outages, so statutory Cap. 59AE controls—standalone audible/visual personal gas detectors, ventilation, DCP Permits-to-Work, and an entrance Standby Person—remain absolute baselines.",
+      "reference": "DEVB Mandatory 4S Policy (Centralized Management Platform) & Cap. 59AE Baseline"
+    },
+    {
+      "id": "HSW-020",
+      "categoryId": "health-safety",
+      "question": "Which set of leadership behaviours best builds a genuinely 'Proactive Safety Culture' on a congested village sewerage project rather than a reactive, tick-box safety regime?",
+      "options": {
+        "A": "Rely solely on punitive fines after an accident happens and never walk the site personally.",
+        "B": "Leave all safety leadership solely to the Contractor's junior Safety Officer while engineering staff focus exclusively on progress.",
+        "C": "Hide minor near-misses so monthly safety statistics look zero-incident on paper.",
+        "D": "Lead by example on site PPE/discipline, conduct weekly Safety Walks listening to frontline practical constraints, foster no-blame Near-miss Reporting, give positive recognition at SSEMC meetings, and prioritise engineering controls (e.g. remote electric wheelbarrows and 4S)."
+      },
+      "answer": "D",
+      "explanation": "A Proactive Safety Culture focuses on preventing harm before injury occurs: visible leadership by example, regular Safety Walks that engage operatives on practical site bottlenecks, psychological safety via no-blame Near-miss Reporting, positive reinforcement at Site Safety and Environmental Management Committee (SSEMC) meetings, and engineering solutions that remove risk at source.",
+      "reference": "Proactive Safety Culture — Safety Walks, No-blame Near-miss Reporting & SSEMC"
+    },
+    {
+      "id": "HSW-021",
+      "categoryId": "health-safety",
+      "question": "On Hong Kong civil sites employing a multicultural, multilingual frontline workforce (Cantonese, Nepali, English, and other backgrounds), how should Diversity & Inclusion (D&I—ICE Attribute 6) be practically embedded into daily site safety?",
+      "options": {
+        "A": "Deliver all safety briefings exclusively in rapid technical English to save time.",
+        "B": "Group ethnic-minority workers exclusively onto lower-visibility night shifts without supervisor interaction.",
+        "C": "Provide multilingual/bilingual briefings and clear visual safety signage/pictograms, ensure inclusive two-way listening so every operative feels respected and safe to raise hazards, and verify comprehension before high-risk tasks.",
+        "D": "Treat D&I purely as a head-office HR recruitment policy with no relevance to construction sites."
+      },
+      "answer": "C",
+      "explanation": "On site, Diversity & Inclusion is directly linked to life safety. Language barriers and hierarchical intimidation silence vital hazard warnings. Providing bilingual/multilingual toolbox talks, intuitive visual pictograms/signage, and respectful, inclusive listening ensures every operative understands controls and feels empowered to speak up.",
+      "reference": "ICE Attribute 6 (Interpersonal Skills / Diversity & Inclusion) — Inclusive Site Safety"
+    },
+    {
+      "id": "HSW-022",
+      "categoryId": "health-safety",
+      "question": "A frontline operative nearly slips on spilled bentonite slurry beside a deep shaft barrier and proactively reports the near-miss to you. Under a Proactive Safety Culture, how should you respond?",
+      "options": {
+        "A": "Issue a formal disciplinary warning to the operative for walking carelessly so others stay alert.",
+        "B": "Ignore the report because slurry spills are unavoidable during pipe jacking.",
+        "C": "Tell the operative not to log it in the safety register because no injury occurred.",
+        "D": "Thank the operative publicly/positively (reinforcing no-blame Near-miss Reporting), immediately arrange cleaning and root-cause engineering/housekeeping controls (slurry containment bunding & anti-slip mats), share the lesson across gangs, and highlight the proactive report positively at the SSEMC."
+      },
+      "answer": "D",
+      "explanation": "Punishing near-miss reporters drives hazards underground until a fatal accident happens. Embracing no-blame Near-miss Reporting—fixing the physical root cause (slurry containment/anti-slip matting), sharing the learning, and positively recognising the worker at SSEMC—turns frontline eyes into the strongest early-warning safety network.",
+      "reference": "Proactive Safety Culture — No-blame Near-miss Reporting & SSEMC Recognition"
+    },
+    {
+      "id": "HSW-023",
+      "categoryId": "health-safety",
+      "question": "While operating 4S AI CCTV danger-zone alerts around a crane lifting area, why must engineers recognise the technical limitations of AI safety monitoring?",
+      "options": {
+        "A": "AI CCTV has 100% accuracy in all lighting, rain, and obstructed angles, so physical banksmen and barricades are obsolete.",
+        "B": "AI CCTV can suffer from blind spots, rain/glare interference, false alarms, or connectivity lag—therefore it must act strictly as a supplementary alert layer alongside physical barricades, trained banksmen, statutory lifting checks, and human supervision.",
+        "C": "AI CCTV automatically halts crane engines mechanically whenever anyone steps within 10 metres.",
+        "D": "If an accident occurs while AI CCTV is switched on, legal liability shifts entirely to the camera vendor."
+      },
+      "answer": "B",
+      "explanation": "Understanding technological limits is core to Engineering Judgement: AI vision systems are susceptible to occlusion, heavy rain, false positives (alert fatigue), and latency. Physical exclusion barriers, competent banksmen, statutory Cap. 59I/59J inspections, and active human supervision remain essential, with accountability staying with the engineering team.",
+      "reference": "DEVB 4S AI CCTV Limitations & Engineering Judgement in Safety Supervision"
+    },
+    {
       "id": "SUST-001",
       "categoryId": "sustainability-climate",
       "question": "When aligning Contract DC/2023/14 (Sheung Shui Heung Village Sewerage System) with the UN Sustainable Development Goals (UNSDGs), which pairing accurately captures retiring village septic tanks and constructing modern foul sewers with compliant site sedimentation tanks?",
@@ -1048,6 +1384,48 @@
       "reference": "ICE Attribute 4 (Sustainable Development) & DC/2023/14 Sustainability Integration"
     },
     {
+      "id": "SUST-019",
+      "categoryId": "sustainability-climate",
+      "question": "How does Value Engineering (Value = Function / Whole-life Cost) directly reinforce whole-life sustainability on DC/2023/14's SPSSPS Option 3 alignment?",
+      "options": {
+        "A": "By substituting cheaper, thinner, non-compliant pipes that require replacement every 10 years.",
+        "B": "By cancelling all site sedimentation tanks to save pumping electricity.",
+        "C": "By consolidating the alignment into a single continuous drive that cuts deep manholes from 3 down to 1 (SSH308b), eliminating multiple deep shafts, substantially lowering embodied concrete/steel/spoil carbon, and preserving mature trees—delivering simultaneous environmental, programme, and whole-life cost gains.",
+        "D": "Value Engineering always conflicts with sustainability because green solutions are invariably more expensive."
+      },
+      "answer": "C",
+      "explanation": "When measured over whole-life cost and carbon, Value Engineering and Sustainability strongly align: SPSSPS Option 3 eliminated two deep manholes and multiple shafts, simultaneously reducing capital cost, embodied concrete/steel carbon, haulage emissions, and arboricultural loss while keeping full hydraulic function and safeguarding the Key Date.",
+      "reference": "Value Engineering & Whole-life Carbon — DC/2023/14 SPSSPS Option 3"
+    },
+    {
+      "id": "SUST-020",
+      "categoryId": "sustainability-climate",
+      "question": "Under 2026 ICE President Julie Wood's core themes (Systems Thinking, Engineering Judgement, and Better Decision-Making), how should infrastructure options be evaluated beyond lowest upfront capital price?",
+      "options": {
+        "A": "Select whichever option has the lowest tender capital price regardless of operational energy or climate vulnerability.",
+        "B": "Defer climate resilience considerations until after the Defects Date.",
+        "C": "Focus solely on architectural aesthetics while ignoring operational maintainability.",
+        "D": "Evaluate options holistically across whole-life cost, climate resilience (adaptation & carbon mitigation), biodiversity/tree preservation, and long-term social value to local communities."
+      },
+      "answer": "D",
+      "explanation": "Julie Wood's 2026 presidential theme urges civil engineers to elevate decision-making beyond narrow first-cost metrics—weighing whole-life asset performance, climate resilience, carbon impact, and social value for the communities served by the infrastructure.",
+      "reference": "ICE 162nd President Julie Wood (2026) — Better Decision-Making & Social Value"
+    },
+    {
+      "id": "SUST-021",
+      "categoryId": "sustainability-climate",
+      "question": "When communicating environmental and sustainability trade-offs of a village sewerage project to local residents or councillors, which approach best reflects balanced professional judgement?",
+      "options": {
+        "A": "Claim that construction will cause zero noise, zero dust, and zero traffic inconvenience.",
+        "B": "Honestly acknowledge short-term construction disruption (narrow-lane closures, plant noise) while explaining concrete mitigations (electric wheelbarrows, solar CCTV, acoustic barriers, steel decking) and clearly articulating the lasting public-health and river-water quality benefits.",
+        "C": "Avoid mentioning environmental benefits because residents only care about immediate parking.",
+        "D": "Cite raw Colebrook-White equations and Cap. 358 sub-clauses without plain-English explanation."
+      },
+      "answer": "B",
+      "explanation": "Credible engineering communication never hides behind one-sided spin. Candidly acknowledging short-term disruption, detailing tangible green/quiet mitigations, and framing the permanent gains (eliminating overflowing septic tanks and protecting local streams) builds genuine community trust.",
+      "reference": "Balanced Sustainability Trade-offs & Stakeholder Communication"
+    },
+    {
       "id": "ETH-001",
       "categoryId": "management-ethics",
       "question": "Under Hong Kong Construction Standard CS1 (Testing Concrete), when a ready-mixed concrete truck arrives to cast a deep manhole base slab, which critical details must be verified on the Delivery Ticket before discharge?",
@@ -1298,6 +1676,188 @@
       "answer": "C",
       "explanation": "Significant ponding (25% diameter) breaks self-cleansing velocity (< 0.7 m/s), causing chronic grit build-up, blockage, and H2S generation, and fails DSD handover criteria. Concealing footage would violate ICE Integrity; the proper path is Supervisor Defect notification (Clause 43), root-cause investigation, Contractor-funded rectification (Disallowed Cost), and full re-testing by Air Test and CCTV before handover.",
       "reference": "DSD Handover CCTV Criteria, NEC4 Clause 43 & ICE Code of Conduct"
+    },
+    {
+      "id": "ETH-019",
+      "categoryId": "management-ethics",
+      "question": "Who takes office as the 162nd President of the Institution of Civil Engineers (ICE) in November 2026, and what are the three core pillars of her presidential theme?",
+      "options": {
+        "A": "Focusing solely on lowest-price competitive tendering to reduce capital expenditure.",
+        "B": "Julie Wood — advocating full replacement of human engineers with autonomous generative AI.",
+        "C": "A policy limited strictly to high-speed rail standardisation in England with no relevance to water or Hong Kong.",
+        "D": "Julie Wood — championing Systems Thinking, Engineering Judgement, and Better Decision-Making across whole-life, socially valuable, climate-resilient infrastructure."
+      },
+      "answer": "D",
+      "explanation": "Awareness of current ICE leadership and direction demonstrates active institutional engagement at CPR. Julie Wood (162nd ICE President, taking office November 2026) centres her theme on Systems Thinking, Engineering Judgement, and Better Decision-Making—urging engineers to look beyond isolated technical fixes toward whole-life value, social impact, and climate resilience.",
+      "reference": "ICE 162nd President Julie Wood (November 2026) — Presidential Theme"
+    },
+    {
+      "id": "ETH-020",
+      "categoryId": "management-ethics",
+      "question": "In the comprehensive six-pillar summary of the ICE Code of Professional Conduct, alongside Integrity, Public Health/Safety/Welfare, Environment & Sustainability, Competence, and CPD, what is the sixth core pillar?",
+      "options": {
+        "A": "Commercial Confidentiality over Public Safety.",
+        "B": "Maximising Contractor Gain Share on Target Contracts.",
+        "C": "Guaranteeing Fit-for-Purpose Design Outcomes.",
+        "D": "Upholding the Reputation and Dignity of the Civil Engineering Profession."
+      },
+      "answer": "D",
+      "explanation": "Alongside Integrity, Public Health/Safety/Welfare, Environment & Sustainability, Competence, and lifelong CPD, every ICE member has an express duty to Uphold the Reputation of the Profession—acting with honesty, fairness, courtesy, and respect in both technical work and public conduct so society maintains trust in civil engineers.",
+      "reference": "ICE Rules of Professional Conduct — Six Core Pillars (Upholding Reputation)"
+    },
+    {
+      "id": "ETH-021",
+      "categoryId": "management-ethics",
+      "question": "How does an ICE Chartered Engineer demonstrate Diversity & Inclusion (D&I—Attribute 6) in everyday site leadership and stakeholder management in Hong Kong?",
+      "options": {
+        "A": "Create an inclusive, respectful environment across diverse ages, genders, and ethnic/language backgrounds (Cantonese, Nepali, English)—using multilingual/visual communication tools and actively valuing frontline operative insights during safety walks and briefings.",
+        "B": "Treat everyone identically by communicating solely in written English memos regardless of language proficiency.",
+        "C": "Restrict leadership discussions solely to senior managers to avoid differing perspectives.",
+        "D": "Consider D&I satisfied simply by pinning a corporate poster on the site canteen wall."
+      },
+      "answer": "A",
+      "explanation": "Meaningful D&I goes far beyond passive posters: actively removing language and cultural barriers (visual signage, bilingual briefings), fostering respectful two-way dialogue with diverse site crews, and welcoming varied perspectives improves both team morale and real-world engineering and safety outcomes.",
+      "reference": "ICE Attribute 6 (Interpersonal Skills & Diversity & Inclusion)"
+    },
+    {
+      "id": "ETH-022",
+      "categoryId": "management-ethics",
+      "question": "During a tense site inspection, the Contractor's Site Agent vehemently disagrees with your refusal to sign off a non-compliant bedding layer in front of a gang of operatives. What is the most effective conflict-management approach?",
+      "options": {
+        "A": "Argue loudly back in front of the workers to assert your authority as Resident Site Staff.",
+        "B": "Walk off site permanently and refuse any future meetings with the Site Agent.",
+        "C": "Back down and sign the inspection form to preserve personal harmony with the Site Agent.",
+        "D": "Attack the problem, not the person: step aside privately away from the workforce, anchor the discussion in objective evidence (Contract Scope, DSD specification, GI, Site Diary), explore a constructive win-win technical fix, and if deadlocked, document objectively under NEC4 and escalate calmly to the RE."
+      },
+      "answer": "D",
+      "explanation": "Professional conflict resolution separates people from technical issues: never argue publicly in front of site gangs (which destroys dignity and site discipline), ground every point in objective contractual/technical facts (Scope, DSD specs, Site Diaries), search for practical compliant solutions, and log/escalate calmly to the RE under NEC4 if an impasse remains.\n💡 中文概念：同 Site Agent 分歧處理原則——對事唔對人、切忌喺工人面前爭拗、回到客觀證據（Scope / DSD 規格 / GI / Site Diary）搵雙贏方案，僵局時按 NEC4 記錄並冷靜上報 RE。",
+      "reference": "ICE Attribute 6 (Conflict Management) & NEC4 Collaborative Resolution"
+    },
+    {
+      "id": "ETH-023",
+      "categoryId": "management-ethics",
+      "question": "When adopting Artificial Intelligence (AI) tools as an engineering co-pilot (such as drafting technical summaries or running automated checks), which trio of key AI risks must a Chartered Engineer actively manage?",
+      "options": {
+        "A": "AI Hallucination (fabricating plausible-sounding false clauses, standards, or figures), data/algorithmic bias, and client/commercial confidentiality breaches (never pasting sensitive client/contract data into unapproved public AI platforms).",
+        "B": "Only electricity consumption, monitor brightness, and keyboard wear.",
+        "C": "AI models cannot make factual mistakes on NEC4 clauses, so confidentiality is the only risk.",
+        "D": "AI tools are strictly banned across all civil engineering offices under ICE rules."
+      },
+      "answer": "A",
+      "explanation": "ICE supports responsible digital innovation while requiring sharp risk awareness: AI can confidently hallucinate non-existent NEC4 sub-clauses or wrong design parameters, propagate biased training data, and expose confidential client/tender/personal information if uploaded to public consumer AI tools without enterprise data-governance safeguards.",
+      "reference": "ICE AI Ethics & Governance — Hallucination, Data Bias & Confidentiality"
+    },
+    {
+      "id": "ETH-024",
+      "categoryId": "management-ethics",
+      "question": "If an engineer uses an AI tool to help draft a hydraulic check, risk assessment, or NEC4 CE assessment and signs it off, where does legal and professional accountability lie under the ICE Code of Conduct?",
+      "options": {
+        "A": "Accountability transfers automatically to the AI software developer.",
+        "B": "Accountability is split 50/50 between the engineer and the Client's IT department.",
+        "C": "Full legal and professional accountability rests ALWAYS and EXCLUSIVELY with the signing engineer; therefore, every AI-assisted output must undergo rigorous independent human verification before issue.",
+        "D": "No one is accountable if the output is labelled 'AI-assisted draft'."
+      },
+      "answer": "C",
+      "explanation": "AI is strictly a co-pilot—never a substitute for Engineering Judgement. Under both tort/contract law and the ICE Code of Conduct (Integrity & Competence), the Chartered Engineer who signs off a calculation, instruction, or report bears 100% personal professional and legal responsibility, making Independent Verification non-negotiable.\n💡 中文概念：AI 只係 Co-pilot（有幻覺、偏差及保密風險）；根據 ICE 操守，法律同專業責任永遠歸於簽名嘅工程師本人，所有 AI 輸出必須經獨立人工複核（Independent Verification）。",
+      "reference": "ICE Code of Conduct — Professional Accountability & Independent Verification of AI"
+    },
+    {
+      "id": "ETH-025",
+      "categoryId": "management-ethics",
+      "question": "ICE Reviewers frequently ask: 'Once you achieve CEng MICE, how will you give back to the Institution and the civil engineering profession?' Which plan best reflects meaningful post-Chartership contribution?",
+      "options": {
+        "A": "Stop attending ICE events and end formal CPD once the certificate arrives.",
+        "B": "Serve as a Mentor, Delegated Engineer (DE), or Supervising Civil Engineer (SCE) guiding graduates through IPD/CPR, share practical NEC4, trenchless, and digital lessons through ICE Hong Kong Association (ICE HKA) seminars, and volunteer in secondary-school STEM outreach.",
+        "C": "Focus exclusively on private commercial profit without supporting graduate training.",
+        "D": "Advise graduates to memorise past papers without developing real site judgement."
+      },
+      "answer": "B",
+      "explanation": "Achieving CEng MICE marks the start of broader professional leadership: nurturing the next generation as a Mentor, Delegated Engineer (DE), or Supervising Civil Engineer (SCE) for IPD/CPR trainees, contributing technical lessons (NEC4 Option C, pipe jacking, 4S/CDE) to ICE HKA knowledge-sharing events, and inspiring future engineers through STEM outreach in schools.",
+      "reference": "ICE Membership Commitment — Mentoring (DE/SCE), ICE HKA & STEM Outreach"
+    },
+    {
+      "id": "ETH-026",
+      "categoryId": "management-ethics",
+      "question": "In the 90-minute ICE CPR Communication Task (written exercise), what is the recommended golden time allocation and target word count to deliver a sharp, well-structured response?",
+      "options": {
+        "A": "Start writing immediately for 90 minutes without planning, aiming for at least 2,000 words.",
+        "B": "45 minutes planning and 45 minutes writing bullet-point notes with zero proofreading.",
+        "C": "10 minutes dissecting the brief and outlining (Audience, Format, Tone) → 65 minutes focused writing (target ~600–750 words) → 15 minutes proofreading for clarity, tone, grammar, and completeness.",
+        "D": "Write a 200-word summary in 20 minutes and submit 70 minutes early."
+      },
+      "answer": "C",
+      "explanation": "Strong Communication Task performance comes from disciplined pacing: invest 10 minutes upfront identifying Audience, Format (letter/email/briefing/article), and Tone before drafting; spend 65 minutes writing ~600–750 crisp, well-balanced words; and reserve 15 minutes to proofread British English clarity, tone, structure, and sign-off.\n💡 中文概念：90 分鐘筆試黃金時間分配：10 分鐘審題列大綱（Audience / Format / Tone）→ 65 分鐘寫作（約 600–750 字）→ 15 分鐘覆核。",
+      "reference": "ICE CPR Communication Task (90-minute Written Exercise) — Time Management"
+    },
+    {
+      "id": "ETH-027",
+      "categoryId": "management-ethics",
+      "question": "Which four-paragraph structure provides the strongest blueprint for an ICE CPR Communication Task addressed to concerned residents or a District Councillor about local sewerage works?",
+      "options": {
+        "A": "(1) Introduction & Empathy (~100 words acknowledging concerns), (2) Context & Long-term Benefits (~250 words in plain everyday language), (3) Addressing Concerns & Balanced Trade-offs (~250 words honestly acknowledging disruption + concrete mitigations), (4) Conclusion & Concrete Call to Action (~100 words e.g. proposing a Joint Site Walk and providing a 24-hour hotline).",
+        "B": "(1) Legal disclaimer, (2) Full hydraulic calculation appendix, (3) List of NEC4 penalty clauses, (4) Abrupt ending.",
+        "C": "Four paragraphs praising only the contractor's speed without acknowledging any inconvenience.",
+        "D": "A single continuous 750-word paragraph containing no headings, salutation, or next steps."
+      },
+      "answer": "A",
+      "explanation": "The four-paragraph blueprint hits every ICE Communication Task criterion effortlessly: opening with genuine empathy (~100 words), explaining purpose and long-term community benefits in accessible language (~250 words), addressing specific worries candidly with balanced trade-offs and concrete mitigations (~250 words), and closing with an actionable next step such as a Joint Site Walk and 24-hour enquiry hotline (~100 words).",
+      "reference": "ICE CPR Communication Task — 4-Paragraph Golden Structure"
+    },
+    {
+      "id": "ETH-028",
+      "categoryId": "management-ethics",
+      "question": "[Communication Task Pitfall 1] When writing a Communication Task letter to a village resident or District Councillor explaining why a new foul sewer is sized and aligned a certain way, which mistake will lose major marks?",
+      "options": {
+        "A": "Translating technical choices into clear everyday impacts such as preventing summer odours and storm overflows.",
+        "B": "Dumping dense technical jargon and mathematical equations (e.g. 'Colebrook-White ks = 1.5 mm, Peaking Factor = 8, SDR 17 ring deflection') onto a non-technical lay audience.",
+        "C": "Using concise, polite, empathetic British English sentences.",
+        "D": "Structuring key mitigation measures cleanly so a busy reader can scan them easily."
+      },
+      "answer": "B",
+      "explanation": "The Communication Task specifically assesses your ability to adapt complex civil engineering to a non-technical audience. Throwing formulas like Colebrook-White or raw pipe SDR codes at residents or politicians alienates the reader and signals poor audience awareness—always translate engineering into everyday public benefits and practical impacts.",
+      "reference": "ICE CPR Communication Task — Audience & Tone Adaptation"
+    },
+    {
+      "id": "ETH-029",
+      "categoryId": "management-ethics",
+      "question": "[Communication Task Pitfall 2] When responding in the Communication Task to public objections over temporary road closures and construction noise, why does a one-sided response claiming 'everything is purely beneficial' score poorly?",
+      "options": {
+        "A": "Because ICE examiners test balanced professional judgement—failing to honestly acknowledge short-term disruption and trade-offs destroys credibility; a passing script validates inconvenience candidly and pairs each concern with tangible mitigations (e.g. quiet electric plant, steel decking, phased TTA).",
+        "B": "Because engineers are expected to tell residents to relocate during construction.",
+        "C": "Because examiners want the writer to cancel the project in paragraph 3.",
+        "D": "Because mentioning mitigations wastes word count."
+      },
+      "answer": "A",
+      "explanation": "A hallmark of Chartered communication is balanced objectivity rather than corporate spin. Honestly recognising short-term pain (traffic diversion, noise, restricted access), explaining why alternative options were less viable, and committing to specific on-site mitigations demonstrates empathy, integrity, and credibility.",
+      "reference": "ICE CPR Communication Task — Balanced Trade-offs & Credibility"
+    },
+    {
+      "id": "ETH-030",
+      "categoryId": "management-ethics",
+      "question": "[Communication Task Pitfall 3] After writing strong body paragraphs for a letter to a Village Representative in the ICE CPR Communication Task, which structural omission still undermines the submission?",
+      "options": {
+        "A": "Including a polite greeting and clear subject line.",
+        "B": "Omitting the appropriate salutation, formal sign-off/role title, or a concrete Call to Action (such as inviting them to a Joint Site Walk and providing a dedicated 24-hour liaison hotline).",
+        "C": "Keeping the total word count around 650–700 words.",
+        "D": "Reserving 15 minutes at the end to proofread spelling and tone."
+      },
+      "answer": "B",
+      "explanation": "Format authenticity and actionable closure matter in the Communication Task: always match the requested format (proper salutation, subject line if letter/email, formal sign-off with title) and finish with concrete next steps—such as proposing a Joint Site Walk next week and listing a 24-hour community hotline.",
+      "reference": "ICE CPR Communication Task — Format Completeness & Concrete Call to Action"
+    },
+    {
+      "id": "ETH-031",
+      "categoryId": "management-ethics",
+      "question": "Combining commercial ethics, NEC4 Option C, and Hong Kong's Security of Payment Ordinance (SOPL, Cap. 652), how should a Project Manager handle a monthly Payment Claim containing both genuine substantiated Defined Cost and HK$800,000 of unverified off-site materials?",
+      "options": {
+        "A": "Withhold the entire monthly payment in silence beyond 30 days until the Contractor removes the HK$800,000 item.",
+        "B": "Certify the unverified HK$800,000 anyway to avoid a SOPL Adjudication.",
+        "C": "Issue a formal Payment Response strictly within 30 days under SOPL (Cap. 652), certifying and paying the substantiated Defined Cost within 60 days while transparently stating clear contractual reasons (missing accounts/records or unfulfilled Vesting Certificate & insurance conditions) for excluding the HK$800,000.",
+        "D": "Pay the HK$800,000 privately off the books and adjust it informally next quarter."
+      },
+      "answer": "C",
+      "explanation": "This integrates NEC4 Option C, ICE Integrity, and Hong Kong's SOPL (Cap. 652): never hold back legitimate admitted sums in silence (which breaches SOPL's 30-day response / 60-day payment duties and risks 28-day Adjudication or lawful work suspension), yet never compromise public-fund probity by paying unverified or unvested items—issue a timely, transparent Payment Response itemising admitted sums and exact contractual grounds for every deduction.\n💡 中文概念：結合 NEC4 Option C 與香港 SOPL（Cap. 652）——必須於 30 日內發清晰 Payment Response，60 日內照付已核實有單據嘅 Defined Cost，同時列明合約理據剔除未核實／未符合 Vesting Certificate 條件嘅項目。",
+      "reference": "Hong Kong SOPL (Cap. 652 — 30-day Response / 60-day Payment), NEC4 Option C & ICE Integrity"
     }
   ]
 }
