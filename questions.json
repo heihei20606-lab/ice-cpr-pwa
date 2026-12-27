@@ -1,5 +1,5 @@
 {
-  "version": "5.0.0",
+  "version": "6.0.0",
   "updatedAt": "2026-12-27",
   "categories": [
     {
@@ -416,6 +416,146 @@
       "answer": "A",
       "explanation": "Supplementary cementitious materials (GGBS/PFA) substantially reduce Portland cement clinker carbon and improve long-term chemical durability in aggressive ground/sewerage environments, at the trade-off of slower early strength development (affecting cold-weather striking times and curing). For steelwork and rebar, specifying high-recycled Electric Arc Furnace (EAF) steel alongside lean structural optimisation achieves major carbon cuts without sacrificing durability.",
       "reference": "ICE Low Carbon Concrete Routemap, BS 8500 / EN 197-1 & Low-Carbon Steel Specification"
+    },
+    {
+      "id": "TECH-028",
+      "categoryId": "technical-drainage",
+      "question": "How does the water-cement ratio (w/c ratio) govern concrete compressive strength, durability, and workability, and why is unauthorised water addition at the pour site strictly prohibited?",
+      "options": {
+        "A": "Water-cement ratio influences workability only during the first 10 minutes and plays no role in hardened durability.",
+        "B": "A higher w/c ratio increases both compressive strength and durability while reducing shrinkage.",
+        "C": "Adding water on site affects only surface colour and has zero impact on 28-day compressive strength or permeability.",
+        "D": "A lower w/c ratio reduces capillary porosity—increasing compressive strength and durability (impermeability)—but lowers fresh workability; adding water on site raises the w/c ratio, sharply weakening concrete, increasing drying shrinkage cracking, and allowing water/chloride ingress (workability must instead be adjusted with approved superplasticisers/admixtures)."
+      },
+      "answer": "D",
+      "explanation": "By Abrams' Law, compressive strength and durability are inversely related to the w/c ratio: excess water beyond what cement needs for hydration leaves interconnected capillary pores upon evaporation, cutting strength and accelerating carbonation/chloride corrosion of rebar. Where higher workability is needed for congested rebar, use an approved plasticiser/superplasticiser rather than adding site water.\n💡 中文概念：水灰比越低、毛細孔隙越少，混凝土抗壓強度及耐久性越高，但工作度（Workability）較低；工地私自加水會拉高水灰比，引致強度急跌、收縮開裂及滲水銹蝕鋼筋。",
+      "reference": "Concrete Technology — Water-Cement Ratio (Abrams' Law) & Hong Kong CS1"
+    },
+    {
+      "id": "TECH-029",
+      "categoryId": "technical-drainage",
+      "question": "During hot weather concreting in Hong Kong, a ready-mixed concrete truck arrives on site with fresh concrete temperature exceeding the typical specification limit (around 30–32 °C). What are the engineering risks and correct site responses?",
+      "options": {
+        "A": "Hot weather concreting limits apply only when ambient air temperature exceeds 45 °C.",
+        "B": "Higher concrete arrival temperatures always improve long-term 28-day strength and eliminate curing requirements.",
+        "C": "Proceed with pouring immediately and hose cold tap water straight into the revolving drum to cool the mix down.",
+        "D": "Risks include accelerated cement hydration, rapid slump loss/premature initial set (cold joints and honeycombing), and elevated thermal/plastic shrinkage cracking; reject non-compliant loads and mitigate via chilled mixing water or flaked ice, shaded aggregates, night/early-morning pours, approved set-retarding admixtures (retarders), and immediate moist curing."
+      },
+      "answer": "D",
+      "explanation": "Exceeding the fresh concrete temperature ceiling (typically 30–32 °C in Hong Kong) accelerates hydration, causing rapid workability loss, cold joints, poor compaction, lower ultimate 28-day strength, and severe plastic/thermal shrinkage cracking. Over-temperature trucks must be rejected; proactive controls include chilled water/ice at the batching plant, retarders, cooled/shaded aggregates, pouring in cooler hours, and prompt curing.",
+      "reference": "Hong Kong General Specification for Civil Engineering Works (GS) — Hot Weather Concreting (30–32 °C Limit)"
+    },
+    {
+      "id": "TECH-030",
+      "categoryId": "technical-drainage",
+      "question": "While reviewing monthly HOKLAS concrete cube test statistics, you notice the Standard Deviation (SD) has jumped sharply even though the average (mean) cube strength still appears above the specified grade. Why is this a serious quality warning?",
+      "options": {
+        "A": "A higher Standard Deviation is desirable because it shows a wider range of concrete grades was supplied.",
+        "B": "Standard Deviation has no mathematical relationship with Characteristic Strength; only the single highest cube result matters.",
+        "C": "A high Standard Deviation indicates inconsistent batching, sampling, compaction, or curing control; because Characteristic Strength (fck = mean − k × SD) drops as variability rises, the concrete can still fail statistical compliance even when the mean strength looks acceptable.",
+        "D": "Standard Deviation applies only to steel tensile tests and is never calculated for concrete cubes."
+      },
+      "answer": "C",
+      "explanation": "Concrete compliance under CS1 / BS EN 206 is defined by Characteristic Strength (where at most 5% of results may fall below the specified grade: fck = fm − 1.64 × SD). A sudden surge in Standard Deviation exposes loss of process control—inconsistent batching plant w/c ratio, poor cube making, or faulty curing tank temperature—putting structural reliability at risk despite a seemingly healthy mean.\n💡 中文概念：特徵強度（Characteristic Strength）= 平均強度 − k × 標準差（SD）；標準差急升代表拌合、取樣或養護極不穩定，就算平均數看似達標，特徵強度依然可能不合格。",
+      "reference": "Hong Kong CS1 / BS EN 206 — Concrete Cube Strength Standard Deviation & Characteristic Strength"
+    },
+    {
+      "id": "TECH-031",
+      "categoryId": "technical-drainage",
+      "question": "In reinforced concrete structural design (Eurocode 2 / Hong Kong Code of Practice for Structural Use of Concrete), how do Ultimate Limit State (ULS) and Serviceability Limit State (SLS) differ, and what typical maximum crack-width limits apply to normal versus water-retaining/sewerage structures?",
+      "options": {
+        "A": "Water-retaining sewage structures permit wider cracks (up to 1.0 mm) than dry office beams so concrete can breathe.",
+        "B": "ULS controls surface appearance and crack width only, whereas SLS checks against catastrophic structural collapse.",
+        "C": "ULS governs structural safety against collapse/rupture under factored loads; SLS governs everyday functionality, durability, deflection, and cracking under service loads—typical max crack width is ~0.3 mm for normal reinforced concrete structures, tightened to ~0.1–0.2 mm for water-retaining/sewerage structures (e.g. deep manholes and wet wells) to prevent rebar corrosion and leakage.",
+        "D": "SLS checks are optional once ULS bending and shear resistance have been satisfied."
+      },
+      "answer": "C",
+      "explanation": "ULS ensures life safety and structural stability (preventing collapse, overturning, or rupture), whereas SLS ensures the asset remains durable, watertight, and serviceable in normal use (controlling deflection, vibration, and crack width). In aggressive wet/sewerage structures (BS EN 1992-3), crack widths are tightly restricted to ~0.1–0.2 mm (vs ~0.3 mm for ordinary structures) to prevent seepage and accelerated reinforcement corrosion.\n💡 中文概念：ULS（承載力極限）防結構倒塌；SLS（正常使用極限）控變形同裂縫——一般結構最大裂縫限約 0.3 mm，蓄水／污水結構須收緊至 0.1–0.2 mm 防漏水及鋼筋銹蝕。",
+      "reference": "Eurocode 2 (BS EN 1992-1-1 & 1992-3) / HK Code of Practice for Structural Use of Concrete — ULS, SLS & Crack Width"
+    },
+    {
+      "id": "TECH-032",
+      "categoryId": "technical-drainage",
+      "question": "In geotechnical design for deep Excavation and Lateral Support (ELS) and slope stability, what do the effective shear strength parameters c' and φ' represent in the Mohr-Coulomb criterion, and which laboratory tests determine them?",
+      "options": {
+        "A": "c' and φ' are measured solely by visual hand-squeezing on site without laboratory testing.",
+        "B": "c' is concrete cover thickness and φ' is rebar diameter, measured using a slump cone.",
+        "C": "c' and φ' apply only to intact granite bedrock and cannot be measured for soils.",
+        "D": "c' is effective cohesion (inter-particle bonding independent of normal stress) and φ' is the effective angle of shearing resistance / internal friction (governing frictional strength under effective normal stress σ'); they are determined in the laboratory using Consolidated Drained/Undrained Triaxial Tests (with pore-water pressure measurement) or Direct Shear Box Tests."
+      },
+      "answer": "D",
+      "explanation": "Effective soil shear strength follows the Mohr-Coulomb equation τ' = c' + σ' tan φ', where c' (effective cohesion) and φ' (effective friction angle) govern active/passive earth pressures on ELS walls and factor of safety against slope failure. Laboratory Triaxial Tests (CD or CU with pore-pressure measurement) and Direct Shear Tests derive c' and φ' from soil samples retrieved during Ground Investigation.\n💡 中文概念：莫爾－庫侖有效抗剪強度 τ' = c' + σ' tan φ'：c' 為有效黏聚力、φ' 為有效內摩擦角，決定 ELS 主動／被動土壓力與斜坡穩定，透過實驗室三軸測試（Triaxial Test）或直剪試驗（Direct Shear Test）測定。",
+      "reference": "GEO Geoguide 1 (Guide to Retaining Wall Design) — Effective Shear Strength (c', φ') & Triaxial / Direct Shear Tests"
+    },
+    {
+      "id": "TECH-033",
+      "categoryId": "technical-drainage",
+      "question": "When designing a braced steel sheet-pile cofferdam (ELS) for a 6–7 m deep pipe-jacking shaft below the groundwater table, what are the two fundamental geotechnical functions of the sheet-pile toe-in (embedment) length below formation level?",
+      "options": {
+        "A": "(1) Mobilising sufficient passive earth pressure below formation level to prevent inward rotational failure / toe kick-out, and (2) lengthening the groundwater seepage flow path around the pile toe to reduce exit hydraulic gradient and prevent hydraulic piping / base boiling failure.",
+        "B": "Purely to make the sheet piles stand upright before the crane releases them, with no hydraulic function.",
+        "C": "To increase active earth pressure pushing inward on the lowest strut layer.",
+        "D": "To eliminate the need for any internal steel struts or walings regardless of excavation depth."
+      },
+      "answer": "A",
+      "explanation": "Adequate toe-in (embedment) depth below final excavation level serves two critical safety functions simultaneously: structurally, it mobilises passive soil resistance in front of the embedded wall to prevent toe kick-out/overturning; hydraulically, it extends the seepage path beneath the toe, dissipating excess hydraulic head so the upward exit gradient stays safely below the critical gradient for piping/boiling.\n💡 中文概念：鋼板樁入土深度（Toe-in）兩大核心功能：① 動員坑底以下被動土壓力防樁腳踢出（Toe Kick-out）；② 延長地下水滲流路徑降滲流坡降，防管湧／水力破壞（Hydraulic Piping）。",
+      "reference": "GEO Publication No. 1/90 (Review of Design Methods for Excavations) — ELS Toe-in, Passive Resistance & Piping"
+    },
+    {
+      "id": "TECH-034",
+      "categoryId": "technical-drainage",
+      "question": "After constructing and backfilling a deep foul sewer inside a sheet-piled trench near existing utilities or village houses, how can extracting the steel sheet piles damage the newly laid sewer or adjacent ground, and what engineering mitigations apply?",
+      "options": {
+        "A": "Pulling out sheet piles leaves open soil voids and induces heavy vibratory disturbance, triggering adjacent ground settlement and differential movement that can crack or misalign the newly laid sewer; mitigations include simultaneous void grouting during extraction or cutting off and leaving the sheet piles permanently in place ('cut and leave in place') near sensitive structures or live sewers.",
+        "B": "Sheet pile extraction always compacts surrounding soil more tightly, improving sewer alignment.",
+        "C": "Using the largest possible high-amplitude vibratory hammer eliminates all ground settlement during extraction.",
+        "D": "Sheet piles should never be cut off because buried steel sheet piles dissolve completely within six months."
+      },
+      "answer": "A",
+      "explanation": "Each extracted sheet pile leaves a void equivalent to its steel section plus soil dragged along the clutches, while vibratory extraction loosens granular backfill and saturated soils—causing surface settlement and shear/bending stress on adjacent sewers or footings. Engineers mitigate this by filling voids via simultaneous grouting during controlled pulling or, in high-risk zones next to live sewers or old village foundations, specifying 'cut and leave in place' below formation/road-base level.\n💡 中文概念：拔除鋼板樁會留低空隙（Void）加劇烈震動，易引致鄰近地層沉降及拉裂新舊污水渠；對策為拔樁同步灌漿填隙，或於極近舊渠／村屋處直接切斷留底（Cut and leave in place）。",
+      "reference": "DC/2023/14 ELS Construction Control — Sheet Pile Extraction Settlement & Cut-and-Leave Mitigation"
+    },
+    {
+      "id": "TECH-035",
+      "categoryId": "technical-drainage",
+      "question": "When specifying an Instrumentation and Monitoring (I&M) layout around a deep ELS shaft and adjacent village buildings, which pairing of geotechnical instruments and their measured parameters is completely accurate?",
+      "options": {
+        "A": "Inclinometer measures groundwater table; Standpipe Piezometer measures building tilt; Tiltmeter measures lateral wall deflection.",
+        "B": "Inclinometer measures subsurface lateral soil/retaining-wall deflection profile with depth; Standpipe Piezometer measures groundwater level / pore-water pressure; Settlement Marker (ground/building) measures vertical settlement; Tiltmeter measures angular tilting/rotation of adjacent structures.",
+        "C": "Settlement Marker measures lateral sheet-pile bending moment; Inclinometer measures concrete cube strength.",
+        "D": "A single Standpipe Piezometer simultaneously measures vertical settlement, lateral wall deflection, and building tilt."
+      },
+      "answer": "B",
+      "explanation": "Selecting the right instrument for each failure mechanism is fundamental to geotechnical AAA monitoring: Inclinometers track lateral movement profiles along the ELS wall or behind it; Standpipe Piezometers monitor groundwater drawdown (preventing consolidation settlement and checking uplift); Settlement Markers survey vertical movement on pavements/buildings; and Tiltmeters detect angular distortion/tilt on sensitive walls and structures.",
+      "reference": "GEO / BD Geotechnical Instrumentation & Monitoring — Inclinometer, Piezometer, Settlement Marker & Tiltmeter"
+    },
+    {
+      "id": "TECH-036",
+      "categoryId": "technical-drainage",
+      "question": "During a pre-excavation Hold Point inspection, you (as Assistant Resident Engineer, ARE) discover that the Contractor's installed steel strut spacing and waling splice detail deviate slightly from the ICE-certified temporary works (ELS) drawings. What is your mandatory response?",
+      "options": {
+        "A": "Approve the minor deviation verbally on site so the Contractor does not lose a day's progress.",
+        "B": "Place the affected excavation/loading works immediately on Hold (stop proceeding), record the as-built deviation, and require the Contractor's Temporary Works Designer (TWD) to review/justify or amend the design and resubmit it to the Independent Checking Engineer (ICE) for formal re-certification before lifting the Hold.",
+        "C": "Recalculate the steel strut yourself on a notepad and countersign the ICE drawing directly.",
+        "D": "Allow excavation to continue to full depth and ask the ICE to check it after backfilling."
+      },
+      "answer": "B",
+      "explanation": "Any unapproved site deviation invalidates the ICE's independent certification and compromises temporary-works safety—and an ARE must never override an ICE certificate verbally or unilaterally (violating both statutory temporary-works control and ICE Competence boundaries). Placing the work on Hold until the TWD assesses the deviation and the ICE formally re-certifies preserves clear legal accountability and site safety.\n💡 中文概念：現場臨時工程搭設同 ICE 核證圖則有任何偏差，ARE 必須立即 Hold 住相關工序，要求 TWD 檢討並交回 ICE 重新核證，絕不可口頭或單方面批准！",
+      "reference": "Hong Kong Temporary Works Governance (TWD / ICE Certification) & ICE Rule 2 (Competence)"
+    },
+    {
+      "id": "TECH-037",
+      "categoryId": "technical-drainage",
+      "question": "Which statement accurately describes both (1) the practical detection limits of electromagnetic utility locators (CAT & Genny) and (2) how Relative Compaction is verified during trench backfill reinstatement?",
+      "options": {
+        "A": "CAT & Genny typically achieves ~1.5–3 m effective depth (subject to soil conductivity, signal congestion, and inability to detect non-metallic PVC/PE/concrete pipes without a sonde), so hand-dug trial pits remain essential; Relative Compaction (%) is calculated by comparing field dry density (via Sand Replacement Test or Nuclear Densometer) against laboratory Maximum Dry Density (MDD) from a Proctor Compaction Test.",
+        "B": "CAT & Genny reliably detects buried plastic PE pipes down to 15 m depth with zero need for trial pits.",
+        "C": "Relative Compaction is measured by comparing concrete slump against groundwater level.",
+        "D": "Proctor Compaction Tests are carried out on site with a hand-held CAT detector."
+      },
+      "answer": "A",
+      "explanation": "Electromagnetic CAT & Genny scanning is typically effective to ~1.5–3 m depth and detects metallic/energised conductors well, but cannot directly locate non-metallic PE/PVC/concrete sewers unless a tracer wire or sonde is inserted—making physical verification via hand-dug trial pits indispensable. For trench backfill QA (e.g. ≥ 95% MDD under HyD XP), field dry density from a Sand Replacement Test or calibrated Nuclear Densometer is divided by laboratory Proctor Test MDD to obtain Relative Compaction (%).\n💡 中文概念：CAT & Genny 有效探深約 1.5–3 m，且測唔到無導線非金屬喉，故必配 Trial Pit；壓實度（Relative Compaction）係用工地密度測試（灌砂法／核子密度儀）對比實驗室 Proctor Test 嘅 MDD 計算。",
+      "reference": "EMSD Cable Detection Guidance (CAT & Genny) & Hong Kong GS / BS 1377 (Proctor, Sand Replacement & Nuclear Densometer)"
     },
     {
       "id": "COMM-001",
@@ -992,6 +1132,48 @@
       "reference": "APM Body of Knowledge / ICE Attribute 2 & 3 — Earned Value Management (CPI, SPI & EAC)"
     },
     {
+      "id": "COMM-042",
+      "categoryId": "commercial-nec4",
+      "question": "In business and infrastructure contracting law, how does an incorporated company differ from an unincorporated business, and how do Integrated and Non-integrated Joint Ventures (JVs) operate on major civil contracts?",
+      "options": {
+        "A": "In a Non-integrated JV, all profits and losses are merged into one shared pool regardless of individual partner performance.",
+        "B": "Unincorporated sole traders enjoy limited liability, while incorporated companies carry unlimited shareholder liability.",
+        "C": "An incorporated (limited) company is a separate legal entity providing limited liability to shareholders, whereas an unincorporated business (sole trader or traditional partnership) exposes owners to unlimited personal liability; in an Integrated JV, partners pool resources/staff and share overall profit and loss jointly, whereas in a Non-integrated JV each partner executes and financially owns a distinct carved-out scope slice.",
+        "D": "Joint Ventures are legally prohibited on Hong Kong Government civil engineering contracts."
+      },
+      "answer": "C",
+      "explanation": "Commercial literacy under ICE Attribute 3 covers corporate structures: incorporation creates a distinct legal personality shielding shareholders' personal assets (limited liability), whereas unincorporated sole traders/partners carry unlimited personal liability for business debts. On mega infrastructure, Integrated JVs combine teams and share total P&L (common where works are tightly intertwined), while Non-integrated JVs divide physical work packages so each partner carries its own P&L while remaining jointly and severally liable to the Client.\n💡 中文概念：有限公司屬獨立法人（有限責任），獨資／合夥則負無限個人責任；Integrated JV 資源融合共擔總盈虧，Non-integrated JV 則各自分段承建並獨立計盈虧（但對業主通常仍負連帶責任）。",
+      "reference": "ICE Attribute 3 (Commercial Ability) — Corporate Structures & Integrated vs Non-integrated JVs"
+    },
+    {
+      "id": "COMM-043",
+      "categoryId": "commercial-nec4",
+      "question": "What is the purpose of Contract Price Fluctuation (CPF) on multi-year Hong Kong public works contracts, which body publishes the official price indices, and why do interim valuations distinguish between 'On-account' and 'Actual' CPF payments?",
+      "options": {
+        "A": "CPF shares long-term labour and material inflation/deflation risk fairly (preventing excessive tender risk pricing); indices are published by the Hong Kong Census and Statistics Department (C&SD); because official C&SD indices lag by a few months, interim certificates pay provisional 'On-account' CPF using the latest available index and later reconcile to 'Actual' CPF once final indices are published.",
+        "B": "CPF allows the Contractor to increase rates arbitrarily each month based on personal supplier invoices with no official index.",
+        "C": "CPF indices are set privately by the Contractor's Quantity Surveyor and never adjusted once paid on account.",
+        "D": "CPF applies only to contracts lasting less than 6 months."
+      },
+      "answer": "A",
+      "explanation": "On multi-year civil contracts, forcing contractors to price multi-year inflation creates huge speculative tender premiums or insolvency risk. Contract Price Fluctuation (NEC4 Secondary Option X1 / HK CPF) adjusts payments objectively using published labour and material cost indices from the Hong Kong Census and Statistics Department (C&SD). Due to publication lag, interim certificates apply provisional 'On-account' adjustments using the latest published figures and true up to 'Actual' once the relevant month's final index appears.\n💡 中文概念：CPF 用於公平分擔長期合約通脹風險，採用政府統計處（C&SD）官方指數；因指數公佈有滯後，中期糧先用最新指數暫付（On-account），待官方指數出爐後再按實數調整（Actual）。",
+      "reference": "Hong Kong DEVB Contract Price Fluctuation (CPF) / NEC4 Option X1 & C&SD Indices"
+    },
+    {
+      "id": "COMM-044",
+      "categoryId": "commercial-nec4",
+      "question": "Why did the Hong Kong Government (DEVB) largely transition public works procurement from traditional General Conditions of Contract (GCC) to the New Engineering Contract (NEC / NEC4) suite?",
+      "options": {
+        "A": "Because NEC eliminates the need for site supervision, programmes, or contract administration.",
+        "B": "Because NEC automatically transfers 100% of ground, weather, and design risk onto the Contractor.",
+        "C": "Because GCC prohibited competitive tendering whereas NEC awards all contracts without tenders.",
+        "D": "Traditional GCC placed the Engineer in a conflicted dual role (Client's agent yet impartial certifier) and fostered an adversarial 'wait-and-claim' final-account culture; NEC separates Project Manager and Supervisor duties, embeds mutual trust and co-operation (Clause 10.2), mandates proactive Early Warnings, and settles Compensation Events prospectively in real time for better cost and programme certainty."
+      },
+      "answer": "D",
+      "explanation": "Traditional Hong Kong GCC contracts frequently produced entrenched adversarial disputes, bloated end-of-contract retrospective claims, and perceived conflict in the Engineer's dual role. DEVB adopted NEC (now NEC4) to drive collaborative project management: clearly splitting PM (time/cost/scope) and Supervisor (quality), enforcing live Accepted Programmes, Early Warning risk registers, and prospective contemporaneous CE assessments that deliver greater budget and schedule certainty.",
+      "reference": "DEVB NEC Practice Notes — Transition from Traditional Hong Kong GCC to NEC4"
+    },
+    {
       "id": "HSW-001",
       "categoryId": "health-safety",
       "question": "For a 7 m deep pipe-jacking shaft, lifting operations, live manhole works, and public road excavations in Hong Kong, which pairing of statutory ordinances and their scope is completely accurate?",
@@ -1356,6 +1538,34 @@
       "reference": "BS 5975:2019 (Temporary Works Procedures — TWC, Categories 0–3 & Permits) vs HK TWD/ICE"
     },
     {
+      "id": "HSW-027",
+      "categoryId": "health-safety",
+      "question": "Under Hong Kong Cap. 59J (Lifting Appliances and Lifting Gear Regulations, LALGR), what is the practical site purpose of the Lifting Gear Colour Code System?",
+      "options": {
+        "A": "Colour codes indicate the brand manufacturer of each wire rope sling only.",
+        "B": "Colour codes replace the statutory requirement for written LALGR examination certificates.",
+        "C": "Colour tags/paint on lifting gear rotate every 6 months in sync with mandatory statutory inspection cycles so frontline operatives, banksmen, and supervisors can instantly verify at a glance that every sling, shackle, or chain has been periodically examined by a Competent Examiner (RPE) and holds a valid test certificate (Forms 6/7).",
+        "D": "Colour codes change only once every 5 years and apply solely to tower cranes."
+      },
+      "answer": "C",
+      "explanation": "Under Cap. 59J (LALGR), lifting gear (slings, shackles, eyebolts, chains) must be thoroughly examined by a Competent Examiner (Registered Professional Engineer, RPE) at least once every 6 months. Rotating the site Colour Code every 6 months (e.g. Jan–Jun vs Jul–Dec) provides an instant visual check on site—any gear showing an expired colour must be quarantined immediately from service.\n💡 中文概念：香港 Cap. 59J（LALGR）規定吊具每 6 個月須由合資格檢驗員（RPE）定期檢驗；地盤每半年轉換吊具顏色編碼（Colour Code），令前線一眼即辨吊具證書是否仍然有效。",
+      "reference": "Cap. 59J (LALGR) — 6-Monthly Lifting Gear Statutory Inspection & Colour Code System"
+    },
+    {
+      "id": "HSW-028",
+      "categoryId": "health-safety",
+      "question": "Regarding Hong Kong public-health site hygiene and quantitative risk assessment, how do the Government Ovitrap Index and the standard Risk Quantification Formula guide site management?",
+      "options": {
+        "A": "Risk = Likelihood + Severity, meaning a catastrophic fatality with low probability is always classified as trivial.",
+        "B": "The Ovitrap Index measures underground H2S gas concentration, and Risk = Cost ÷ Time.",
+        "C": "Only residential housing estates—not civil construction sites—need to manage stagnant water when the Ovitrap Index rises.",
+        "D": "The Ovitrap Index tracks local Aedes albopictus mosquito breeding density (requiring sites—especially open trenches, manholes, and drip trays—to eliminate stagnant water weekly and apply larvicidal oil/anti-mosquito measures to prevent Dengue Fever); Risk is quantified as Risk = Likelihood × Severity (e.g. 5×5 matrix) to prioritise hazards and verify residual risk is ALARP."
+      },
+      "answer": "D",
+      "explanation": "Construction sites in Hong Kong (with open trenches, sumps, tarpaulins, and manholes) are prime mosquito breeding grounds; when FEHD's Ovitrap Index rises, sites face strict statutory inspections (Public Health and Municipal Services Ordinance Cap. 132) and must proactively drain stagnant water and apply larvicidal oil to combat Dengue Fever. In H&S Risk Assessments, Risk = Likelihood × Severity objectively ranks initial hazards and confirms controls bring residual risk down to ALARP.",
+      "reference": "HK FEHD Ovitrap Index (Cap. 132 Anti-mosquito Control) & Risk Quantification (Risk = Likelihood × Severity)"
+    },
+    {
       "id": "SUST-001",
       "categoryId": "sustainability-climate",
       "question": "When aligning Contract DC/2023/14 (Sheung Shui Heung Village Sewerage System) with the UN Sustainable Development Goals (UNSDGs), which pairing accurately captures retiring village septic tanks and constructing modern foul sewers with compliant site sedimentation tanks?",
@@ -1704,6 +1914,20 @@
       "answer": "A",
       "explanation": "UK Reviewers frequently raise BNG (mandatory ≥ 10% biodiversity uplift under the Environment Act 2021, secured for 30 years via biodiversity metrics). Crucially, engineers must follow the Mitigation Hierarchy top-down—Avoid impacts first (just as SPSSPS Option 3 bypassed the mature tree), then Minimise, then Restore on site, using Offsetting strictly as a last resort.\n💡 中文概念：英國 Environment Act 強制 ≥ 10% 生物多樣性淨增益（BNG，維持 30 年）；必須嚴格按緩解層級 Avoid → Minimise → Restore → Offset（最後先補種／抵銷）執行。",
       "reference": "UK Environment Act 2021 — Biodiversity Net Gain (≥ 10% BNG) & Ecological Mitigation Hierarchy"
+    },
+    {
+      "id": "SUST-026",
+      "categoryId": "sustainability-climate",
+      "question": "What are the Three Pillars of Sustainable Development (the Triple Bottom Line), and what is the strict order of priority in the 3R Waste Management Hierarchy?",
+      "options": {
+        "A": "Speed, Cost, and Quality; Waste Hierarchy priority is Recycle > Reuse > Reduce.",
+        "B": "Environmental, Social, and Economic pillars balanced holistically; Waste Hierarchy priority is Reduce (most preferred—designing out waste at source) > Reuse (e.g. reusing ~50% clean excavated soil directly as backfill) > Recycle (reprocessing waste into secondary materials, last of the 3Rs before disposal).",
+        "C": "Environmental protection alone overrides all economic viability and social needs; landfilling sits above Reuse.",
+        "D": "Reduce, Reuse, and Recycle carry equal environmental priority regardless of energy consumed in reprocessing."
+      },
+      "answer": "B",
+      "explanation": "True sustainable development balances three interdependent pillars: Environmental stewardship, Social equity/community value, and Economic viability. In waste management, the 3R priority is strictly Reduce > Reuse > Recycle: preventing waste through lean design (e.g. trenchless Option 3 reducing spoil) beats direct Reuse (50% clean soil backfill), which in turn beats energy-intensive Recycling before final landfill disposal.",
+      "reference": "UN Brundtland / Triple Bottom Line (3 Pillars) & Waste Management 3R Hierarchy (Reduce > Reuse > Recycle)"
     },
     {
       "id": "ETH-001",
@@ -2222,6 +2446,34 @@
       "answer": "B",
       "explanation": "Almost every ICE CPR panel asks how you handle your own mistake. Reviewers look for maturity, integrity, and ownership: (1) own it immediately—never conceal or blame-shift, (2) prevent site error/assess impact, (3) communicate transparently with facts and options to RE/Client, (4) have the fix independently checked, and (5) embed learning into QA checklists and your CPD PDR. Equally, in external communications/Written Exercises, stay truthful and empathetic without breaching commercial confidentiality or making unauthorised legal liability admissions.\n💡 中文概念：面試必問「承認自己犯錯」五步曲：① 即刻承擔零隱瞞 → ② 叫停受影響工序評估影響 → ③ 帶齊事實透明通知 RE/業主 → ④ 獨立覆核補救方案 → ⑤ 寫入 QA 檢查表及 PDR 反思防重犯。",
       "reference": "ICE Attributes 2, 6 & 7 — Handling Own Mistakes, Integrity & External Communication Boundaries"
+    },
+    {
+      "id": "ETH-038",
+      "categoryId": "management-ethics",
+      "question": "In ICE Attribute 2 (Management & Leadership), how is 'Management' conceptually distinguished from 'Leadership' on a civil engineering project?",
+      "options": {
+        "A": "Leadership focuses solely on filling in timesheets and spreadsheets, while Management sets corporate vision.",
+        "B": "Management and Leadership are identical—both simply mean issuing strict written orders from a head office.",
+        "C": "Management focuses on planning, systems, budgets, programmes, Hold Points, and quality control ('doing things right'), whereas Leadership focuses on setting direction/vision, inspiring and developing people, building trust, and steering teams through change and ambiguity ('doing the right things').",
+        "D": "Only company directors practise Leadership; site engineers perform Management exclusively."
+      },
+      "answer": "C",
+      "explanation": "ICE Reviewers look for evidence of both capabilities at Chartered level: Management maintains order, systems, Accepted Programmes, Defined Cost audits, and QA/QC Hold Points ('doing things right'), while Leadership aligns people behind a shared vision, builds psychological safety and proactive safety culture, motivates teams through tough changes, and makes principled ethical calls ('doing the right things').",
+      "reference": "ICE Attribute 2 (Management & Leadership) — Management vs Leadership"
+    },
+    {
+      "id": "ETH-039",
+      "categoryId": "management-ethics",
+      "question": "How does the professional accountability of a Chartered Civil Engineer (CEng MICE) differ from that of a non-Chartered engineer, and what are the two milestone dates in ICE's founding history?",
+      "options": {
+        "A": "A Chartered Engineer takes independent professional judgement and ultimate personal accountability to the public for safety, sustainability, competence, and mentoring future engineers—whereas non-Chartered engineers typically work under supervision without full independent sign-off authority; ICE was founded in 1818 (with Thomas Telford as first President in 1820) and granted its Royal Charter in 1828.",
+        "B": "CEng MICE is purely an honorary marketing title with no additional public safety accountability; ICE was founded in 1918 and received its Royal Charter in 1988.",
+        "C": "Chartered Engineers are legally shielded from personal accountability because ICE assumes liability on their behalf; ICE was founded in 1828 and chartered in 1850.",
+        "D": "There is no difference in accountability between Chartered and graduate engineers; ICE was founded in 1945."
+      },
+      "answer": "A",
+      "explanation": "Becoming CEng MICE signifies readiness to exercise independent engineering judgement and accept personal public-interest accountability for technical integrity, safety, sustainability, ethical conduct, and developing junior engineers. Knowing ICE's heritage—founded in 1818 (world's oldest professional engineering institution) and granted its Royal Charter in 1828—reflects genuine professional commitment under Attribute 7.",
+      "reference": "ICE Attribute 7 (Professional Commitment) — CEng MICE Accountability & ICE History (1818 / 1828)"
     }
   ]
 }
