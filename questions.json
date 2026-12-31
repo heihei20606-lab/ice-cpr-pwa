@@ -1,6 +1,6 @@
 {
-  "version": "6.0.0",
-  "updatedAt": "2026-12-27",
+  "version": "7.0.0",
+  "updatedAt": "2026-12-31",
   "categories": [
     {
       "id": "technical-drainage",
@@ -1174,6 +1174,118 @@
       "reference": "DEVB NEC Practice Notes — Transition from Traditional Hong Kong GCC to NEC4"
     },
     {
+      "id": "COMM-045",
+      "categoryId": "commercial-nec4",
+      "question": "Under the DEVB Management Handbook for Direct Employment of Resident Site Staff (RSS) by Consultants (Oct 2025), what is the employment status of RSS, and how are RSS remuneration versus the Consultant's management costs reimbursed by the Government?",
+      "options": {
+        "A": "Consultant PI insurance, recruitment fees, and corporate overheads are claimed separately on top of RSS On-cost Rates as extra reimbursable items.",
+        "B": "RSS are temporary civil servants paid directly by the Treasury, so Consultants receive zero On-cost Rates.",
+        "C": "The Government reimburses RSS salaries at fixed lump sums with no requirement to submit payroll receipts or supporting vouchers.",
+        "D": "RSS are direct employees of the Consultant (not civil servants); the Government reimburses actual salaries and approved fringe benefits subject to Reimbursement Caps (with supporting receipts submitted within 1 month for accountability), whereas the Consultant's recruitment, administration, PI/EC insurance, overheads, and profit are all-inclusive within the RSS On-cost Rates."
+      },
+      "answer": "D",
+      "explanation": "Under the DEVB RSS Management Handbook, directly employed RSS are employees of the Consultant rather than civil servants. The Government reimburses actual incurred salaries and eligible fringe benefits up to contractual Reimbursement Caps—strictly requiring supporting receipts/vouchers within 1 month to safeguard public accountability—while all Consultant-side administration, recruitment, PI/EC insurance, overheads, and profit are wholly covered by the tendered RSS On-cost Rates.\n💡 中文概念：RSS 係顧問公司直接僱員（非公務員）；政府按實際開支報銷薪金及福利（受 Reimbursement Caps 限制，須 1 個月內交收據核實），而顧問管理、招聘、PI/EC 保險、開支及利潤全包喺 RSS On-cost Rates 內。",
+      "reference": "DEVB Management Handbook for Direct Employment of RSS by Consultants (Oct 2025) — Direct Employment, Reimbursement Caps & On-cost Rates"
+    },
+    {
+      "id": "COMM-046",
+      "categoryId": "commercial-nec4",
+      "question": "To strengthen NEC contract administration capability across Hong Kong public works, what specific NEC training reimbursement provision is permitted under the DEVB RSS Management Handbook (Oct 2025)?",
+      "options": {
+        "A": "Consultants must absorb all NEC Project Manager Accreditation fees inside their RSS On-cost Rates without exception.",
+        "B": "All NEC training fees for every RSS rank must be paid personally by the individual staff member with zero reimbursement.",
+        "C": "Reimbursement is limited strictly to 1 half-day seminar for junior technicians only.",
+        "D": "The Government permits actual-cost reimbursement of course fees for Senior Professional rank (or above) RSS attending up to 4 days of NEC Project Manager Accreditation or equivalent recognised courses, rather than requiring the Consultant to absorb the fees within On-cost Rates."
+      },
+      "answer": "D",
+      "explanation": "Recognising the vital role of skilled NEC contract administration, the DEVB RSS Management Handbook (Oct 2025) expressly allows direct reimbursement of approved course fees for Senior Professional rank or above RSS taking up to 4 days of NEC Project Manager Accreditation (or equivalent recognised) training, without forcing the Consultant to absorb those fees in On-cost Rates.",
+      "reference": "DEVB Management Handbook for Direct Employment of RSS by Consultants (Oct 2025) — NEC Training Reimbursement (Up to 4 Days)"
+    },
+    {
+      "id": "COMM-047",
+      "categoryId": "commercial-nec4",
+      "question": "Under the CEDD Project Administration Handbook (PAH), how do the three funding categories of Hong Kong's Public Works Programme (PWP)—Category C, Category B, and Category A—sequence a public civil engineering project from inception to construction?",
+      "options": {
+        "A": "Category A = initial feasibility study; Category B = post-completion maintenance; Category C = full Legislative Council construction funding.",
+        "B": "Category C = preliminary feasibility/planning stage (policy support); Category B = detailed design, statutory procedures, and tender preparation; Category A = funding formally approved by the Legislative Council Public Works Subcommittee (PWSC) and Finance Committee (FC) to proceed to construction.",
+        "C": "Category B permits full construction without Legislative Council approval, whereas Category A is reserved solely for emergency repairs.",
+        "D": "Category C projects may automatically award main construction contracts before PWSC or FC approval."
+      },
+      "answer": "B",
+      "explanation": "Hong Kong's PWP funding pipeline follows three disciplined gates: Category C covers preliminary feasibility, client justification, and planning; upgrading to Category B authorises detailed design, land/statutory clearances, and tender preparation; upgrading to Category A requires formal scrutiny by the Public Works Subcommittee (PWSC) and funding approval by the Legislative Council Finance Committee (FC) before construction expenditure is committed.\n💡 中文概念：香港工務工程撥款三階段——Category C（初步可行性／規劃）→ Category B（詳細設計及招標準備）→ Category A（經立法會工務小組 PWSC 及財委會 FC 批核撥款正式動工）。",
+      "reference": "CEDD Project Administration Handbook for Civil Engineering Works (PAH) — Public Works Programme (Cat C / B / A)"
+    },
+    {
+      "id": "COMM-048",
+      "categoryId": "commercial-nec4",
+      "question": "Why do major Hong Kong Government civil engineering contracts adopt a Two-Envelope Tendering and Marking Scheme under the CEDD PAH rather than awarding solely to the lowest tender price?",
+      "options": {
+        "A": "Two-Envelope Tendering guarantees that the highest-priced tender always wins the contract.",
+        "B": "The Price envelope is opened first to eliminate the highest half of bids before anyone reads the Technical submission.",
+        "C": "Technical and Price proposals are submitted in separate sealed envelopes so the Tender Assessment Panel (TAP) evaluates technical merit first without being influenced by tender prices, then combines technical and price scores using pre-set weightings (e.g. 60% Price / 40% Technical) to achieve overall Value for Money.",
+        "D": "The Tender Assessment Panel adjusts technical weightings freely after opening the price envelopes."
+      },
+      "answer": "C",
+      "explanation": "Two-Envelope Tendering enforces objective quality-price balance: the Tender Assessment Panel (TAP) marks sealed technical proposals (methodology, safety, past performance, team quality) strictly before price envelopes are opened—preventing price bias—and then applies pre-announced weightings (commonly 60% price / 40% technical) to select the bid offering best Value for Money rather than a risky lowest-price-only award.",
+      "reference": "CEDD PAH — Two-Envelope Tendering, Tender Assessment Panel (TAP) & Marking Scheme"
+    },
+    {
+      "id": "COMM-049",
+      "categoryId": "commercial-nec4",
+      "question": "Under the CEDD PAH, if a bidder submits an Abnormally Low Tender (ALT) significantly below the pre-tender estimate on a major public works contract, what is the proper tender assessment procedure?",
+      "options": {
+        "A": "Automatically disqualify the tender immediately without contacting the bidder.",
+        "B": "Award the contract blindly on the same day to maximise apparent upfront savings for the taxpayer.",
+        "C": "Neither automatically reject nor blindly award: issue formal written clarification queries to the tenderer and rigorously assess pricing reasonableness, methodology, and financial/technical capability to perform—guarding against later aggressive claims, corner-cutting, or contractor default.",
+        "D": "Invite the bidder to privately raise its lump-sum price after tender closing to match the second-lowest bidder."
+      },
+      "answer": "C",
+      "explanation": "An Abnormally Low Tender may reflect genuine innovation/efficiency or a dangerous pricing error that leads to poor workmanship, safety shortcuts, endless claims, or insolvency. PAH requires a fair, evidence-based ALT review: seeking formal written clarification (without allowing post-tender price revision) and evaluating whether the bidder can genuinely execute the Scope safely and compliantly at its tendered rates.",
+      "reference": "CEDD PAH — Assessment of Abnormally Low Tenders (ALT)"
+    },
+    {
+      "id": "COMM-050",
+      "categoryId": "commercial-nec4",
+      "question": "Why does the CEDD PAH place strict emphasis on maintaining a daily Site Diary completed by site supervisory staff, and what is its evidential status in contract administration?",
+      "options": {
+        "A": "The Site Diary records daily weather, labour numbers, plant deployed, work locations, instructions, and abnormal events in real time—serving as the most credible contemporaneous objective record when assessing Extensions of Time (EOT), Compensation Events (including severe weather), Disallowed Cost, and Adjudication/disputes.",
+        "B": "The Site Diary is an optional informal notebook compiled from memory once a month before interim payment.",
+        "C": "Only the Contractor's foreman keeps a Site Diary; Resident Site Staff are prohibited from keeping independent daily records.",
+        "D": "Site Diaries are discarded immediately upon Completion and hold no weight in Adjudication or Arbitration."
+      },
+      "answer": "A",
+      "explanation": "In contractual claims and disputes—months or years after an event—memories fade and retrospective reconstructions carry low weight. A contemporaneously maintained daily Site Diary logging exact weather, manpower, plant utilisation, work fronts, and disruptions provides primary objective evidence for verifying NEC4 Compensation Events (such as Clause 60.1(13) weather or Clause 64.1 PM Assessments) and defending public funds.",
+      "reference": "CEDD PAH — Site Diary as Contemporaneous Objective Record"
+    },
+    {
+      "id": "COMM-051",
+      "categoryId": "commercial-nec4",
+      "question": "Under the CEDD PAH, what financial governance restrictions bind an Engineer or Project Manager before issuing a Variation or Project Manager's Instruction (PMI) that introduces substantial additional expenditure?",
+      "options": {
+        "A": "The PM may issue unlimited Variations verbally first and apply for retrospective budget approval after final account.",
+        "B": "Authority is strictly bounded by the Approved Project Estimate (APE) and delegated financial authority limits; any Variation/PMI causing major additional expenditure or exceeding delegated limits requires PRIOR approval from the Client / Managing Department (and the Financial Services and the Treasury Bureau, FSTB, where required)—retrospective approval is strictly prohibited.",
+        "C": "Once a contract is awarded, the PM can exceed the Approved Project Estimate by up to 50% without informing the Managing Department.",
+        "D": "Financial authority limits apply only to consultancy agreements and never to civil construction contracts."
+      },
+      "answer": "B",
+      "explanation": "Public financial control under the PAH and Stores and Procurement Regulations strictly forbids committing public money beyond delegated authority or the Approved Project Estimate (APE). Before issuing any binding PMI/Variation that breaches financial limits or APE, the PM must forecast the cost (e.g. via NEC4 Clause 65) and secure PRIOR approval from the Managing Department and, where required, FSTB—never seeking retrospective rubber-stamping.\n💡 中文概念：PM 批核變更指令（Variation / PMI）受限於核准預算（APE）及批核權限；如涉及重大額外開支或超限，必須事前獲 Client／部門（甚至財庫局 FSTB）批准，嚴禁事後補批（Retrospective approval）。",
+      "reference": "CEDD PAH — Financial Authority Limits, Approved Project Estimate (APE) & Prior Approval"
+    },
+    {
+      "id": "COMM-052",
+      "categoryId": "commercial-nec4",
+      "question": "What is the contractual purpose of Retention Money in Hong Kong Government civil engineering contracts under the CEDD PAH, and how does the typical two-stage release mechanism operate?",
+      "options": {
+        "A": "Retention Money serves as security ensuring the Contractor properly rectifies defects during the maintenance/defects period; typically, half (50%) is released upon issue of the Completion Certificate, and the remaining half is released upon expiry of the Defects Date / Maintenance Period once the Defects / Maintenance Certificate is issued.",
+        "B": "Retention Money is a permanent non-refundable tax kept by the Government even when all defects are corrected.",
+        "C": "100% of Retention Money is paid back to the Contractor on the first day of site mobilisation.",
+        "D": "Retention Money is used solely to pay RSS monthly salaries."
+      },
+      "answer": "A",
+      "explanation": "Retention Money (e.g. NEC4 Secondary Option X16 or traditional GCC retention) holds back a stated percentage of interim payments up to a cap as financial security motivating timely defect rectification. Under standard Government practice, 50% is released at Completion (upon the Completion Certificate) and the final 50% is released once the Defects Date / Maintenance Period expires and all defects are certified complete (Defects / Maintenance Certificate).",
+      "reference": "CEDD PAH / NEC4 Option X16 — Retention Money Purpose & Two-Stage Release Mechanism"
+    },
+    {
       "id": "HSW-001",
       "categoryId": "health-safety",
       "question": "For a 7 m deep pipe-jacking shaft, lifting operations, live manhole works, and public road excavations in Hong Kong, which pairing of statutory ordinances and their scope is completely accurate?",
@@ -1564,6 +1676,20 @@
       "answer": "D",
       "explanation": "Construction sites in Hong Kong (with open trenches, sumps, tarpaulins, and manholes) are prime mosquito breeding grounds; when FEHD's Ovitrap Index rises, sites face strict statutory inspections (Public Health and Municipal Services Ordinance Cap. 132) and must proactively drain stagnant water and apply larvicidal oil to combat Dengue Fever. In H&S Risk Assessments, Risk = Likelihood × Severity objectively ranks initial hazards and confirms controls bring residual risk down to ALARP.",
       "reference": "HK FEHD Ovitrap Index (Cap. 132 Anti-mosquito Control) & Risk Quantification (Risk = Likelihood × Severity)"
+    },
+    {
+      "id": "HSW-029",
+      "categoryId": "health-safety",
+      "question": "Under the DEVB RSS Management Handbook (Oct 2025), what are the mandatory safety training deadlines for newly recruited RSS who do not yet meet basic or Special-Risk safety training requirements, and how frequently must safety training records be reported?",
+      "options": {
+        "A": "The Consultant must arrange basic safety training within 2 weeks of onboarding and ensure completion within 3 months; RSS supervising Special Risks (high-risk operations) must complete relevant training within 1 month of onboarding (otherwise they must be replaced); safety training records must be submitted quarterly.",
+        "B": "New RSS have up to 2 years to complete basic safety training, with no accelerated deadline for Special Risks.",
+        "C": "Safety training is optional for directly employed RSS because only Contractor workers face site hazards.",
+        "D": "RSS supervising Special Risks may complete training within 6 months, and records are reported only at project Completion."
+      },
+      "answer": "A",
+      "explanation": "The DEVB RSS Management Handbook (Oct 2025) enforces strict time-bound safety competence gates: for new RSS lacking required basic safety courses, the Consultant must enrol/arrange training within 2 weeks and ensure completion within 3 months; for RSS assigned to supervise Special Risks (high-risk works), relevant training must be completed within 1 month of joining or the individual must be replaced. Consolidated safety training records are reported quarterly.\n💡 中文概念：新聘未符基本安全培訓之 RSS，顧問須於入職 2 星期內安排並於 3 個月內完成；監督高風險工序（Special Risks）須於 1 個月內完成，否則換人；安全培訓紀錄須每季呈報。",
+      "reference": "DEVB Management Handbook for Direct Employment of RSS by Consultants (Oct 2025) — Mandatory RSS Safety Training Deadlines"
     },
     {
       "id": "SUST-001",
@@ -2474,6 +2600,104 @@
       "answer": "A",
       "explanation": "Becoming CEng MICE signifies readiness to exercise independent engineering judgement and accept personal public-interest accountability for technical integrity, safety, sustainability, ethical conduct, and developing junior engineers. Knowing ICE's heritage—founded in 1818 (world's oldest professional engineering institution) and granted its Royal Charter in 1828—reflects genuine professional commitment under Attribute 7.",
       "reference": "ICE Attribute 7 (Professional Commitment) — CEng MICE Accountability & ICE History (1818 / 1828)"
+    },
+    {
+      "id": "ETH-040",
+      "categoryId": "management-ethics",
+      "question": "Under the DEVB RSS Management Handbook (Oct 2025), which departmental body approves RSS establishments and who chairs it, and what ultimate authority does the Managing Department retain over Consultant-employed RSS?",
+      "options": {
+        "A": "Once an RSS passes probation with the Consultant, the Managing Department cannot request removal even for serious misconduct.",
+        "B": "RSS establishments are approved solely by the Contractor's Site Agent, and the Managing Department has no right to reject Consultant staff.",
+        "C": "The RSSEC is chaired by a graduate engineer and meets only once every five years.",
+        "D": "Each works department must establish an RSS Establishment Committee (RSSEC) chaired by a D3-rank officer to vet and approve RSS establishments; despite direct employment by the Consultant, the Managing Department retains ultimate Rejection Authority to reject or require termination/replacement of any incompetent or non-compliant RSS at any time."
+      },
+      "answer": "D",
+      "explanation": "To uphold strict public governance over site supervision staffing, every works department operates an RSSEC chaired by a D3-grade directorate officer to scrutinise and approve RSS establishments. Furthermore, even though the employment contract sits between the Consultant and the RSS, the Managing Department always retains Rejection Authority to reject unsuitable candidates or direct removal of incompetent or non-compliant RSS.",
+      "reference": "DEVB Management Handbook for Direct Employment of RSS by Consultants (Oct 2025) — RSSEC (D3 Chair) & Rejection Authority"
+    },
+    {
+      "id": "ETH-041",
+      "categoryId": "management-ethics",
+      "question": "According to the DEVB RSS Management Handbook (Oct 2025), how frequently must the Consultant review the RSS Manual, what core supervision document must it incorporate, and why is a Joint Site Office promoted?",
+      "options": {
+        "A": "Review the RSS Manual once at project Completion only; keep RSS and Contractor offices strictly separated to avoid communication.",
+        "B": "Operate a Joint Site Office so the Contractor can write RSS performance appraisals.",
+        "C": "Review the RSS Manual every 5 years; QSSP applies solely to private building developments.",
+        "D": "Prepare and review the RSS Manual quarterly—incorporating the latest Quality Site Supervision Plan (QSSP)—and implement a Joint Site Office shared by RSS and the Contractor to foster a collaborative Partnering Culture."
+      },
+      "answer": "D",
+      "explanation": "The DEVB RSS Management Handbook mandates that the Consultant maintains a live RSS Manual reviewed quarterly (embedding the up-to-date Quality Site Supervision Plan, QSSP, covering critical hold points and supervision duties) and promotes co-located Joint Site Offices shared between RSS and the Contractor to break down silos, speed up problem-solving, and build a genuine Partnering Culture.",
+      "reference": "DEVB Management Handbook for Direct Employment of RSS by Consultants (Oct 2025) — Quarterly RSS Manual, QSSP & Joint Site Office"
+    },
+    {
+      "id": "ETH-042",
+      "categoryId": "management-ethics",
+      "question": "Under the DEVB RSS Management Handbook (Oct 2025), what are the governance rules for RSS Performance Appraisals, reporting adverse ratings to the CNPIS RSS Database, and complying with the Personal Data (Privacy) Ordinance (PDPO, Cap. 486)?",
+      "options": {
+        "A": "Poor performance records are kept strictly confidential within one consultancy and never checked by other Government departments.",
+        "B": "Appraisals are conducted by peers of the same rank every 3 years, and adverse records are posted publicly on the internet indefinitely.",
+        "C": "Appraisals occur every 12 months or less (Reporting Officer ≥ 1 rank higher; Countersigning Officer ≥ 2 ranks higher); 'Unsatisfactory' or 'Poor' reports must be escalated within 2 months and entered into the RSS Database (integrated into CNPIS) for cross-departmental recruitment vetting over the next 3 years—strictly complying with PDPO Cap. 486, with accessed copies destroyed within 3 months after employment approval.",
+        "D": "Accessed CNPIS database printouts must be kept permanently in personal desk drawers for 20 years."
+      },
+      "answer": "C",
+      "explanation": "Robust RSS performance governance balances accountability with personal-data privacy: appraisals run at ≤ 12-month intervals (Reporting Officer ≥ 1 rank above; Countersigning Officer ≥ 2 ranks above). Any 'Unsatisfactory' or 'Poor' appraisal is reported within 2 months to the RSS Database integrated into CNPIS (Consultants' Notice and Performance Information System) for a 3-year cross-departmental vetting window—handled strictly under PDPO Cap. 486, destroying accessed copies within 3 months of approved appointment.\n💡 中文概念：RSS 須每 ≤ 12 個月評核（評核人高 ≥ 1 級、加簽人高 ≥ 2 級）；「Unsatisfactory／Poor」須於 2 個月內上報並載入 CNPIS RSS Database 供未來 3 年跨部門招聘查核，且須守 PDPO Cap. 486，獲批聘用後 3 個月內銷毀查閱副本。",
+      "reference": "DEVB RSS Management Handbook (Oct 2025) — Performance Appraisal, CNPIS RSS Database & PDPO Cap. 486"
+    },
+    {
+      "id": "ETH-043",
+      "categoryId": "management-ethics",
+      "question": "Under the DEVB RSS Management Handbook (Oct 2025), what strict rules govern paid Outside Work, private practice, and involvement of RSS in preparing new consultancy tender bids for their employing Consultant?",
+      "options": {
+        "A": "RSS may freely undertake evening private structural design and assist their Consultant in writing new EACSB fee proposals whenever off duty.",
+        "B": "RSS must not take any paid Outside Work without BOTH the Consultant's written approval AND the Managing Department's written consent; Professional/Assistant Professional ranks are strictly barred from private practice (except teaching or public-interest roles); and RSS are strictly prohibited from helping their Consultant prepare new AACSB/EACSB bids (EOI / Technical & Fee Proposals) to prevent conflicts of interest and unfair advantage.",
+        "C": "RSS may help prepare Technical Proposals for new EACSB bids provided they do not see the Fee Proposal.",
+        "D": "Only verbal notification to the Resident Engineer is needed before accepting paid outside engineering consultancy work."
+      },
+      "answer": "B",
+      "explanation": "Because RSS salaries are reimbursed by public funds to supervise a specific Government project full-time—and because RSS hold privileged departmental knowledge—strict integrity barriers apply: paid outside work requires dual written clearance (Consultant + Managing Department), private practice is barred for professional/assistant professional ranks (narrow exceptions for teaching/public interest), and RSS are strictly forbidden from assisting in AACSB/EACSB EOI or Technical & Fee Proposals.\n💡 中文概念：RSS 須獲顧問及 Managing Department 雙方書面同意方可做受薪 Outside Work；專業／助理專業級嚴禁私下執業（教學／公眾利益除外），並嚴禁協助顧問公司寫新 AACSB/EACSB 標書（EOI / 技術及費用標）防利益衝突。",
+      "reference": "DEVB Management Handbook for Direct Employment of RSS by Consultants (Oct 2025) — Outside Work & AACSB/EACSB Bidding Prohibition"
+    },
+    {
+      "id": "ETH-044",
+      "categoryId": "management-ethics",
+      "question": "Under the DEVB RSS Management Handbook (Oct 2025), which pre-employment probity, competition, anti-bribery, and non-disclosure safeguards apply to RSS recruitment and service?",
+      "options": {
+        "A": "Criminal-conviction and COI declarations are collected only after the RSS completes their first year of service.",
+        "B": "Recruitment must comply with the Competition Ordinance (Cap. 619); candidates must submit no-criminal-conviction declarations (Cap. 200 / 201 / 210) and Conflict of Interest (COI) declarations at least 2 weeks before an employment offer is issued; and RSS are strictly barred from soliciting/accepting any advantage (POBO Cap. 201) or disclosing project information to media/third parties without written consent.",
+        "C": "RSS may speak freely to journalists about ongoing site disputes to improve public transparency without departmental approval.",
+        "D": "Consultants may agree among themselves to fix maximum RSS salaries across the industry regardless of Cap. 619."
+      },
+      "answer": "B",
+      "explanation": "Public-works probity begins before recruitment: Consultants must respect the Competition Ordinance (Cap. 619—e.g. no wage-fixing or no-poach cartels), obtain clean criminal-conviction declarations (Crimes Ordinance Cap. 200, POBO Cap. 201, Theft Ordinance Cap. 210) and COI declarations at least 2 weeks prior to making an offer, and strictly enforce POBO Cap. 201 anti-bribery rules and non-disclosure of project information to media or third parties without written consent.\n💡 中文概念：RSS 招聘須守《競爭條例》（Cap. 619），發 Offer 前至少 2 星期須交無犯罪紀錄（Cap. 200/201/210）及 COI 申報；在職期間嚴禁按 POBO Cap. 201 收受利益或未經書面同意向傳媒／第三方披露資料。",
+      "reference": "DEVB RSS Management Handbook (Oct 2025) — Cap. 619, Cap. 200/201/210 Probity, COI & Non-disclosure"
+    },
+    {
+      "id": "ETH-045",
+      "categoryId": "management-ethics",
+      "question": "Under the CEDD PAH, how does the Hong Kong Government's Contractor's Performance Report (CPR) system monitor contractors during execution, and what regulatory consequences follow repeated poor performance?",
+      "options": {
+        "A": "Contractors are appraised quarterly across workmanship, progress, site safety, environmental compliance, and attitude to claims; CPR scores feed directly into future tender technical marking, and consecutive Adverse Reports trigger formal regulatory action—including possible suspension from tendering for Government contracts.",
+        "B": "CPR reports are issued solely by the Contractor's own head office and have no impact on future public-works bidding.",
+        "C": "CPR evaluates site progress speed only and excludes safety, environmental compliance, and attitude to claims.",
+        "D": "Even ten consecutive Adverse Reports carry zero regulatory consequence under DEVB rules."
+      },
+      "answer": "A",
+      "explanation": "The Government's quarterly Contractor's Performance Report (CPR) creates powerful commercial and regulatory accountability across workmanship, progress, safety, environment, management, and attitude to claims. Past performance scores carry substantial weight in Two-Envelope tender technical evaluation, while consecutive Adverse Reports trigger DEVB regulating actions up to suspension from tendering or removal from the Approved List.",
+      "reference": "CEDD PAH & DEVB Contractor Management Handbook — Quarterly Contractor's Performance Report (CPR)"
+    },
+    {
+      "id": "ETH-046",
+      "categoryId": "management-ethics",
+      "question": "According to the CEDD PAH, beyond physical asset handover, delivering As-built Drawings, and settling the Final Account, what structured close-out exercise is required to drive continuous improvement across future Government projects?",
+      "options": {
+        "A": "Conducting a formal Post-Completion Review (PCR) to systematically capture design, construction, contract administration, safety, and stakeholder Lessons Learned and feed them back into the department's future projects.",
+        "B": "Destroying all project files, Site Diaries, and risk registers immediately after the Completion Certificate is signed.",
+        "C": "Disbanding the project team without documenting any technical or contractual lessons to avoid revisiting past problems.",
+        "D": "Conducting a Post-Completion Review only when a project ends in High Court litigation."
+      },
+      "answer": "A",
+      "explanation": "Under the CEDD PAH, project close-out does not end with handover and Final Account settlement: teams must carry out a Post-Completion Review (PCR) evaluating outturn cost/programme, technical design performance, buildability, NEC/contract administration, safety, and stakeholder lessons—ensuring institutional Lessons Learned actively improve future Hong Kong public infrastructure projects.",
+      "reference": "CEDD PAH — Project Close-out, Final Account & Post-Completion Review (PCR)"
     }
   ]
 }
